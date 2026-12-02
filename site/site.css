@@ -1,0 +1,348 @@
+/* The site of the paper's appendix. One reading column: the paper's text
+   in the paper's own face (KaTeX_Main, shipped with KaTeX), the formalisation in a sans and a
+   monospace face under each result and step. */
+:root {
+  --bg: #fcfcfb;
+  --fg: #1c2029;
+  --muted: #5a6372;
+  --line: #d8dce3;
+  --panel: #f2f4f7;
+  --code-bg: #f6f7f9;
+  --accent: #1f4fc4;
+  --ok: #1b7a49;
+  --todo: #a35a00;
+  --idea: #eef2fb;
+  --hl: #fff4c2;
+  --text: "KaTeX_Main", "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif;
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JuliaMono", "Cascadia Mono", "DejaVu Sans Mono", Consolas, Menlo, "Segoe UI Symbol", monospace;
+  --measure: 44rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181d; --fg: #e2e5ea; --muted: #9ba3b0; --line: #2d333c; --panel: #1c2027;
+    --code-bg: #191c22; --accent: #8aa8ff; --ok: #56c48a; --todo: #e0a050; --idea: #1d2433;
+    --hl: #3a3420; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15181d; --fg: #e2e5ea; --muted: #9ba3b0; --line: #2d333c; --panel: #1c2027;
+  --code-bg: #191c22; --accent: #8aa8ff; --ok: #56c48a; --todo: #e0a050; --idea: #1d2433;
+  --hl: #3a3420; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--text); font-size: 1.125rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px;
+}
+
+header.top, main, footer { max-width: var(--measure); margin-inline: auto; }
+header.top {
+  display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: space-between;
+  align-items: baseline; padding-block: 1rem .75rem; border-bottom: 1px solid var(--line);
+  font-family: var(--ui); font-size: .875rem;
+}
+header.top .home { color: var(--fg); font-weight: 600; }
+header.top nav { display: flex; gap: 1rem; }
+footer {
+  margin-top: 4rem; padding-block: 1rem 2rem; border-top: 1px solid var(--line);
+  font-family: var(--ui); font-size: .8rem; color: var(--muted);
+}
+footer code { font-family: var(--mono); font-size: .95em; }
+
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; font-weight: 700; }
+h1 { font-size: 1.6rem; margin: 2rem 0 1.25rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 1rem; }
+h4 { font-size: 1rem; display: inline; margin: 0; }
+.secnum { margin-right: .5em; font-variant-numeric: tabular-nums; }
+p { margin: 0 0 .8rem; }
+ol, ul { padding-left: 1.6rem; }
+li > p { margin-bottom: .35rem; }
+ul.toc { list-style: none; padding: 0; font-size: 1.1rem; }
+ul.toc li { padding-block: .3rem; }
+
+.katex { font-size: 1.05em; }
+.math.display { display: block; overflow-x: auto; overflow-y: hidden; padding-block: .25rem; }
+.target { display: block; position: relative; top: -1rem; }
+.xref.ext { color: inherit; border-bottom: 1px dotted var(--muted); cursor: help; }
+
+/* results: the paper's head, the statement in italics (amsthm's plain style) */
+.result { margin: 1.75rem 0 .5rem; font-style: italic; }
+.result .head, .claim .head, .labelled-par .head {
+  font-style: normal; font-weight: 700; color: var(--fg);
+}
+.result .head:hover, .claim .head:hover, .labelled-par .head:hover { color: var(--accent); }
+.labelled-par { margin: 1rem 0 .5rem; }
+
+/* proofs */
+.proof { margin: 1rem 0 1.5rem; }
+.proof > p:first-child em:first-child { font-style: italic; }
+.idea {
+  background: var(--idea); border-radius: 6px; padding: .7rem 1rem; margin: .5rem 0 1.25rem;
+}
+.idea p { margin: 0; }
+.idea-head { font-weight: 700; font-style: italic; }
+.step { margin: 1.25rem 0; }
+.claim p { margin-bottom: .4rem; }
+.argument { color: var(--fg); }
+.aligned-proof.claims-only .argument { display: none; }
+.proof-tools { font-family: var(--ui); font-size: .8rem; margin: -.25rem 0 .75rem; }
+.proof-tools button {
+  font: inherit; color: var(--accent); background: none; border: 1px solid var(--line);
+  border-radius: 999px; padding: .15rem .7rem; cursor: pointer;
+}
+.proof-tools button[aria-pressed="true"] { background: var(--panel); }
+.aligned-proof.claims-only details.numerical { display: none; }
+
+/* collapsed boxes around a proof: the symbols it uses, the graph of its steps, a numerical
+   verification */
+details.symbols, details.step-graph, details.numerical {
+  font-family: var(--ui); font-style: normal; font-size: .85rem; line-height: 1.45;
+  margin: .35rem 0 .9rem;
+}
+details.symbols > summary, details.step-graph > summary, details.numerical > summary {
+  cursor: pointer; color: var(--accent); font-size: .8rem;
+}
+details.symbols .count { color: var(--muted); }
+details.numerical[open] > summary { margin-bottom: .4rem; }
+details.numerical > .argument { font-family: var(--text); font-size: 1.125rem; line-height: 1.55; }
+@media (max-width: 480px) { details.numerical > .argument { font-size: 1.05rem; } }
+main table.symbols-table { font-size: .85rem; margin: .4rem 0 0; }
+.symbols-table td:first-child a { color: var(--fg); }
+.symbols-table td:first-child a:hover { color: var(--accent); }
+.sg { display: flex; align-items: flex-start; margin-top: .4rem; min-width: 0; }
+.sg-arcs { flex: none; overflow: visible; }
+.sg-arcs path { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: .75; }
+.sg-arcs path.hl { stroke: var(--accent); stroke-width: 2; opacity: 1; }
+.sg-arcs marker path { fill: var(--muted); stroke: none; opacity: 1; }
+.sg-arcs circle { fill: var(--fg); }
+ol.sg-rows { list-style: none; margin: 0; padding: 0; min-width: 0; flex: 1; }
+.sg-rows li {
+  height: 28px; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-radius: 4px; padding-left: .3rem;
+}
+.sg-rows li.hl { background: var(--panel); }
+.sg-rows a { color: var(--fg); }
+.sg-rows a:hover { color: var(--accent); }
+.sg-num {
+  display: inline-block; min-width: 1.6em; font-variant-numeric: tabular-nums; color: var(--muted);
+}
+
+/* the formalisation under a result or a step */
+details.lean {
+  font-family: var(--ui); font-style: normal; font-size: .85rem; line-height: 1.45;
+  margin: .35rem 0 .9rem; border-left: 2px solid var(--line); padding-left: .75rem;
+}
+details.lean[open] { border-left-color: var(--ok); }
+details.lean > summary {
+  cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem;
+  color: var(--muted); list-style: none;
+}
+details.lean > summary::-webkit-details-marker { display: none; }
+details.lean > summary::before { content: "▸"; color: var(--muted); width: .7em; }
+details.lean[open] > summary::before { content: "▾"; }
+.tag {
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: .05rem .45rem; border-radius: 4px; border: 1px solid currentColor;
+}
+.tag.ok { color: var(--ok); }
+.tag.todo { color: var(--todo); }
+.sum-names { font-family: var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+.sum-status { font-size: .8rem; }
+.panel { display: grid; gap: .75rem; padding-block: .6rem .2rem; min-width: 0; }
+.decl { min-width: 0; }
+.decl-name {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem;
+  font-size: .78rem; color: var(--muted); margin-bottom: .2rem;
+}
+.decl-name code { font-family: var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+.loc { font-family: var(--mono); }
+pre.lean {
+  margin: 0; padding: .6rem .75rem; background: var(--code-bg); border: 1px solid var(--line);
+  border-radius: 6px; overflow-x: auto; font-family: var(--mono); font-size: .8rem;
+  line-height: 1.45; tab-size: 2;
+}
+details.proof, details.support { margin-top: .35rem; }
+details.proof > summary, details.support > summary {
+  cursor: pointer; color: var(--accent); font-size: .8rem;
+}
+details.support > .decl { margin-top: .6rem; }
+.remark { background: var(--panel); border-radius: 6px; padding: .55rem .75rem; }
+.remark p { margin: 0; }
+.aud + .aud { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.aud-head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+.aud-class { color: var(--muted); font-size: .8rem; }
+.aud dl { margin: .3rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .2rem .75rem; }
+.aud dt { color: var(--muted); font-size: .78rem; }
+.aud dd { margin: 0; min-width: 0; }
+.remark code { font-family: var(--mono); font-size: .9em; }
+.remark-text p + p, .remark-text p + ul, .remark-text ul + p { margin-top: .5rem; }
+.remark-text ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.remark-text + .aud { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+code.lean-inline { overflow-wrap: anywhere; }
+.aud-ref, .reading-ref { white-space: nowrap; border-bottom: 1px dotted var(--muted); cursor: help; }
+.deps { display: grid; gap: .35rem; }
+.deps > div { display: flex; flex-wrap: wrap; gap: .3rem; align-items: baseline; }
+.deps-head {
+  font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  min-width: 6.5rem;
+}
+.chip {
+  font-size: .75rem; font-family: var(--mono); padding: .05rem .45rem; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--fg); white-space: nowrap;
+}
+.chip span { font-family: var(--ui); color: var(--muted); }
+a.chip:hover { border-color: var(--accent); text-decoration: none; }
+.chip.assumption { cursor: help; }
+.lean-none { font-family: var(--ui); font-size: .85rem; font-style: normal; color: var(--muted); }
+
+/* tables of the paper (the notation) */
+main table {
+  display: block; overflow-x: auto; border-collapse: collapse; margin: 1rem 0 1.5rem;
+  font-size: .95rem;
+}
+main table td, main table th { padding: .3rem .75rem .3rem 0; vertical-align: top; }
+main table tr + tr td { border-top: 1px solid var(--line); }
+main table td:first-child { white-space: nowrap; }
+
+/* what the appendix prints outside the formalisation */
+.outside {
+  font-family: var(--ui); font-size: .7rem; font-weight: 600; font-style: normal;
+  letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; white-space: nowrap;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 4px;
+  padding: .05rem .45rem; cursor: help;
+}
+
+/* the landing page */
+h1.title { font-size: 1.9rem; margin: 2.5rem 0 .5rem; }
+.byline { font-size: 1.1rem; color: var(--muted); margin-bottom: 1.5rem; }
+.abstract { font-size: 1.02rem; border-left: 2px solid var(--line); padding-left: 1rem; }
+nav.sections {
+  display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 1.5rem 0 0;
+  font-family: var(--ui); font-size: .9rem;
+}
+.proved-in { font-family: var(--ui); font-size: .85rem; color: var(--muted); margin-top: -.25rem; }
+.note { font-family: var(--ui); font-size: .9rem; color: var(--muted); }
+.map h3 { font-size: 1.05rem; margin: 1.75rem 0 .5rem; }
+.map h3 a { color: var(--fg); }
+.map-row { margin: 0 0 .9rem; padding-left: .75rem; border-left: 2px solid var(--line); }
+.map-row p { margin: 0 0 .3rem; }
+.map-row .head { font-weight: 700; color: var(--fg); }
+.map-title { font-style: italic; color: var(--muted); }
+.map .deps { font-family: var(--ui); }
+.map .deps > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .3rem; }
+.map .chips { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; }
+@media (max-width: 480px) { .map .deps > div { grid-template-columns: 1fr; } }
+.chip.result-chip { font-family: var(--ui); }
+
+@media (max-width: 480px) {
+  body { font-size: 1.05rem; }
+  .aud dl { grid-template-columns: 1fr; }
+  .deps-head { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* the page "What you need to trust" */
+h3.def-group { font-size: 1.05rem; margin: 2rem 0 .75rem; }
+h3.def-group .xref { color: var(--muted); font-weight: 600; margin-right: .35em; border: 0; }
+.definition, .assumption { margin: 0 0 1.25rem; }
+.def-head { margin: 0 0 .3rem; }
+.def-head .head { font-weight: 700; color: var(--fg); }
+.def-head .head:hover { color: var(--accent); }
+.def-where { font-family: var(--ui); font-size: .8rem; color: var(--muted); }
+.def-text p { margin-bottom: .4rem; }
+.assumption .deps { font-family: var(--ui); font-size: .85rem; margin-top: .3rem; }
+.assumption .deps > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .3rem; }
+.assumption .chips { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; }
+.assumption code { font-family: var(--mono); font-size: .9em; }
+#given ~ .aud { font-family: var(--ui); font-size: .9rem; background: var(--panel);
+  border-radius: 6px; padding: .55rem .75rem; margin-bottom: .75rem; }
+#given ~ .aud + .aud { border-top: 0; }
+.lean-comment { color: var(--muted); }
+@media (max-width: 480px) { .assumption .deps > div { grid-template-columns: 1fr; } }
+
+/* the page "How to read a Lean statement" */
+main code { font-family: var(--mono); font-size: .9em; }
+main > pre {
+  padding: .6rem .75rem; background: var(--code-bg); border: 1px solid var(--line);
+  border-radius: 6px; overflow-x: auto; font-size: .9rem;
+}
+main > .decl { font-family: var(--ui); margin: .5rem 0 1rem; }
+main > h2 .secnum { color: var(--muted); }
+header.top nav { flex-wrap: wrap; gap: .25rem 1rem; }
+
+/* the meaning of a name in the Lean code, on hover (site.js, lean-docs.js) */
+pre.lean [data-d], code.lean-inline [data-d] {
+  text-decoration: underline dotted transparent; text-underline-offset: .2em; cursor: help;
+}
+pre.lean [data-d]:hover, code.lean-inline [data-d]:hover {
+  text-decoration-color: var(--muted); color: var(--accent);
+}
+.lean-tip {
+  position: absolute; z-index: 20; max-width: min(28rem, calc(100vw - 16px));
+  font-family: var(--ui); font-style: normal; font-size: .8rem; line-height: 1.4;
+  color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: .45rem .6rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); pointer-events: auto;
+}
+.lean-tip code { font-family: var(--mono); font-size: .95em; }
+.lean-tip-name { display: block; color: var(--muted); margin-bottom: .2rem; overflow-wrap: anywhere; }
+.lean-tip-type { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* the formula behind a reference to an equation (site.js, eq-previews.js) */
+.xref[data-eq] { text-decoration: underline dotted var(--muted); text-underline-offset: .2em; }
+.xref.ext[data-eq] { border-bottom: 0; }
+.eq-tip {
+  position: absolute; z-index: 20; width: max-content; max-width: min(40rem, calc(100vw - 16px));
+  font-style: normal; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: .4rem .7rem .5rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+}
+.eq-tip-head { font-family: var(--ui); font-size: .78rem; color: var(--muted); }
+.eq-tip-math { overflow-x: auto; overflow-y: hidden; position: relative; }
+.eq-tip-math .katex-display { margin: .35rem 0; }
+.eq-tip-go { font-family: var(--ui); font-size: .78rem; }
+
+/* the Lean names of the notation table */
+td.lean-names code { white-space: nowrap; }
+
+/* the Lean sources (source.html, src-*.html) */
+h1.src-title { font-size: 1.3rem; overflow-wrap: anywhere; }
+h1.src-title code { font-size: 1em; }
+pre.lean.src { font-size: .78rem; padding: .5rem 0; }
+pre.lean.src > code { display: inline-block; min-width: 100%; }
+pre.lean.src .row { display: block; padding-right: .75rem; min-height: 1.45em; }
+pre.lean.src .row.hl { background: var(--hl); }
+pre.lean.src .ln {
+  display: inline-block; width: 3.6em; padding-right: 1em; margin-right: .25em; text-align: right;
+  color: var(--muted); opacity: .7; user-select: none; -webkit-user-select: none;
+}
+pre.lean.src .ln:hover { opacity: 1; text-decoration: none; }
+.decl-name a.loc { color: var(--muted); }
+.decl-name a.loc:hover { color: var(--accent); }
+p.download a {
+  display: inline-block; font-family: var(--ui); font-size: .95rem; font-weight: 600;
+  padding: .35rem .9rem; border: 1px solid var(--accent); border-radius: 6px; margin-right: .5rem;
+}
+table.files { font-family: var(--ui); font-size: .85rem; }
+table.files th { text-align: left; font-weight: 600; color: var(--muted); padding: .3rem .75rem .3rem 0; }
+table.files .num { text-align: right; font-variant-numeric: tabular-nums; }
+table.files code { white-space: nowrap; }
+
+/* KaTeX's hidden MathML copy of a formula is absolutely positioned: anchored to its formula and
+   to the box that scrolls sideways around it, it cannot widen the page on a phone */
+.katex { position: relative; }
+pre, .math.display, main table, .aud dd { position: relative; }
+.reading-ref { white-space: normal; }
+
+/* a numbered display wider than the column: the number stays to the right of the formula
+   (inside the box that scrolls) instead of on top of it */
+.math.display > .katex-display > .katex { display: inline-block; min-width: 100%; }
+.math.display > .katex-display > .katex > .katex-html:has(> .tag) { padding-right: 4.5em; }

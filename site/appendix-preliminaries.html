@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.1 Preliminary Results</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1 id="appendix:preliminaries"><span class="secnum">B.1</span> Preliminary Results</h1>
+<h4 id="overview.">Overview.</h4>
+<p>This subsection collects what several proofs use: the standing assumptions, the derivatives of the peace income and of strength in the tax and their elasticities, the bounds that free exit places on an elite, the costs of full mobilisation to a democracy, and Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a>, which bounds the two elasticities at every tax that leaves the elite at least the share <span class="math inline">2^{\rho-1}</span> of its unarmed income.</p>
+<h4 id="standing-assumptions.">Standing assumptions.</h4>
+<p>Throughout, (POP) holds and capacity does not exceed the strength-maximising tax, <span class="math inline">\delta\leq\tau^s</span> (Section <span class="xref ext" title="Section 2.4 of the paper">2.4</span>).</p>
+<h4 id="the-peace-income-and-strength-in-the-tax.">The peace income and strength in the tax.</h4>
+<p>By (<span class="xref ext" data-eq="eq:olig_wage">3</span>) and (<span class="xref ext" data-eq="eq:strength-scale">4</span>), the peace income and the army share of Section <span class="xref ext" title="Section 4.3 of the paper">4.3</span> are <span class="target" id="eq:normalised-income"></span><span class="math display">\begin{equation*}
+    -\ln \pi(\tau)
+    = \left(\frac{1}{1-\alpha\eta} + \rho\right)\ln\frac{1}{1-\tau} + \rho\ln\left(\frac{\psi(\tau)}{(1-\alpha)\eta}\right),
+    \tag{B.1}
+\end{equation*}</span> <span class="target" id="eq:strength-ratio"></span><span class="math display">\begin{equation*}
+    \sigma(\tau)
+    = \frac{\tau}{\delta} \left(\frac{1-\tau}{1-\delta}\right)^{\frac{\eta\gamma}{1-\alpha\eta}} \left[\frac{\psi(\delta)} {\psi(\tau)}\right]^{1-\nu^s}.
+    \tag{B.2}
+\end{equation*}</span> Differentiating (<a class="xref" href="appendix-preliminaries.html#eq:normalised-income" data-eq="eq:normalised-income">B.1</a>) and (<span class="xref ext" data-eq="eq:strength-scale">4</span>), <span class="target" id="eq:dlogincome"></span><span class="math display">\begin{equation*}
+        -\frac{d}{d\tau}\ln\pi(\tau)
+        = \underbrace{\left(\frac{1}{1-\alpha\eta}+\rho\right)\frac{1}{1-\tau}}_{(\text{B.3}\textrm{.A})}
+        + \underbrace{\rho\,\frac{(1-\gamma)-(1-\alpha)\eta}{\psi(\tau)}}_{(\text{B.3}\textrm{.B})}.
+        \tag{B.3}
+\end{equation*}</span> <span class="target" id="eq:dlogstrength"></span><span class="math display">\begin{equation*}
+    \frac{d}{d\tau}\ln s(\tau,N) = \frac1\tau - \bigg[\underbrace{\frac{\gamma\eta}{1-\alpha\eta}\frac{1}{1-\tau}}_{(\text{B.4}\textrm{.A})}
+    + \underbrace{\big(1-\nu^s\big)}_{(\text{B.4}\textrm{.B})}
+    \underbrace{\frac{(1-\gamma)-(1-\alpha)\eta}{\psi(\tau)}}_{(\text{B.4}\textrm{.C})}\bigg].
+    \tag{B.4}
+\end{equation*}</span> Because <span class="math inline">\psi(\tau)\geq(1-\alpha)\eta(1-\tau)\text{,}</span> with equality only at <span class="math inline">\tau=0\text{,}</span> <span class="math inline">(\text{B.3}\textrm{.B})</span> is at least <span class="math inline">-\rho/(1-\tau)\text{,}</span> so that, integrating from zero, <span class="target" id="eq:dlogincome_bound"></span><span class="math display">\begin{equation*}
+        -\frac{d}{d\tau}\ln\pi(\tau)\;\geq\;\frac{1}{(1-\alpha\eta)(1-\tau)}\;&gt;\;0,
+        \qquad
+        \pi(\tau)\;\leq\;(1-\tau)^{\frac{1}{1-\alpha\eta}}\;\leq\;e^{-\frac{\tau}{1-\alpha\eta}},
+        \tag{B.5}
+\end{equation*}</span> with strict inequalities for <span class="math inline">\tau&gt;0\text{.}</span> At <span class="math inline">\tau=\delta</span> the middle term is <span class="math inline">w^D\text{.}</span></p>
+<div class="labelled-par" id="par:elasticities"><p><a class="head" href="#par:elasticities">Elasticities in the tax.</a> Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a>, the comparison of the pairings (Appendix <a class="xref" href="appendix-dyads_compared.html#appendix:dyads_compared">B.11</a>) and the capacity floor (Appendix <a class="xref" href="appendix-capacity.html#appendix:capacity">B.12</a>) bound the peace income, its elasticity <span class="math inline">\varepsilon_\pi(\tau):=-\tau\,\pi&#x27;(\tau)/\pi(\tau)</span> and the elasticity <span class="math inline">\varepsilon_\sigma(\tau):=\tau\,\sigma&#x27;(\tau)/\sigma(\tau)</span> of the peacetime army in the tax parameter <span class="math inline">\mathcal T(\tau):=\frac{\tau}{(1-\alpha\eta)(1-\tau)}\text{,}</span> written <span class="math inline">\mathcal T</span> where the tax is clear. <span class="math inline">\mathcal T(\delta)</span> is an unarmed democracy’s transfer relative to its wage, <span class="math inline">I^D(0)=w^D\big(1+\mathcal T(\delta)\big)</span> (Section <span class="xref ext" title="Section 3.1.2 of the paper">3.1.2</span>). As <span class="math inline">\frac{1}{1-\tau}=1+(1-\alpha\eta)\mathcal T</span> and, by <span class="math inline">(1-\alpha)\eta=\rho\,(1-\alpha\eta)\text{,}</span> <span class="math inline">\psi(\tau)=(1-\alpha)\eta\,(1-\tau)\big(1+\frac{1-\gamma}{\rho}\mathcal T\big)\text{,}</span> (<a class="xref" href="appendix-preliminaries.html#eq:normalised-income" data-eq="eq:normalised-income">B.1</a>) and (<a class="xref" href="appendix-preliminaries.html#eq:dlogstrength" data-eq="eq:dlogstrength">B.4</a>) give <span class="target" id="eq:T_notation"></span><span class="math display">\begin{equation*}
+        \begin{gathered}
+            \pi=\big(1+(1-\alpha\eta)\mathcal T\big)^{-\frac{1}{1-\alpha\eta}}\Big(1+\frac{1-\gamma}{\rho}\mathcal T\Big)^{-\rho},\\
+            \varepsilon_\pi=\mathcal T+\rho\,\frac{(1-\gamma)\mathcal T\big(1+(1-\alpha\eta)\mathcal T\big)}{\rho+(1-\gamma)\mathcal T},\\
+            \varepsilon_\sigma=1+(1-\alpha\eta-\gamma)\,\mathcal T-\frac{1-\nu^s}{\rho}\,\big(\varepsilon_\pi-\mathcal T\big) .
+        \end{gathered}
+        \tag{B.6}
+\end{equation*}</span> As <span class="math inline">\varepsilon_\sigma</span> is one minus <span class="math inline">\tau</span> times the bracket in (<a class="xref" href="appendix-preliminaries.html#eq:dlogstrength" data-eq="eq:dlogstrength">B.4</a>), it is at most one, nonincreasing, positive on <span class="math inline">(0,\tau^s)</span> and zero at <span class="math inline">\tau^s\text{,}</span> by Steps <a class="xref" href="appendix-strength.html#step:lem:strength_tax:bracket">1</a> and <a class="xref" href="appendix-strength.html#step:lem:strength_tax:peak">2</a> of the proof of Lemma <a class="xref" href="appendix-strength.html#lem:strength_tax">B.4</a> below.</p>
+</div><details class="lean" id="lean-RES-30"><summary><span class="tag ok">Lean</span><span class="sum-names">taxRatio</span><span class="sum-status">RES-30 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.taxRatio</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1503-L1503" title="The source, lines 1503–1503">DemOlig/Contest/OligOlig.lean:1503</a></div><pre class="lean"><code>noncomputable def <span data-d="101">taxRatio</span> (τ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := τ / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - τ))</code></pre></div><div class="remark"><div class="remark-text"><p>The notation (<a class="xref" href="appendix-preliminaries.html#eq:T_notation" data-eq="eq:T_notation">B.6</a>) of the preliminary results (Appendix <a class="xref" href="appendix-preliminaries.html#appendix:preliminaries">B.1</a>), which Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a> and the proofs about an oligarchy and a democracy use: <span class="math inline">\mathcal T(\tau)</span> (<code class="lean-inline"><span data-d="101">taxRatio</span></code>), the elasticities <span class="math inline">\varepsilon_\pi</span> and <span class="math inline">\varepsilon_\sigma</span> of the peace income and of the peacetime share, defined by their formulas (their characterisations as derivatives are RES-27 and RES-22), the identities in <span class="math inline">\mathcal T\text{,}</span> <span class="math inline">\varepsilon_\tau=(1-\tau)\varepsilon_\pi\text{,}</span> <span class="math inline">\mathcal T\le\varepsilon_\pi\le2\mathcal T\text{,}</span> and the shape of <span class="math inline">\varepsilon_\sigma\text{.}</span> The rational identities are proved as lemmas over abstract reals (<code class="lean-inline"><span data-d="102">επ_identity</span></code>, <code class="lean-inline"><span data-d="103">εσ_identity</span></code>). Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (6)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.επ</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1506-L1506" title="The source, lines 1506–1506">DemOlig/Contest/OligOlig.lean:1506</a></div><pre class="lean"><code>noncomputable def <span data-d="208">επ</span> (τ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := τ * <span data-d="95">p.negLogDerivπ</span> τ</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.εσ</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1510-L1510" title="The source, lines 1510–1510">DemOlig/Contest/OligOlig.lean:1510</a></div><pre class="lean"><code>noncomputable def <span data-d="209">εσ</span> (τ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := 1 - <span data-d="21">p.scaledBracket</span> τ</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.elasticities_eq</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1546-L1607" title="The source, lines 1546–1607">DemOlig/Contest/OligOlig.lean:1546</a></div><pre class="lean"><code>theorem <span data-d="286">elasticities_eq</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) :
+    1 / (1 - τ) = 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ ∧
+    <span data-d="192">p.ψ</span> τ = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - τ) * (1 + (1 - <span data-d="189">p.γ</span>) / <span data-d="171">p.ρ</span> * <span data-d="101">p.taxRatio</span> τ) ∧
+    <span data-d="203">p.π</span> τ = (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ) ^ (-(1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) *
+      (1 + (1 - <span data-d="189">p.γ</span>) / <span data-d="171">p.ρ</span> * <span data-d="101">p.taxRatio</span> τ) ^ (-<span data-d="171">p.ρ</span>) ∧
+    <span data-d="208">p.επ</span> τ = <span data-d="101">p.taxRatio</span> τ + <span data-d="171">p.ρ</span> * ((1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ *
+      (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ) / (<span data-d="171">p.ρ</span> + (1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ)) ∧
+    <span data-d="209">p.εσ</span> τ = 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ -
+      (1 - <span data-d="195">p.νbar</span>) / <span data-d="171">p.ρ</span> * (<span data-d="208">p.επ</span> τ - <span data-d="101">p.taxRatio</span> τ) ∧
+    <span data-d="36">p.ετ</span> τ = (1 - τ) * <span data-d="208">p.επ</span> τ ∧
+    <span data-d="101">p.taxRatio</span> τ ≤ <span data-d="208">p.επ</span> τ ∧ <span data-d="208">p.επ</span> τ ≤ 2 * <span data-d="101">p.taxRatio</span> τ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="286">elasticities_eq</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) :
+    1 / (1 - τ) = 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ ∧
+    <span data-d="192">p.ψ</span> τ = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - τ) * (1 + (1 - <span data-d="189">p.γ</span>) / <span data-d="171">p.ρ</span> * <span data-d="101">p.taxRatio</span> τ) ∧
+    <span data-d="203">p.π</span> τ = (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ) ^ (-(1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) *
+      (1 + (1 - <span data-d="189">p.γ</span>) / <span data-d="171">p.ρ</span> * <span data-d="101">p.taxRatio</span> τ) ^ (-<span data-d="171">p.ρ</span>) ∧
+    <span data-d="208">p.επ</span> τ = <span data-d="101">p.taxRatio</span> τ + <span data-d="171">p.ρ</span> * ((1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ *
+      (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ) / (<span data-d="171">p.ρ</span> + (1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ)) ∧
+    <span data-d="209">p.εσ</span> τ = 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ -
+      (1 - <span data-d="195">p.νbar</span>) / <span data-d="171">p.ρ</span> * (<span data-d="208">p.επ</span> τ - <span data-d="101">p.taxRatio</span> τ) ∧
+    <span data-d="36">p.ετ</span> τ = (1 - τ) * <span data-d="208">p.επ</span> τ ∧
+    <span data-d="101">p.taxRatio</span> τ ≤ <span data-d="208">p.επ</span> τ ∧ <span data-d="208">p.επ</span> τ ≤ 2 * <span data-d="101">p.taxRatio</span> τ := by
+  obtain ⟨hτ0, hτ1⟩ := hτ
+  have h1τ : 0 &lt; 1 - τ := <span data-d="237">sub_pos</span>.2 hτ1
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hg : 0 &lt; 1 - <span data-d="189">p.γ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="287">p.γ_lt_one</span>
+  have hψ := (<span data-d="288">p.ψ_bounds</span> ⟨hτ0.le, hτ1.le⟩).1
+  have hA := <span data-d="289">p.ρ_identities</span>.2.1
+  -- `ψ(τ) = ρd(1−τ) + (1−γ)τ` and `ψ&#x27; = (1−γ) − ρd`, with `d = 1−αη`
+  have hψτ : <span data-d="192">p.ψ</span> τ = <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - τ) + (1 - <span data-d="189">p.γ</span>) * τ := by rw [ψ, hA]
+  have hψ&#x27; : <span data-d="290">p.ψ&#x27;</span> = (1 - <span data-d="189">p.γ</span>) - <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by rw [<span data-d="290">ψ&#x27;</span>, hA]
+  have hT : 0 &lt; <span data-d="101">p.taxRatio</span> τ := by rw [<span data-d="101">taxRatio</span>]; positivity
+  have hepi : <span data-d="208">p.επ</span> τ = <span data-d="101">p.taxRatio</span> τ + <span data-d="171">p.ρ</span> * ((1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ *
+      (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ) / (<span data-d="171">p.ρ</span> + (1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ)) := by
+    rw [<span data-d="208">επ</span>, <span data-d="95">negLogDerivπ</span>, <span data-d="291">c1</span>, <span data-d="101">taxRatio</span>, hψτ, hψ&#x27;]
+    exact <span data-d="102">επ_identity</span> hd.ne&#x27; h1τ.ne&#x27; (by rw [← hψτ]; exact hψ.ne&#x27;)
+  -- `γη = γ − ν^s(1−αη)`, from `(1−ρ)(1−αη) = 1−η`
+  have hγη : <span data-d="189">p.γ</span> * <span data-d="188">p.η</span> = <span data-d="189">p.γ</span> - <span data-d="195">p.νbar</span> * (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by
+    rw [<span data-d="195">νbar</span>, <span data-d="292">mul_assoc</span>, <span data-d="289">p.ρ_identities</span>.2.2.1]; ring
+  refine ⟨?_, ?_, ?_, hepi, ?_, ?_, ?_, ?_⟩
+  · rw [<span data-d="101">taxRatio</span>]; field_simp; ring
+  · rw [hψτ, <span data-d="101">taxRatio</span>, hA]; field_simp
+  · -- `1 − τ = (1 + d𝒯)⁻¹` and the bracket `(1−α)η(1−τ)/ψ(τ) = (1 + (1−γ)𝒯/ρ)⁻¹`
+    have e1 : 1 - τ = (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ)⁻¹ := by
+      rw [<span data-d="101">taxRatio</span>]; field_simp; ring
+    have e2 : (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - τ) / <span data-d="192">p.ψ</span> τ = (1 + (1 - <span data-d="189">p.γ</span>) / <span data-d="171">p.ρ</span> * <span data-d="101">p.taxRatio</span> τ)⁻¹ := by
+      rw [hψτ, <span data-d="101">taxRatio</span>, hA]; field_simp
+    have h1 : 0 ≤ 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ := by positivity
+    have h2 : 0 ≤ 1 + (1 - <span data-d="189">p.γ</span>) / <span data-d="171">p.ρ</span> * <span data-d="101">p.taxRatio</span> τ := by positivity
+    rw [π, e2, <span data-d="293">Real.rpow_neg</span> h1, <span data-d="293">Real.rpow_neg</span> h2, ← <span data-d="294">Real.inv_rpow</span> h1, ← <span data-d="294">Real.inv_rpow</span> h2, ← e1]
+  · rw [<span data-d="209">εσ</span>, <span data-d="21">scaledBracket</span>, <span data-d="295">strengthBracket</span>, <span data-d="208">επ</span>, <span data-d="95">negLogDerivπ</span>, <span data-d="291">c1</span>, <span data-d="101">taxRatio</span>]
+    exact <span data-d="103">εσ_identity</span> hd.ne&#x27; h1τ.ne&#x27; hψ.ne&#x27; hρ.ne&#x27; hγη
+  · rw [<span data-d="36">ετ</span>, <span data-d="208">επ</span>, <span data-d="95">negLogDerivπ</span>]; field_simp
+  · rw [hepi]
+    have : 0 ≤ <span data-d="171">p.ρ</span> * ((1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ * (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ) /
+        (<span data-d="171">p.ρ</span> + (1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ)) := by positivity
+    linarith
+  · -- the second term is at most `𝒯`: `ρ(1−γ) ≤ ρ` and `ρ(1−αη) = (1−α)η &lt; 1`
+    rw [hepi]
+    have hρd : <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) &lt; 1 := by
+      rw [← hA]; nlinarith [<span data-d="231">p.α_pos</span>, <span data-d="296">p.η_lt_one</span>, <span data-d="232">p.η_pos</span>, <span data-d="297">p.α_lt_one</span>]
+    have hden : 0 &lt; <span data-d="171">p.ρ</span> + (1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ := by positivity
+    have : <span data-d="171">p.ρ</span> * ((1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ * (1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * <span data-d="101">p.taxRatio</span> τ) /
+        (<span data-d="171">p.ρ</span> + (1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ)) ≤ <span data-d="101">p.taxRatio</span> τ := by
+      rw [<span data-d="298">mul_div_assoc&#x27;</span>, <span data-d="299">div_le_iff₀</span> hden]
+      have h1 : <span data-d="171">p.ρ</span> * (1 - <span data-d="189">p.γ</span>) ≤ <span data-d="171">p.ρ</span> := by nlinarith [<span data-d="300">p.γ_pos</span>]
+      have h2 : <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * ((1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ) ≤
+          (1 - <span data-d="189">p.γ</span>) * <span data-d="101">p.taxRatio</span> τ := by
+        have := <span data-d="230">mul_pos</span> hg hT
+        nlinarith
+      nlinarith
+    linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.εσ_props</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1611-L1622" title="The source, lines 1611–1622">DemOlig/Contest/OligOlig.lean:1611</a></div><pre class="lean"><code>theorem <span data-d="301">εσ_props</span> :
+    (∀ τ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="209">p.εσ</span> τ ≤ 1) ∧ (∀ τ ∈ <span data-d="217">Ioo</span> 0 <span data-d="23">p.τs</span>, 0 &lt; <span data-d="209">p.εσ</span> τ) ∧ <span data-d="209">p.εσ</span> <span data-d="23">p.τs</span> = 0 ∧
+      <span data-d="223">StrictAntiOn</span> <span data-d="209">p.εσ</span> (<span data-d="217">Ioo</span> 0 1)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="301">εσ_props</span> :
+    (∀ τ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="209">p.εσ</span> τ ≤ 1) ∧ (∀ τ ∈ <span data-d="217">Ioo</span> 0 <span data-d="23">p.τs</span>, 0 &lt; <span data-d="209">p.εσ</span> τ) ∧ <span data-d="209">p.εσ</span> <span data-d="23">p.τs</span> = 0 ∧
+      <span data-d="223">StrictAntiOn</span> <span data-d="209">p.εσ</span> (<span data-d="217">Ioo</span> 0 1) := by
+  refine ⟨fun τ hτ ↦ ?_, fun τ hτ ↦ <span data-d="302">p.one_sub_scaledBracket_pos</span> hτ, ?_, ?_⟩
+  · have := <span data-d="303">mul_nonneg</span> hτ.1.le (<span data-d="304">p.strengthBracket_nonneg</span> ⟨hτ.1.le, hτ.2⟩)
+    rw [<span data-d="209">εσ</span>, <span data-d="21">scaledBracket</span>]
+    linarith
+  · rw [<span data-d="209">εσ</span>, <span data-d="305">p.τs_spec</span>.2, <span data-d="306">sub_self</span>]
+  · intro x hx y hy hxy
+    have := <span data-d="307">p.scaledBracket_props</span>.2.2.1 ⟨hx.1.le, hx.2⟩ ⟨hy.1.le, hy.2⟩ hxy
+    rw [<span data-d="209">εσ</span>, <span data-d="209">εσ</span>]
+    linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.επ_identity</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1515-L1527" title="The source, lines 1515–1527">DemOlig/Contest/OligOlig.lean:1515</a></div><pre class="lean"><code>theorem <span data-d="102">επ_identity</span> {ρ d g τ : <span data-d="41">ℝ</span>} (hd : d ≠ 0) (h1 : 1 - τ ≠ 0)
+    (hψ : ρ * d * (1 - τ) + g * τ ≠ 0) :
+    τ * ((1 / d + ρ) / (1 - τ) + ρ * ((g - ρ * d) / (ρ * d * (1 - τ) + g * τ))) =
+      τ / (d * (1 - τ)) + ρ * (g * (τ / (d * (1 - τ))) * (1 + d * (τ / (d * (1 - τ)))) /
+        (ρ + g * (τ / (d * (1 - τ)))))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="102">επ_identity</span> {ρ d g τ : <span data-d="41">ℝ</span>} (hd : d ≠ 0) (h1 : 1 - τ ≠ 0)
+    (hψ : ρ * d * (1 - τ) + g * τ ≠ 0) :
+    τ * ((1 / d + ρ) / (1 - τ) + ρ * ((g - ρ * d) / (ρ * d * (1 - τ) + g * τ))) =
+      τ / (d * (1 - τ)) + ρ * (g * (τ / (d * (1 - τ))) * (1 + d * (τ / (d * (1 - τ)))) /
+        (ρ + g * (τ / (d * (1 - τ))))) := by
+  have e : ρ + g * (τ / (d * (1 - τ))) = (ρ * d * (1 - τ) + g * τ) / (d * (1 - τ)) := by
+    field_simp
+  obtain ⟨s, hs⟩ : ∃ s, s = ρ * d * (1 - τ) + g * τ := ⟨_, <span data-d="245">rfl</span>⟩
+  rw [e, ← hs]
+  rw [← hs] at hψ
+  field_simp
+  rw [hs]
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.εσ_identity</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1532-L1539" title="The source, lines 1532–1539">DemOlig/Contest/OligOlig.lean:1532</a></div><pre class="lean"><code>theorem <span data-d="103">εσ_identity</span> {ρ d γ η ν τ s s&#x27; : <span data-d="41">ℝ</span>} (hd : d ≠ 0) (h1 : 1 - τ ≠ 0) (hs : s ≠ 0)
+    (hρ : ρ ≠ 0) (hγη : γ * η = γ - ν * d) :
+    1 - τ * (γ * η / d * (1 / (1 - τ)) + (1 - ν) * (s&#x27; / s)) =
+      1 + (d - γ) * (τ / (d * (1 - τ))) -
+        (1 - ν) / ρ * (τ * ((1 / d + ρ) / (1 - τ) + ρ * (s&#x27; / s)) - τ / (d * (1 - τ)))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="103">εσ_identity</span> {ρ d γ η ν τ s s&#x27; : <span data-d="41">ℝ</span>} (hd : d ≠ 0) (h1 : 1 - τ ≠ 0) (hs : s ≠ 0)
+    (hρ : ρ ≠ 0) (hγη : γ * η = γ - ν * d) :
+    1 - τ * (γ * η / d * (1 / (1 - τ)) + (1 - ν) * (s&#x27; / s)) =
+      1 + (d - γ) * (τ / (d * (1 - τ))) -
+        (1 - ν) / ρ * (τ * ((1 / d + ρ) / (1 - τ) + ρ * (s&#x27; / s)) - τ / (d * (1 - τ))) := by
+  rw [hγη]
+  field_simp
+  ring</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="appendix-strength.html#step:lem:strength_tax:bracket" title="Logarithmic derivative of strength in the tax">RES-07 <span>d ln s / d tau</span></a><a class="chip" href="appendix-strength.html#step:lem:strength_tax:peak" title="Strength is single-peaked in the tax">RES-08 <span>single peak</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-preliminaries.html#lem:low_taxes" title="Low taxes">RES-69 <span>lem:low_taxes</span></a><a class="chip" href="appendix-od_cs.html#step:lem:tax_cap:root" title="The bound at the root of the elasticity">STEP-50 <span>tax_cap, step 2</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:income" title="Income falls in N at a given budget or strength">STEP-38 <span>no_entry, first part</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:bounds" title="Bounds on the boundary">STEP-25 <span>od_vs_oo, step 2</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:decisive" title="The decisive tax">STEP-27 <span>od_vs_oo, step 3</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:derivative" title="The derivative along the boundary">STEP-58 <span>od_vs_oo, step 4</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:factor" title="The decisive-tax factor">STEP-61 <span>od_vs_oo, step 5</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:willing" title="The willingness along the boundary">STEP-62 <span>od_vs_oo, step 6</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:effects" title="Strength, prize and defeat">STEP-63 <span>od_vs_oo, step 7</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:crossing" title="A single crossing along the boundary">STEP-28 <span>od_vs_oo, step 8</span></a><a class="chip" href="appendix-capacity.html#lem:capacity_floor" title="Strength at peace">RES-47 <span>lem:capacity_floor</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-30">RES-30 in the dependency graph</a></div></div></div></details>
+<h4 id="free-exit.">Free exit.</h4>
+<p>Free exit bounds every elite, <span class="math inline">N\leq(1-\rho)P\text{:}</span> it forces profit to be at least the wage at the peacetime tax, hence at a zero tax, as <span class="math inline">\Pi(\tau,N;P)/w(\tau,N;P)</span> falls in the tax by (<span class="xref ext" data-eq="eq:olig_wage">3</span>), and at a zero tax this is the bound. After a conquest the <span class="math inline">N</span> firms employ a larger population <span class="math inline">P&#x27;&gt;P\text{,}</span> and by (<span class="xref ext" data-eq="eq:olig_wage">3</span>) at a zero tax <span class="math display">\Pi(0,N;P&#x27;)=\Big[\frac{1-\rho}{\rho}\,\frac{P&#x27;-N}{N}\Big]^{\rho}\;&gt;\;1\;&gt;\;\Big[\frac{\rho}{1-\rho}\,\frac{N}{P&#x27;-N}\Big]^{1-\rho}=w(0,N;P&#x27;),</span> as <span class="math inline">N\leq(1-\rho)P&lt;(1-\rho)P&#x27;\text{.}</span> In particular <span class="math inline">\Pi(0,N;2P)&gt;1&gt;w(0,N;2P)\text{,}</span> so that <span class="math inline">\omega&gt;\lambda\text{.}</span></p>
+<div class="labelled-par" id="par:full_mobilisation"><p><a class="head" href="#par:full_mobilisation">Full mobilisation.</a> At full mobilisation both nations tax at <span class="math inline">\delta</span> without transfers. Full mobilisation costs the democracy <span class="math inline">I^D(0)-w^D=\mathcal T(\delta)\,w^D\text{,}</span> the denominator of <span class="math inline">\varphi\text{,}</span> where <span class="math inline">w^D</span> falls in <span class="math inline">\delta\text{.}</span> Its unarmed income <span class="math inline">I^D(0)=(1-\delta)^{\frac{\alpha\eta}{1-\alpha\eta}}\big(1+\frac{\alpha\eta}{1-\alpha\eta}\delta\big)</span> falls strictly in <span class="math inline">\delta</span> from one at <span class="math inline">\delta=0\text{,}</span> but more slowly than the elite’s peace income: by (<a class="xref" href="appendix-preliminaries.html#eq:dlogincome_bound" data-eq="eq:dlogincome_bound">B.5</a>), <span class="math display">0&lt;-\partial_\delta\ln I^D(0)=\frac{1}{(1-\alpha\eta)(1-\delta)}\cdot\frac{\alpha\eta\,\delta}{1-\alpha\eta+\alpha\eta\,\delta}&lt;\frac{1}{(1-\alpha\eta)(1-\delta)}\le-\partial_\delta\ln\pi(\delta).</span> The comparative statics with a democracy (Lemma <a class="xref" href="appendix-od_cs.html#lem:od_statics">B.12</a>) compare each channel with this erosion of the elite’s peace income.</p>
+</div><details class="lean" id="lean-RES-56"><summary><span class="tag ok">Lean</span><span class="sum-names">demWage_antitone_demIncomeZero_eq</span><span class="sum-status">RES-56 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.demWage_antitone_demIncomeZero_eq</code><a class="loc" href="src-DemOlig.Regimes.html#L364-L371" title="The source, lines 364–371">DemOlig/Regimes.lean:364</a></div><pre class="lean"><code>theorem <span data-d="222">demWage_antitone_demIncomeZero_eq</span> :
+    <span data-d="223">StrictAntiOn</span> <span data-d="25">p.demWage</span> (<span data-d="224">Ico</span> 0 1) ∧
+      ∀ δ ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ = (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+        (1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * δ)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="222">demWage_antitone_demIncomeZero_eq</span> :
+    <span data-d="223">StrictAntiOn</span> <span data-d="25">p.demWage</span> (<span data-d="224">Ico</span> 0 1) ∧
+      ∀ δ ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ = (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+        (1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * δ) := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  refine ⟨fun x _ y hy hxy ↦ ?_, fun δ hδ ↦ (<span data-d="227">p.demIncomeZero_eq_of_lt_one</span> hδ.2).1⟩
+  rw [<span data-d="25">demWage</span>, <span data-d="25">demWage</span>]
+  exact <span data-d="228">Real.rpow_lt_rpow</span> (by linarith [hy.2]) (by linarith) (by positivity)</code></pre></details></div><div class="remark"><div class="remark-text"><p>The properties of <span class="math inline">I^D(0)</span> as a function of the capacity, which the paper states in Section <span class="xref ext" title="Section 3.1.2 of the paper">3.1.2</span> and proves in Appendix <a class="xref" href="appendix-preliminaries.html#appendix:preliminaries">B.1</a>: <span class="math inline">w^D</span> falls in <span class="math inline">\delta\text{;}</span> <span class="math inline">I^D(0)=(1-\delta)^k(1+k\delta)</span> with <span class="math inline">k=\alpha\eta/(1-\alpha\eta)\text{;}</span> the derivative of <span class="math inline">-\ln I^D(0)\text{,}</span> which lies strictly between <span class="math inline">0</span> and <span class="math inline">1/((1-\alpha\eta)(1-\delta))\text{,}</span> so that <span class="math inline">I^D(0)</span> falls strictly from <span class="math inline">I^D(0)=1</span> at <span class="math inline">\delta=0\text{;}</span> the gap <span class="math inline">I^D(0)-w^D</span> rises on <span class="math inline">[0,1-\alpha\eta]\text{;}</span> and the ratio <span class="math inline">I^D(0)/(I^D(0)-w^D)\text{.}</span> That <span class="math inline">I^D(0)\le1</span> bounds what an attacker can win from a democracy (Lemma <a class="xref" href="proof-no_entrants.html#lem:no_entrants">B.3</a>); that it falls in <span class="math inline">\delta</span> drives the capacity race. Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (5)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.demIncomeZero_deriv</code><a class="loc" href="src-DemOlig.Regimes.html#L377-L448" title="The source, lines 377–448">DemOlig/Regimes.lean:377</a></div><pre class="lean"><code>theorem <span data-d="229">demIncomeZero_deriv</span> :
+    (∀ δ ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="17">HasDerivAt</span> (fun d ↦ -<span data-d="37">Real.log</span> (<span data-d="225">p.demIncomeZero</span> d))
+      (1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)) * (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ))) δ) ∧
+    (∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1,
+      1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)) * (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ)) ∈
+        <span data-d="217">Ioo</span> 0 (1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)))) ∧
+    <span data-d="223">StrictAntiOn</span> <span data-d="225">p.demIncomeZero</span> (<span data-d="224">Ico</span> 0 1) ∧ <span data-d="225">p.demIncomeZero</span> 0 = 1 ∧
+    ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ &lt; 1</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="229">demIncomeZero_deriv</span> :
+    (∀ δ ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="17">HasDerivAt</span> (fun d ↦ -<span data-d="37">Real.log</span> (<span data-d="225">p.demIncomeZero</span> d))
+      (1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)) * (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ))) δ) ∧
+    (∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1,
+      1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)) * (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ)) ∈
+        <span data-d="217">Ioo</span> 0 (1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)))) ∧
+    <span data-d="223">StrictAntiOn</span> <span data-d="225">p.demIncomeZero</span> (<span data-d="224">Ico</span> 0 1) ∧ <span data-d="225">p.demIncomeZero</span> 0 = 1 ∧
+    ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ &lt; 1 := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have ha : 0 &lt; <span data-d="9">p.α</span> * <span data-d="188">p.η</span> := <span data-d="230">mul_pos</span> <span data-d="231">p.α_pos</span> <span data-d="232">p.η_pos</span>
+  have hk : 0 &lt; <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := <span data-d="233">div_pos</span> ha hd
+  -- `1 − αη + αηδ &gt; 0` (and so `1 + αη/(1−αη) δ &gt; 0`) for `δ &gt; −(1−αη)`
+  have hlin : ∀ d, -(1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) &lt; d → 0 &lt; 1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * d := fun d hd&#x27; ↦ by
+    nlinarith [<span data-d="230">mul_pos</span> ha (show 0 &lt; d + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) by linarith), <span data-d="230">mul_pos</span> hd hd]
+  have hlin&#x27; : ∀ d, -(1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) &lt; d → 0 &lt; 1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * d :=
+    fun d hd&#x27; ↦ by
+      have h := <span data-d="233">div_pos</span> (hlin d hd&#x27;) hd
+      rwa [<span data-d="234">add_div</span>, <span data-d="235">div_self</span> hd.ne&#x27;, <span data-d="236">mul_div_right_comm</span>] at h
+  -- the derivative: `−ln I^D(0) = −(αη/(1−αη) ln(1−d) + ln(1 + αη/(1−αη) d))` near `δ`
+  have hder : ∀ δ ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="17">HasDerivAt</span> (fun d ↦ -<span data-d="37">Real.log</span> (<span data-d="225">p.demIncomeZero</span> d))
+      (1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)) *
+        (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ))) δ := by
+    intro δ hδ
+    have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+    have hδl : -(1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) &lt; δ := by linarith [hδ.1]
+    have hpos := hlin δ hδl
+    have hpos&#x27; := hlin&#x27; δ hδl
+    have h1 : <span data-d="17">HasDerivAt</span> (fun d ↦ <span data-d="37">Real.log</span> (1 - d)) (-1 / (1 - δ)) δ :=
+      ((<span data-d="238">hasDerivAt_id</span> δ).const_sub 1).log h1δ.ne&#x27;
+    have h2 : <span data-d="17">HasDerivAt</span> (fun d ↦ <span data-d="37">Real.log</span> (1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * d))
+        (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * 1 / (1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * δ)) δ :=
+      (((<span data-d="238">hasDerivAt_id</span> δ).const_mul (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))).const_add 1).log hpos&#x27;.ne&#x27;
+    have h := ((h1.const_mul (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))).<span data-d="239">add</span> h2).<span data-d="240">neg</span>
+    refine (h.congr_of_eventuallyEq ?_).congr_deriv ?_
+    · filter_upwards [<span data-d="241">Ioo_mem_nhds</span> hδl hδ.2] with d hd&#x27;
+      have h1d : 0 &lt; 1 - d := <span data-d="237">sub_pos</span>.2 hd&#x27;.2
+      rw [(<span data-d="227">p.demIncomeZero_eq_of_lt_one</span> hd&#x27;.2).1,
+        <span data-d="242">Real.log_mul</span> (<span data-d="243">Real.rpow_pos_of_pos</span> h1d _).ne&#x27; (hlin&#x27; d hd&#x27;.1).ne&#x27;, <span data-d="244">Real.log_rpow</span> h1d]
+      <span data-d="245">rfl</span>
+    · have e : 1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * δ =
+          (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ) / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by
+        field_simp
+      rw [e]
+      field_simp
+      ring
+  have hmem : ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1,
+      1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)) * (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ)) ∈
+        <span data-d="217">Ioo</span> 0 (1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ))) := by
+    intro δ hδ
+    have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+    have hpos := hlin δ (by linarith [hδ.1])
+    have hc : 0 &lt; 1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ)) := by positivity
+    have hq : 0 &lt; <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> * δ) :=
+      <span data-d="233">div_pos</span> (<span data-d="230">mul_pos</span> ha hδ.1) hpos
+    exact ⟨<span data-d="230">mul_pos</span> hc hq, <span data-d="246">mul_lt_of_lt_one_right</span> hc ((<span data-d="247">div_lt_one</span> hpos).2 (by linarith))⟩
+  -- `−ln I^D(0)` strictly increases (ML-02), so `I^D(0)` strictly decreases
+  have hL : <span data-d="248">StrictMonoOn</span> (fun d ↦ -<span data-d="37">Real.log</span> (<span data-d="225">p.demIncomeZero</span> d)) (<span data-d="224">Ico</span> 0 1) := by
+    apply <span data-d="249">strictMonoOn_of_deriv_pos</span> (<span data-d="250">convex_Ico</span> 0 1)
+      (fun t ht ↦ (hder t ht).continuousAt.continuousWithinAt)
+    rw [<span data-d="251">interior_Ico</span>]
+    intro t ht
+    rw [(hder t ⟨ht.1.le, ht.2⟩).deriv]
+    exact (hmem t ht).1
+  have hanti : <span data-d="223">StrictAntiOn</span> <span data-d="225">p.demIncomeZero</span> (<span data-d="224">Ico</span> 0 1) := by
+    intro x hx y hy hxy
+    have := hL hx hy hxy
+    exact (<span data-d="252">Real.log_lt_log_iff</span> (<span data-d="253">p.demIncomeZero_pos</span> hy) (<span data-d="253">p.demIncomeZero_pos</span> hx)).1
+      (by linarith)
+  have h0 : <span data-d="225">p.demIncomeZero</span> 0 = 1 := by simp [<span data-d="225">demIncomeZero</span>, <span data-d="25">demWage</span>]
+  refine ⟨hder, hmem, hanti, h0, fun δ hδ ↦ ?_⟩
+  rw [← h0]
+  exact hanti ⟨<span data-d="254">le_rfl</span>, <span data-d="255">zero_lt_one</span>⟩ ⟨hδ.1.le, hδ.2⟩ hδ.1</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.demIncomeZero_sub_demWage</code><a class="loc" href="src-DemOlig.Regimes.html#L453-L507" title="The source, lines 453–507">DemOlig/Regimes.lean:453</a></div><pre class="lean"><code>theorem <span data-d="256">demIncomeZero_sub_demWage</span> :
+    (∀ δ ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ - <span data-d="25">p.demWage</span> δ =
+      δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) ∧
+    <span data-d="248">StrictMonoOn</span> (fun d ↦ <span data-d="225">p.demIncomeZero</span> d - <span data-d="25">p.demWage</span> d) (<span data-d="257">Icc</span> 0 (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) ∧
+    ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ / (<span data-d="225">p.demIncomeZero</span> δ - <span data-d="25">p.demWage</span> δ) =
+      1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="256">demIncomeZero_sub_demWage</span> :
+    (∀ δ ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ - <span data-d="25">p.demWage</span> δ =
+      δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) ∧
+    <span data-d="248">StrictMonoOn</span> (fun d ↦ <span data-d="225">p.demIncomeZero</span> d - <span data-d="25">p.demWage</span> d) (<span data-d="257">Icc</span> 0 (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) ∧
+    ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="225">p.demIncomeZero</span> δ / (<span data-d="225">p.demIncomeZero</span> δ - <span data-d="25">p.demWage</span> δ) =
+      1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have ha : 0 &lt; <span data-d="9">p.α</span> * <span data-d="188">p.η</span> := <span data-d="230">mul_pos</span> <span data-d="231">p.α_pos</span> <span data-d="232">p.η_pos</span>
+  have hk : 0 &lt; <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := <span data-d="233">div_pos</span> ha hd
+  have hd1 : 1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> &lt; 1 := by linarith
+  refine ⟨fun δ hδ ↦ (<span data-d="227">p.demIncomeZero_eq_of_lt_one</span> hδ.2).2, ?_, fun δ hδ ↦ ?_⟩
+  · -- `F(d) = d/(1−αη) (1−d)^k`, `k = αη/(1−αη)`, has
+    -- `F&#x27;(d) = (1−d)^k (1−αη−d) / ((1−αη)²(1−d)) &gt; 0` for `d &lt; 1−αη`
+    have hcont : <span data-d="258">ContinuousOn</span> (fun d ↦ d / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) *
+        (1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) (<span data-d="257">Icc</span> 0 (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) := by
+      intro d hd&#x27;
+      have h1d : 0 &lt; 1 - d := by linarith [hd&#x27;.2]
+      exact ((continuousAt_id.div_const _).<span data-d="259">mul</span> ((continuousAt_const.sub <span data-d="260">continuousAt_id</span>).rpow_const
+        (<span data-d="261">Or.inl</span> h1d.ne&#x27;))).continuousWithinAt
+    have hF : <span data-d="248">StrictMonoOn</span> (fun d ↦ d / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) *
+        (1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) (<span data-d="257">Icc</span> 0 (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) := by
+      apply <span data-d="249">strictMonoOn_of_deriv_pos</span> (<span data-d="262">convex_Icc</span> 0 (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) hcont
+      rw [<span data-d="263">interior_Icc</span>]
+      intro d hd&#x27;
+      have h1d : 0 &lt; 1 - d := by linarith [hd&#x27;.2]
+      have hD : <span data-d="17">HasDerivAt</span> (fun d ↦ d / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) *
+          (1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)))
+          (1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) +
+            d / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-1 * (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+              (1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) - 1))) d :=
+        ((<span data-d="238">hasDerivAt_id</span> d).div_const _).<span data-d="259">mul</span> (((<span data-d="238">hasDerivAt_id</span> d).const_sub 1).rpow_const
+          (<span data-d="261">Or.inl</span> h1d.ne&#x27;))
+      rw [hD.deriv, <span data-d="264">Real.rpow_sub_one</span> h1d.ne&#x27;]
+      have hr := <span data-d="243">Real.rpow_pos_of_pos</span> h1d (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))
+      have key : 1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) +
+          d / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-1 * (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+            ((1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) / (1 - d))) =
+          (1 - d) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) * (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> - d) /
+            ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) ^ 2 * (1 - d)) := by
+        field_simp
+        ring
+      rw [key]
+      exact <span data-d="233">div_pos</span> (<span data-d="230">mul_pos</span> hr (by linarith [hd&#x27;.2])) (by positivity)
+    intro x hx y hy hxy
+    have hx1 : x &lt; 1 := by linarith [hx.2]
+    have hy1 : y &lt; 1 := by linarith [hy.2]
+    simp only
+    rw [(<span data-d="227">p.demIncomeZero_eq_of_lt_one</span> hx1).2, (<span data-d="227">p.demIncomeZero_eq_of_lt_one</span> hy1).2]
+    exact hF hx hy hxy
+  · have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+    have hw := <span data-d="265">p.demWage_pos</span> hδ.2
+    have hδ0 : δ * δ⁻¹ = 1 := <span data-d="266">mul_inv_cancel₀</span> hδ.1.ne&#x27;
+    rw [<span data-d="225">demIncomeZero</span>]
+    field_simp
+    linear_combination hδ0</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.demWage_eq_mul</code><a class="loc" href="src-DemOlig.Regimes.html#L326-L333" title="The source, lines 326–333">DemOlig/Regimes.lean:326</a></div><pre class="lean"><code>theorem <span data-d="267">demWage_eq_mul</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ &lt; 1) :
+    <span data-d="25">p.demWage</span> δ = (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) * (1 - δ)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="267">demWage_eq_mul</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ &lt; 1) :
+    <span data-d="25">p.demWage</span> δ = (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) * (1 - δ) := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ
+  rw [<span data-d="25">demWage</span>, ← <span data-d="268">Real.rpow_add_one</span> h1δ.ne&#x27;]
+  congr 1
+  field_simp
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.demIncomeZero_eq_of_lt_one</code><a class="loc" href="src-DemOlig.Regimes.html#L338-L350" title="The source, lines 338–350">DemOlig/Regimes.lean:338</a></div><pre class="lean"><code>theorem <span data-d="227">demIncomeZero_eq_of_lt_one</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ &lt; 1) :
+    <span data-d="225">p.demIncomeZero</span> δ = (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+        (1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * δ) ∧
+      <span data-d="225">p.demIncomeZero</span> δ - <span data-d="25">p.demWage</span> δ =
+        δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="227">demIncomeZero_eq_of_lt_one</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ &lt; 1) :
+    <span data-d="225">p.demIncomeZero</span> δ = (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+        (1 + <span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * δ) ∧
+      <span data-d="225">p.demIncomeZero</span> δ - <span data-d="25">p.demWage</span> δ =
+        δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) ^ (<span data-d="9">p.α</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ
+  rw [<span data-d="225">demIncomeZero</span>, <span data-d="267">p.demWage_eq_mul</span> hδ]
+  constructor
+  · field_simp
+    ring
+  · field_simp
+    ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.demIncomeZero_pos</code><a class="loc" href="src-DemOlig.Regimes.html#L354-L359" title="The source, lines 354–359">DemOlig/Regimes.lean:354</a></div><pre class="lean"><code>theorem <span data-d="253">demIncomeZero_pos</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="224">Ico</span> 0 1) : 0 &lt; <span data-d="225">p.demIncomeZero</span> δ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="253">demIncomeZero_pos</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="224">Ico</span> 0 1) : 0 &lt; <span data-d="225">p.demIncomeZero</span> δ := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+  have := hδ.1
+  rw [<span data-d="225">demIncomeZero</span>]
+  exact <span data-d="230">mul_pos</span> (<span data-d="265">p.demWage_pos</span> hδ.2) (by positivity)</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="dep_graph.html#RES-10" title="Democratic budget and income">RES-10 <span>B^D, nu^D, I^D</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="proof-no_entrants.html#lem:no_entrants" title="Attackers admit no entrants">RES-53 <span>lem:no_entrants</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:cases" title="The case distinction">RES-60 <span>R(phi-1) below and above delta*</span></a><a class="chip" href="subsubsec-od_size.html#lem:od_size" title="Size of the democracy">RES-61 <span>deterring share falls in P_D; size bound</span></a><a class="chip" href="appendix-tribute.html#par:tribute_setting" title="Deterrence with tribute, oligarchy and democracy">RES-62 <span>tribute conditions (OD)</span></a><a class="chip" href="appendix-tribute.html#step:lem:tribute:buy" title="The democracy buys the peace">STEP-55 <span>tribute, step 2</span></a><a class="chip" href="appendix-tribute.html#step:lem:tribute:unarmed" title="An unarmed oligarchy">STEP-56 <span>tribute, step 3</span></a><a class="chip" href="appendix-tribute.html#step:lem:tribute:low" title="No tribute at low capacity">STEP-54 <span>tribute, step 1</span></a><a class="chip" href="appendix-tribute.html#lem:tribute" title="Tribute">RES-65 <span>lem:tribute</span></a><a class="chip" href="appendix-preliminaries.html#par:full_mobilisation" title="Full mobilisation">RES-34 <span>I^D(0) facts</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:breadth" title="Breadth">STEP-15 <span>od_statics (breadth)</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:capacity" title="State capacity">STEP-17 <span>od_statics (capacity)</span></a><a class="chip" href="appendix-od_tax.html#step:prop:od_peace:reduction" title="Peace between oligarchies makes the democracy willing">STEP-21 <span>od_peace, part 2, taxes, steps 1-3</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:bounds" title="Bounds on the boundary">STEP-25 <span>od_vs_oo, step 2</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:derivative" title="The derivative along the boundary">STEP-58 <span>od_vs_oo, step 4</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:conclusion" title="Conclusion: the interval of pacified elites">STEP-29 <span>od_vs_oo, step 9</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:positive" title="A positive switch capacity">STEP-59 <span>od_vs_oo, step 10</span></a><a class="chip" href="appendix-capacity.html#step:lem:capacity_race:democracies" title="Two democracies build no state">STEP-30 <span>capacity_race, part 1</span></a><a class="chip" href="appendix-capacity.html#step:lem:capacity_race:mixed" title="An oligarchy and a democracy">STEP-32 <span>capacity_race, parts 3-4</span></a><a class="chip" href="appendix-prize.html#step:lem:equilibrium:hyp" title="Regularity of the pairings">STEP-40 <span>eq: regularity</span></a><a class="chip" href="appendix-prize.html#step:lem:equilibrium:victory" title="Victory pays">STEP-46 <span>eq: victory pays</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-56">RES-56 in the dependency graph</a></div></div></div></details><details class="lean" id="lean-RES-34"><summary><span class="tag ok">Lean</span><span class="sum-names">oligDem_full_mobilisation</span><span class="sum-status">RES-34 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.oligDem_full_mobilisation</code><a class="loc" href="src-DemOlig.Contest.OligDem.html#L732-L764" title="The source, lines 732–764">DemOlig/Contest/OligDem.lean:732</a></div><pre class="lean"><code>theorem <span data-d="269">oligDem_full_mobilisation</span> {N P PD δ τ₀ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hPD : 0 &lt; PD)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hτ₀ : τ₀ ∈ <span data-d="224">Ico</span> 0 1) (hA5 : <span data-d="193">p.wage</span> τ₀ N P ≤ <span data-d="38">p.barrierProfit</span> τ₀ N P) :
+    0 &lt; <span data-d="206">p.lamO</span> δ N P ∧ <span data-d="206">p.lamO</span> δ N P ≤ <span data-d="225">p.demIncomeZero</span> δ ∧ <span data-d="225">p.demIncomeZero</span> δ ≤ 1 ∧
+    <span data-d="207">p.θ</span> δ N P PD &lt; 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ ∧
+    <span data-d="204">p.relStrengthOD</span> δ N P PD = P / PD * (((1 - N / P) / (1 - <span data-d="60">p.νD</span> δ)) ^ (1 - <span data-d="195">p.νbar</span>) *
+      ((N / P) / <span data-d="60">p.νD</span> δ) ^ <span data-d="195">p.νbar</span>) ∧
+    (∀ (g : <span data-d="41">ℝ</span>) (h : g ∈ <span data-d="217">Ioo</span> 0 1), (<span data-d="62">p.withγ</span> g h).<span data-d="205">ωO</span> N P PD = <span data-d="205">p.ωO</span> N P PD ∧
+      (<span data-d="62">p.withγ</span> g h).<span data-d="206">lamO</span> δ N P = <span data-d="206">p.lamO</span> δ N P ∧ (<span data-d="62">p.withγ</span> g h).θ δ N P PD = <span data-d="207">p.θ</span> δ N P PD) ∧
+    (P ≤ PD → <span data-d="89">p.ω</span> (N / P) ≤ <span data-d="205">p.ωO</span> N P PD ∧ (2 : <span data-d="41">ℝ</span>) ^ <span data-d="171">p.ρ</span> &lt; <span data-d="89">p.ω</span> (N / P))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="269">oligDem_full_mobilisation</span> {N P PD δ τ₀ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hPD : 0 &lt; PD)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hτ₀ : τ₀ ∈ <span data-d="224">Ico</span> 0 1) (hA5 : <span data-d="193">p.wage</span> τ₀ N P ≤ <span data-d="38">p.barrierProfit</span> τ₀ N P) :
+    0 &lt; <span data-d="206">p.lamO</span> δ N P ∧ <span data-d="206">p.lamO</span> δ N P ≤ <span data-d="225">p.demIncomeZero</span> δ ∧ <span data-d="225">p.demIncomeZero</span> δ ≤ 1 ∧
+    <span data-d="207">p.θ</span> δ N P PD &lt; 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ ∧
+    <span data-d="204">p.relStrengthOD</span> δ N P PD = P / PD * (((1 - N / P) / (1 - <span data-d="60">p.νD</span> δ)) ^ (1 - <span data-d="195">p.νbar</span>) *
+      ((N / P) / <span data-d="60">p.νD</span> δ) ^ <span data-d="195">p.νbar</span>) ∧
+    (∀ (g : <span data-d="41">ℝ</span>) (h : g ∈ <span data-d="217">Ioo</span> 0 1), (<span data-d="62">p.withγ</span> g h).<span data-d="205">ωO</span> N P PD = <span data-d="205">p.ωO</span> N P PD ∧
+      (<span data-d="62">p.withγ</span> g h).<span data-d="206">lamO</span> δ N P = <span data-d="206">p.lamO</span> δ N P ∧ (<span data-d="62">p.withγ</span> g h).θ δ N P PD = <span data-d="207">p.θ</span> δ N P PD) ∧
+    (P ≤ PD → <span data-d="89">p.ω</span> (N / P) ≤ <span data-d="205">p.ωO</span> N P PD ∧ (2 : <span data-d="41">ℝ</span>) ^ <span data-d="171">p.ρ</span> &lt; <span data-d="89">p.ω</span> (N / P)) := by
+  have hP : 0 &lt; P := hN.trans hNP
+  have hQ : N &lt; P + PD := by linarith
+  have hδ0 : δ ∈ <span data-d="224">Ico</span> 0 1 := ⟨hδ.1.le, hδ.2⟩
+  have hI0 := <span data-d="253">p.demIncomeZero_pos</span> hδ0
+  have hPi0 := <span data-d="270">p.barrierProfit_pos</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ hN hNP
+  obtain ⟨-, hPi1, -, -, -⟩ := <span data-d="272">p.freeExit_bounds</span> hτ₀ hN hNP hA5
+  have hI1 := (<span data-d="229">p.demIncomeZero_deriv</span>.2.2.2.2 δ hδ).le
+  obtain ⟨-, -, hratio⟩ := <span data-d="256">p.demIncomeZero_sub_demWage</span>
+  have hgap := (<span data-d="30">p.demIncome_eq</span> hδ hPD (<span data-d="273">p.demFullBudget_pos</span> hδ hPD).le <span data-d="254">le_rfl</span>).2.2.1
+  have hw2 := (<span data-d="274">p.wage_spec</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ hN hQ).2.2.1
+  refine ⟨<span data-d="233">div_pos</span> hI0 hPi0, <span data-d="275">div_le_self</span> hI0.le hPi1, hI1, ?_, ?_,
+    fun g h ↦ <span data-d="276">p.oligDem_objects_withγ</span> hN hNP hPD g h, fun hPP ↦ ?_⟩
+  · rw [θ, ← hratio δ hδ]
+    exact <span data-d="277">div_lt_div_of_pos_right</span> (by linarith) hgap
+  · rw [(<span data-d="115">p.oligDem_objects_eq</span> hN hNP hδ).2.2 PD hPD, (<span data-d="278">p.relStrength_eq</span> hδ hN hNP).1]
+  · have hν : N / P ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨<span data-d="233">div_pos</span> hN hP, (<span data-d="247">div_lt_one</span> hP).2 hNP⟩
+    refine ⟨?_, ((<span data-d="279">p.ω_lam_props</span>).2.2.2.2.2 _ hν).1⟩
+    rw [(<span data-d="280">p.ωO_eq</span> hN hNP hPD).1, ω]
+    have hPN : 0 &lt; P - N := <span data-d="237">sub_pos</span>.2 hNP
+    have e : (2 - N / P) / (1 - N / P) = (P + P - N) / (P - N) := by field_simp; ring
+    rw [e]
+    have hPPN : 0 &lt; P + P - N := by linarith
+    refine <span data-d="281">Real.rpow_le_rpow</span> (by positivity) ?_ p.ρ_pos.le
+    exact <span data-d="282">div_le_div_of_nonneg_right</span> (by linarith) hPN.le</code></pre></details></div><div class="remark"><div class="remark-text"><p>The facts about a fully mobilised democracy that the proofs use: <span class="math inline">0&lt;\lambda_O\le I^D(0)\le1\text{,}</span> the bound <span class="math inline">\varphi&lt;1+(1-\alpha\eta)(1-\delta)/\delta</span> of Section <span class="xref ext" title="Section 4.4 of the paper">4.4</span>, the closed form of <span class="math inline">R</span> (in which <span class="math inline">\delta</span> enters only through <span class="math inline">\nu^D\text{),}</span> that <span class="math inline">\omega_O\text{,}</span> <span class="math inline">\lambda_O</span> and <span class="math inline">\varphi</span> do not depend on <span class="math inline">\gamma\text{,}</span> and <span class="math inline">\omega_O\ge\omega&gt;2^\rho</span> for <span class="math inline">P_D\ge P\text{.}</span> Free exit is used only for <span class="math inline">\lambda_O\le I^D(0)\text{.}</span> Follows the paper directly.</p></div><div class="aud" id="AUD-22"><div class="aud-head"><b>AUD-22</b> <span class="aud-class">representation</span></div><dl><dt>The paper</dt><dd>free exit at the peacetime tax</dd><dt>The formalisation</dt><dd>free exit at some tax <code>τ₀ ∈ [0,1)</code>: the proofs use it only through <code>N ≤ (1−ρ)P</code> (RES-15); where the elite share varies (Proposition 4, <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a>, STEP-20) as <code>ν ≤ 1−ρ</code>, which is free exit at a zero tax</dd></dl></div></div><details class="support"><summary>Supporting declarations (1)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.oligDem_objects_withγ</code><a class="loc" href="src-DemOlig.Contest.OligDem.html#L707-L724" title="The source, lines 707–724">DemOlig/Contest/OligDem.lean:707</a></div><pre class="lean"><code>theorem <span data-d="276">oligDem_objects_withγ</span> {N P PD δ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hPD : 0 &lt; PD)
+    (g : <span data-d="41">ℝ</span>) (h : g ∈ <span data-d="217">Ioo</span> 0 1) :
+    (<span data-d="62">p.withγ</span> g h).<span data-d="205">ωO</span> N P PD = <span data-d="205">p.ωO</span> N P PD ∧
+      (<span data-d="62">p.withγ</span> g h).<span data-d="206">lamO</span> δ N P = <span data-d="206">p.lamO</span> δ N P ∧ (<span data-d="62">p.withγ</span> g h).θ δ N P PD = <span data-d="207">p.θ</span> δ N P PD</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="276">oligDem_objects_withγ</span> {N P PD δ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hPD : 0 &lt; PD)
+    (g : <span data-d="41">ℝ</span>) (h : g ∈ <span data-d="217">Ioo</span> 0 1) :
+    (<span data-d="62">p.withγ</span> g h).<span data-d="205">ωO</span> N P PD = <span data-d="205">p.ωO</span> N P PD ∧
+      (<span data-d="62">p.withγ</span> g h).<span data-d="206">lamO</span> δ N P = <span data-d="206">p.lamO</span> δ N P ∧ (<span data-d="62">p.withγ</span> g h).θ δ N P PD = <span data-d="207">p.θ</span> δ N P PD := by
+  have hP : 0 &lt; P := hN.trans hNP
+  have hQ : N &lt; P + PD := by linarith
+  have hinv : ∀ Q : <span data-d="41">ℝ</span>, N &lt; Q →
+      (<span data-d="62">p.withγ</span> g h).<span data-d="38">barrierProfit</span> 0 N Q = <span data-d="38">p.barrierProfit</span> 0 N Q ∧
+        (<span data-d="62">p.withγ</span> g h).<span data-d="193">wage</span> 0 N Q = <span data-d="193">p.wage</span> 0 N Q := by
+    intro Q hNQ
+    obtain ⟨a1, a2, -⟩ := (<span data-d="62">p.withγ</span> g h).<span data-d="283">warPayoff_eq</span> hN hNQ
+    obtain ⟨b1, b2, -⟩ := <span data-d="283">p.warPayoff_eq</span> hN hNQ
+    simp only [<span data-d="284">oligWinPayoff</span>, <span data-d="285">oligDefeatPayoff</span>] at a1 a2 b1 b2
+    exact ⟨a1.trans b1.symm, a2.trans b2.symm⟩
+  obtain ⟨e1, e3⟩ := hinv (P + PD) hQ
+  obtain ⟨e2, -⟩ := hinv P hNP
+  refine ⟨by rw [<span data-d="205">ωO</span>, <span data-d="205">ωO</span>, e1, e2], by rw [<span data-d="206">lamO</span>, <span data-d="206">lamO</span>, e2]; <span data-d="245">rfl</span>, ?_⟩
+  rw [θ, θ, e3]; <span data-d="245">rfl</span></code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="dep_graph.html#RES-10" title="Democratic budget and income">RES-10 <span>B^D, nu^D, I^D</span></a><a class="chip" href="trust.html#DEF-24" title="Oligarchy and democracy of equal size">DEF-24 <span>R, lambda_O, phi</span></a><a class="chip" href="dep_graph.html#RES-16" title="Relative strength">RES-16 <span>R</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a><a class="chip" href="appendix-preliminaries.html#par:full_mobilisation" title="Democratic income and capacity">RES-56 <span>I^D(0) in delta</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-od_cs.html#step:lem:tax_cap:ineq" title="The tax-cap inequality">STEP-49 <span>tax_cap, step 1</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:cases" title="Willingness to arm, rewritten">STEP-16 <span>phi - 1 identity</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:capacity" title="State capacity">STEP-17 <span>od_statics (capacity)</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:gamma" title="Capital intensity">STEP-18 <span>od_statics (gamma)</span></a><a class="chip" href="appendix-od_tax.html#eq:dem_cost" title="What peace costs the democracy">RES-42 <span>eq:dem_cost</span></a><a class="chip" href="appendix-od_tax.html#step:prop:od_peace:costs" title="Orders of the costs of peace">STEP-20 <span>od_peace, part 3</span></a><a class="chip" href="appendix-od_tax.html#step:prop:od_peace:reduction" title="Peace between oligarchies makes the democracy willing">STEP-21 <span>od_peace, part 2, taxes, steps 1-3</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:peace" title="Entry does not pay in peace">STEP-39 <span>no_entry, second part</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A5">A5 <span>Free exit</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-34">RES-34 in the dependency graph</a></div></div></div></details>
+<div class="result lemma" id="lem:low_taxes"><p><a class="head" href="#lem:low_taxes">Lemma B.1</a> (Low taxes). At every tax, <span class="math inline">\varepsilon_\sigma(\tau)\geq1-\varepsilon_\pi(\tau)/\rho\text{.}</span> Every tax with <span class="math inline">\pi(\tau)\geq2^{\rho-1}</span> satisfies <span class="math display">\varepsilon_\pi(\tau)\;\leq\;\big(1.075+0.075\,\rho\big)\big(-\ln\pi(\tau)\big)\;\leq\;\big(1.075+0.075\,\rho\big)(1-\rho)\ln2\;&lt;\;0.16</span> and hence <span class="math inline">\varepsilon_\sigma(\tau)&gt;0.8\text{.}</span></p>
+</div><details class="lean" id="lean-RES-69"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_low_taxes</span><span class="sum-status">RES-69 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_low_taxes</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1630-L1648" title="The source, lines 1630–1648">DemOlig/Contest/OligOlig.lean:1630</a></div><pre class="lean"><code>theorem <span data-d="137">lem_low_taxes</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) :
+    1 - <span data-d="208">p.επ</span> τ / <span data-d="171">p.ρ</span> ≤ <span data-d="209">p.εσ</span> τ ∧
+      (<span data-d="218">p.POP</span> → (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ →
+        <span data-d="208">p.επ</span> τ ≤ (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ∧
+        (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ≤
+          (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 ∧
+        (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 &lt; 0.16 ∧
+        0.8 &lt; <span data-d="209">p.εσ</span> τ)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="137">lem_low_taxes</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) :
+    1 - <span data-d="208">p.επ</span> τ / <span data-d="171">p.ρ</span> ≤ <span data-d="209">p.εσ</span> τ ∧
+      (<span data-d="218">p.POP</span> → (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ →
+        <span data-d="208">p.επ</span> τ ≤ (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ∧
+        (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ≤
+          (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 ∧
+        (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 &lt; 0.16 ∧
+        0.8 &lt; <span data-d="209">p.εσ</span> τ) := by
+  obtain ⟨-, h2, h3⟩ := <span data-d="219">p.lem_low_taxes_step2</span> hτ
+  have e : 1 - <span data-d="208">p.επ</span> τ / <span data-d="171">p.ρ</span> = 1 - τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ := by rw [<span data-d="208">επ</span>]; ring
+  refine ⟨by rw [e, <span data-d="209">εσ</span>]; exact h2, fun hPOP hπ ↦ ?_⟩
+  obtain ⟨⟨-, hcap, -⟩, -, -, hs, -⟩ := <span data-d="220">p.lem_low_taxes_step1</span> hPOP hτ hπ
+  have hc := <span data-d="221">mul_le_mul_of_nonneg_left</span> hcap
+    (by linarith [<span data-d="1">p.ρ_pos</span>] : (0 : <span data-d="41">ℝ</span>) ≤ 1.075 + 0.075 * <span data-d="171">p.ρ</span>)
+  have e2 : (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2) =
+      (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 := by ring
+  refine ⟨hs, by linarith, <span data-d="98">lem_low_taxes_step1_bound</span> ⟨hPOP, <span data-d="2">p.ρ_lt_one</span>⟩, ?_⟩
+  rw [<span data-d="209">εσ</span>]
+  exact (h3 hPOP hπ).2</code></pre></details></div><div class="remark"><div class="remark-text"><p>The lemma at every <span class="math inline">\tau\in(0,1)\text{,}</span> where <span class="math inline">\varepsilon_\sigma=\tau\sigma&#x27;/\sigma</span> is defined, with <span class="math inline">\varepsilon_\pi</span> and <span class="math inline">\varepsilon_\sigma</span> of RES-30. (POP), a standing assumption of the paper, is a hypothesis of the second part only, which is an implication under <span class="math inline">\pi(\tau)\ge2^{\rho-1}\text{;}</span> the first part holds without it. Follows the paper directly.</p></div></div><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-preliminaries.html#step:lem:low_taxes:income" title="Bounds on the peace income">STEP-05 <span>low_taxes, step 1</span></a><a class="chip" href="appendix-preliminaries.html#step:lem:low_taxes:army" title="Growth of the peacetime army">STEP-07 <span>low_taxes, step 2</span></a><a class="chip" href="appendix-preliminaries.html#eq:T_notation" title="Elasticities in the tax">RES-30 <span>taxRatio, eps_pi, eps_sigma</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-symmetric_peace.html#step:lem:symmetric2:requirement" title="Growth of the critical share">STEP-06 <span>symmetric2, step 1</span></a><a class="chip" href="appendix-symmetric_peace.html#step:lem:symmetric2:final" title="The final inequality">STEP-08 <span>symmetric2, step 2</span></a><a class="chip" href="appendix-symmetric_peace.html#lem:symmetric2" title="The army outgrows the requirement">RES-28 <span>lem:symmetric2</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:income" title="Income falls in N at a given budget or strength">STEP-38 <span>no_entry, first part</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:decisive" title="The decisive tax">STEP-27 <span>od_vs_oo, step 3</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:derivative" title="The derivative along the boundary">STEP-58 <span>od_vs_oo, step 4</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-69">RES-69 in the dependency graph</a></div></div></div></details>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(6)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-5"><span class="math inline">\tau\text{,}</span> <span class="math inline">\tau^R\text{,}</span> <span class="math inline">\tau^s</span></a></td><td>tax, revenue-maximising and strength-maximising tax</td></tr><tr><td><a href="appendix-notation.html#notation-6"><span class="math inline">\psi(\tau)</span></a></td><td>total labour share of output, <span class="math inline">(1-\alpha)\eta(1-\tau)+(1-\gamma)\tau</span></td></tr><tr><td><a href="appendix-notation.html#notation-8"><span class="math inline">s(\tau,N)\text{,}</span> <span class="math inline">\nu^s</span></a></td><td>military strength; strength-maximising share <span class="math inline">\gamma(1-\rho)</span></td></tr><tr><td><a href="appendix-notation.html#notation-15"><span class="math inline">\pi(\tau)</span></a></td><td>elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-17"><span class="math inline">\sigma(\tau)</span></a></td><td>peacetime share of full strength, <span class="math inline">s(\tau,N)/\bar s^O(N)</span></td></tr><tr><td><a href="appendix-notation.html#notation-26"><span class="math inline">\varepsilon_\pi\text{,}</span> <span class="math inline">\varepsilon_\sigma</span></a></td><td>elasticities of <span class="math inline">\pi</span> and <span class="math inline">\sigma</span> in the tax; <span class="math inline">\varepsilon_\tau=(1-\tau)\,\varepsilon_\pi</span></td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> A tax that leaves the elite at least the share <span class="math inline">2^{\rho-1}</span> of its unarmed income is low, at most <span class="math inline">1-2^{-1/5}&lt;0.13\text{,}</span> and at a low tax each part of the loss <span class="math inline">-\ln\pi</span> grows almost in proportion to the tax, so that the elasticity of <span class="math inline">\pi</span> is close to the loss itself. Strength responds to the tax through the same channels as the peace income, each weighted by at most <span class="math inline">\frac1\rho\text{,}</span> so that its elasticity falls short of one by at most <span class="math inline">\varepsilon_\pi/\rho\text{.}</span></p>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:low_taxes:income"><p><a class="head" href="#step:lem:low_taxes:income">Step 1</a> (bounds on <span class="math inline">\pi</span>). <em>Under (POP), every tax with <span class="math inline">\pi(\tau)\geq2^{\rho-1}</span> satisfies (<a class="xref" href="appendix-preliminaries.html#eq:incomecap" data-eq="eq:incomecap">B.8</a>) to (<a class="xref" href="appendix-preliminaries.html#eq:incomeelasticity" data-eq="eq:incomeelasticity">B.11</a>): the elasticity <span class="math inline">\varepsilon_\pi(\tau)</span> of the peace income in the tax is at most <span class="math inline">1.075+0.075\rho</span> times <span class="math inline">-\ln\pi(\tau)\text{,}</span> which is at most <span class="math inline">(1-\rho)\ln2\text{,}</span> so that <span class="math inline">\varepsilon_\pi(\tau)&lt;0.16\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-05"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_low_taxes_step1, lem_low_taxes_step1_const, lem_low_taxes_step1_θcap, lem_low_taxes_step1_bound</span><span class="sum-status">STEP-05 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_low_taxes_step1</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L984-L1074" title="The source, lines 984–1074">DemOlig/Contest/OligOlig.lean:984</a></div><pre class="lean"><code>theorem <span data-d="220">lem_low_taxes_step1</span> (hPOP : <span data-d="218">p.POP</span>) {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) :
+    (0 &lt; -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) ∧ -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) ≤ (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 ∧
+      (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 ≤ <span data-d="37">Real.log</span> 2 / 5) ∧
+    (<span data-d="37">Real.log</span> (1 / (1 - τ)) ≤ (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ∧
+      (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ≤ <span data-d="37">Real.log</span> 2 / 5) ∧
+    (τ / ((1 - τ) * <span data-d="37">Real.log</span> (1 / (1 - τ))) ≤ ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5) ∧
+      ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5) &lt; 1.075) ∧
+    τ * <span data-d="95">p.negLogDerivπ</span> τ ≤ (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ∧
+    τ * <span data-d="95">p.negLogDerivπ</span> τ &lt; 0.16</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="220">lem_low_taxes_step1</span> (hPOP : <span data-d="218">p.POP</span>) {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) :
+    (0 &lt; -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) ∧ -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) ≤ (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 ∧
+      (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 ≤ <span data-d="37">Real.log</span> 2 / 5) ∧
+    (<span data-d="37">Real.log</span> (1 / (1 - τ)) ≤ (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ∧
+      (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ≤ <span data-d="37">Real.log</span> 2 / 5) ∧
+    (τ / ((1 - τ) * <span data-d="37">Real.log</span> (1 / (1 - τ))) ≤ ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5) ∧
+      ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5) &lt; 1.075) ∧
+    τ * <span data-d="95">p.negLogDerivπ</span> τ ≤ (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ∧
+    τ * <span data-d="95">p.negLogDerivπ</span> τ &lt; 0.16 := by
+  obtain ⟨hτ0, hτ1⟩ := hτ
+  have h1τ : 0 &lt; 1 - τ := <span data-d="237">sub_pos</span>.2 hτ1
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have hd1 : 1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span> &lt; 1 := by have := <span data-d="230">mul_pos</span> <span data-d="231">p.α_pos</span> <span data-d="232">p.η_pos</span>; linarith
+  have hc1 : 0 &lt; <span data-d="291">p.c1</span> := by rw [<span data-d="291">c1</span>]; positivity
+  have ha : 0 &lt; (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="297">p.α_lt_one</span>) <span data-d="232">p.η_pos</span>
+  obtain ⟨hψ, hψlow, -, -⟩ := <span data-d="288">p.ψ_bounds</span> ⟨hτ0.le, hτ1.le⟩
+  have hψ0 : <span data-d="192">p.ψ</span> 0 = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> := (<span data-d="321">p.ψ_identities</span> 0).1
+  have hl2 : 0 &lt; <span data-d="37">Real.log</span> 2 := <span data-d="322">Real.log_pos</span> (by norm_num)
+  have hπpos := <span data-d="323">p.π_pos</span> ⟨hτ0.le, hτ1⟩
+  have hπ1 : <span data-d="203">p.π</span> τ &lt; 1 := by
+    have := <span data-d="324">p.π_props</span>.2.1 ⟨<span data-d="254">le_rfl</span>, <span data-d="325">zero_le_one</span>⟩ ⟨hτ0.le, hτ1.le⟩ hτ0
+    rwa [<span data-d="324">p.π_props</span>.2.2.1] at this
+  -- `−ln π = π_A + π_B` with `π_A = c₁ L`, `L = ln(1/(1−τ)) &gt; 0`, `π_B = ρ ln(ψ/((1−α)η))`
+  obtain ⟨L, hL⟩ : ∃ L, L = <span data-d="37">Real.log</span> (1 / (1 - τ)) := ⟨_, <span data-d="245">rfl</span>⟩
+  have hL0 : 0 &lt; L := by rw [hL]; exact <span data-d="322">Real.log_pos</span> (by rw [<span data-d="326">lt_div_iff₀</span> h1τ]; linarith)
+  have hsplit := <span data-d="327">p.neg_log_π_eq</span> ⟨hτ0.le, hτ1⟩
+  rw [← hL] at hsplit
+  -- `π_B ≥ −ρL`, as `ψ(τ)/((1−α)η) ≥ 1 − τ`
+  have hB : -(<span data-d="171">p.ρ</span> * L) ≤ <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> (<span data-d="192">p.ψ</span> τ / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) := by
+    have : <span data-d="37">Real.log</span> (1 - τ) ≤ <span data-d="37">Real.log</span> (<span data-d="192">p.ψ</span> τ / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) :=
+      <span data-d="328">Real.log_le_log</span> h1τ (by rw [<span data-d="313">le_div_iff₀</span> ha]; linarith)
+    have hL&#x27; : L = -<span data-d="37">Real.log</span> (1 - τ) := by rw [hL, <span data-d="329">one_div</span>, <span data-d="330">Real.log_inv</span>]
+    have := <span data-d="221">mul_le_mul_of_nonneg_left</span> this hρ.le
+    rw [hL&#x27;]
+    linarith
+  -- (B.8) (`eq:incomecap`)
+  have hneg0 : 0 &lt; -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) := <span data-d="331">neg_pos</span>.2 (<span data-d="332">Real.log_neg</span> hπpos hπ1)
+  have hcap : -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) ≤ (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 := by
+    have h := <span data-d="328">Real.log_le_log</span> (by positivity) hπ
+    rw [<span data-d="244">Real.log_rpow</span> (by norm_num)] at h
+    linarith
+  have hPOP&#x27; : (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 ≤ <span data-d="37">Real.log</span> 2 / 5 := by
+    have : (1 : <span data-d="41">ℝ</span>) - <span data-d="171">p.ρ</span> ≤ 1 / 5 := by unfold <span data-d="218">POP</span> at hPOP; linarith
+    have := <span data-d="333">mul_le_mul_of_nonneg_right</span> this hl2.le
+    linarith
+  -- (B.10): `−ln π ≥ c₁L − ρL = L/(1−αη)`
+  have htau : L ≤ (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) := by
+    have hc : <span data-d="291">p.c1</span> * L - <span data-d="171">p.ρ</span> * L = L / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by rw [<span data-d="291">c1</span>]; field_simp; ring
+    have : L / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) ≤ -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) := by linarith
+    rwa [<span data-d="299">div_le_iff₀</span> hd, <span data-d="314">mul_comm</span>] at this
+  have hdx : (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ≤ -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) :=
+    <span data-d="311">mul_le_of_le_one_left</span> hneg0.le hd1.le
+  have htau2 : (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) ≤ <span data-d="37">Real.log</span> 2 / 5 := by linarith
+  -- (B.10) (`eq:thetacap`)
+  have hθ := <span data-d="334">lem_low_taxes_step1_θcap</span> ⟨hτ0, hτ1⟩ (by rw [← hL]; linarith)
+  have hconst := <span data-d="97">lem_low_taxes_step1_const</span>
+  suffices hfin : τ * <span data-d="95">p.negLogDerivπ</span> τ ≤ (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) by
+    refine ⟨⟨hneg0, hcap, hPOP&#x27;⟩, ⟨by rw [← hL]; exact htau, htau2⟩, ⟨hθ, hconst⟩, hfin, ?_⟩
+    -- `ε_π &lt; 0.16`, as `(1.075 + 0.075ρ)(1−ρ) ln 2 &lt; 0.16`
+    have hb := <span data-d="98">lem_low_taxes_step1_bound</span> ⟨hPOP, <span data-d="2">p.ρ_lt_one</span>⟩
+    have hc := <span data-d="221">mul_le_mul_of_nonneg_left</span> hcap (by linarith : (0 : <span data-d="41">ℝ</span>) ≤ 1.075 + 0.075 * <span data-d="171">p.ρ</span>)
+    have e : (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2) =
+        (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2 := by ring
+    linarith
+  -- (B.12): `τA ≤ 1.075 π_A` and `τD ≤ π_B` (from `ln x ≤ x − 1` at `x = ψ(0)/ψ(τ)`)
+  rw [← hL] at hθ
+  have hA : τ * (<span data-d="291">p.c1</span> / (1 - τ)) ≤ 1.075 * (<span data-d="291">p.c1</span> * L) := by
+    have hθ&#x27; : τ / ((1 - τ) * L) ≤ 1.075 := hθ.trans hconst.le
+    have e : τ * (<span data-d="291">p.c1</span> / (1 - τ)) = <span data-d="291">p.c1</span> * L * (τ / ((1 - τ) * L)) := by field_simp
+    rw [e, <span data-d="314">mul_comm</span> (1.075 : <span data-d="41">ℝ</span>)]
+    exact <span data-d="221">mul_le_mul_of_nonneg_left</span> hθ&#x27; (<span data-d="230">mul_pos</span> hc1 hL0).le
+  have hD : τ * (<span data-d="171">p.ρ</span> * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ)) ≤ <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> (<span data-d="192">p.ψ</span> τ / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) := by
+    have hlog := <span data-d="335">Real.log_le_sub_one_of_pos</span> (<span data-d="233">div_pos</span> ha hψ : 0 &lt; (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> / <span data-d="192">p.ψ</span> τ)
+    rw [<span data-d="336">Real.log_div</span> ha.ne&#x27; hψ.ne&#x27;] at hlog
+    rw [<span data-d="336">Real.log_div</span> hψ.ne&#x27; ha.ne&#x27;]
+    have e : (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> / <span data-d="192">p.ψ</span> τ - 1 = -(τ * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ)) := by
+      have := (<span data-d="321">p.ψ_identities</span> τ).2.2.1
+      field_simp
+      linarith
+    have h2 := <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith : τ * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ) ≤
+      <span data-d="37">Real.log</span> (<span data-d="192">p.ψ</span> τ) - <span data-d="37">Real.log</span> ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) hρ.le
+    linarith [show τ * (<span data-d="171">p.ρ</span> * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ)) = <span data-d="171">p.ρ</span> * (τ * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ)) by ring]
+  have hsum : τ * <span data-d="95">p.negLogDerivπ</span> τ = τ * (<span data-d="291">p.c1</span> / (1 - τ)) + τ * (<span data-d="171">p.ρ</span> * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ)) := by
+    rw [<span data-d="95">negLogDerivπ</span>]; ring
+  rw [hsum]
+  have hρL : <span data-d="171">p.ρ</span> * L ≤ <span data-d="171">p.ρ</span> * (-<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ)) := by
+    have : L ≤ -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> τ) := by linarith
+    exact <span data-d="221">mul_le_mul_of_nonneg_left</span> this hρ.le
+  linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.lem_low_taxes_step1_const</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L690-L694" title="The source, lines 690–694">DemOlig/Contest/OligOlig.lean:690</a></div><pre class="lean"><code>theorem <span data-d="97">lem_low_taxes_step1_const</span> :
+    ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5) &lt; 1.075</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="97">lem_low_taxes_step1_const</span> :
+    ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5) &lt; 1.075 := by
+  have h2 := <span data-d="337">Real.log_two_gt_d9</span>
+  rw [<span data-d="320">div_lt_iff₀</span> (by linarith)]
+  linarith [<span data-d="338">two_rpow_one_fifth_lt</span>]</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.lem_low_taxes_step1_θcap</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L714-L740" title="The source, lines 714–740">DemOlig/Contest/OligOlig.lean:714</a></div><pre class="lean"><code>theorem <span data-d="334">lem_low_taxes_step1_θcap</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hlog : <span data-d="37">Real.log</span> (1 / (1 - τ)) ≤ <span data-d="37">Real.log</span> 2 / 5) :
+    τ / ((1 - τ) * <span data-d="37">Real.log</span> (1 / (1 - τ))) ≤ ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="334">lem_low_taxes_step1_θcap</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hlog : <span data-d="37">Real.log</span> (1 / (1 - τ)) ≤ <span data-d="37">Real.log</span> 2 / 5) :
+    τ / ((1 - τ) * <span data-d="37">Real.log</span> (1 / (1 - τ))) ≤ ((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / (<span data-d="37">Real.log</span> 2 / 5) := by
+  obtain ⟨hτ0, hτ1⟩ := hτ
+  have h1τ : 0 &lt; 1 - τ := by linarith
+  set x := <span data-d="37">Real.log</span> (1 / (1 - τ)) with hx
+  have hx0 : 0 &lt; x := <span data-d="322">Real.log_pos</span> (by rw [<span data-d="326">lt_div_iff₀</span> h1τ]; linarith)
+  have hexp : <span data-d="39">Real.exp</span> x = 1 / (1 - τ) := <span data-d="339">Real.exp_log</span> (by positivity)
+  set X := <span data-d="37">Real.log</span> 2 / 5 with hX
+  have hX0 : 0 &lt; X := by rw [hX]; have := <span data-d="337">Real.log_two_gt_d9</span>; linarith
+  have h2X : <span data-d="39">Real.exp</span> X = (2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) := by
+    rw [<span data-d="340">Real.rpow_def_of_pos</span> (by norm_num), hX]; ring_nf
+  -- the chord of the convex `exp` over `[0, X]`
+  have hc := <span data-d="341">convexOn_exp</span>.2 (<span data-d="342">mem_univ</span> 0) (<span data-d="342">mem_univ</span> X) (by
+      have : x / X ≤ 1 := by rw [<span data-d="343">div_le_one</span> hX0]; exact hlog
+      linarith : (0 : <span data-d="41">ℝ</span>) ≤ 1 - x / X) (by positivity : (0 : <span data-d="41">ℝ</span>) ≤ x / X) (by ring)
+  simp only [<span data-d="344">smul_eq_mul</span>, mul_zero, <span data-d="345">zero_add</span>, <span data-d="346">Real.exp_zero</span>, <span data-d="347">mul_one</span>] at hc
+  have he : x / X * X = x := by field_simp
+  rw [he, hexp, h2X] at hc
+  have key : τ / (1 - τ) ≤ x * (((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / X) := by
+    have : τ / (1 - τ) = 1 / (1 - τ) - 1 := by field_simp; ring
+    rw [this]
+    have : x * (((2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - 1) / X) =
+        x / X * (2 : <span data-d="41">ℝ</span>) ^ ((1 : <span data-d="41">ℝ</span>) / 5) - x / X := by ring
+    linarith
+  rw [← <span data-d="312">div_div</span>, <span data-d="299">div_le_iff₀</span> hx0]
+  linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.lem_low_taxes_step1_bound</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L700-L707" title="The source, lines 700–707">DemOlig/Contest/OligOlig.lean:700</a></div><pre class="lean"><code>theorem <span data-d="98">lem_low_taxes_step1_bound</span> {ρ : <span data-d="41">ℝ</span>} (hρ : ρ ∈ <span data-d="224">Ico</span> (4 / 5 : <span data-d="41">ℝ</span>) 1) :
+    (1.075 + 0.075 * ρ) * (1 - ρ) * <span data-d="37">Real.log</span> 2 &lt; 0.16</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="98">lem_low_taxes_step1_bound</span> {ρ : <span data-d="41">ℝ</span>} (hρ : ρ ∈ <span data-d="224">Ico</span> (4 / 5 : <span data-d="41">ℝ</span>) 1) :
+    (1.075 + 0.075 * ρ) * (1 - ρ) * <span data-d="37">Real.log</span> 2 &lt; 0.16 := by
+  obtain ⟨h1, h2⟩ := hρ
+  have hl := <span data-d="348">Real.log_two_lt_d9</span>
+  have hl0 : 0 &lt; <span data-d="37">Real.log</span> 2 := <span data-d="322">Real.log_pos</span> (by norm_num)
+  have : (1.075 + 0.075 * ρ) * (1 - ρ) ≤ 1.15 * (1 / 5) :=
+    <span data-d="349">mul_le_mul</span> (by linarith) (by linarith) (by linarith) (by norm_num)
+  nlinarith</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step 1 of Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a>: the bounds (<a class="xref" href="appendix-preliminaries.html#eq:incomecap" data-eq="eq:incomecap">B.8</a>) to (<a class="xref" href="appendix-preliminaries.html#eq:incomeelasticity" data-eq="eq:incomeelasticity">B.11</a>) on the peace income where <span class="math inline">\pi\ge2^{\rho-1}\text{,}</span> under (POP), and <span class="math inline">\varepsilon_\pi&lt;0.16\text{.}</span> The constants are numerical lemmas of their own: <span class="math inline">(2^{1/5}-1)/(\frac15\ln2)&lt;1.075</span> (<code class="lean-inline"><span data-d="97">lem_low_taxes_step1_const</span></code>) and <span class="math inline">(1.075+0.075\rho)(1-\rho)\ln2&lt;0.16</span> (<code class="lean-inline"><span data-d="98">lem_low_taxes_step1_bound</span></code>), the latter through <span class="math inline">1.075+0.075\rho\le1.15</span> and <span class="math inline">1-\rho\le\frac15</span> where the paper evaluates the falling product at <span class="math inline">\rho=\frac45\text{.}</span> (<a class="xref" href="appendix-preliminaries.html#eq:thetacap" data-eq="eq:thetacap">B.10</a>) uses the chord of the convex exponential where the paper argues that <span class="math inline">(e^x-1)/x</span> increases. In the bound on the term <span class="math inline">D\text{,}</span> <span class="math inline">\ln x\le x-1</span> replaces the paper’s mean value argument. Follows the paper.</p></div></div><details class="support"><summary>Supporting declarations (1)</summary><div class="decl"><div class="decl-name"><code>DemOlig.two_rpow_one_fifth_lt</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L649-L654" title="The source, lines 649–654">DemOlig/Contest/OligOlig.lean:649</a></div><pre class="lean"><code>theorem <span data-d="338">two_rpow_one_fifth_lt</span> : (2 : <span data-d="41">ℝ</span>) ^ (1 / 5 : <span data-d="41">ℝ</span>) &lt; 1.1487</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="338">two_rpow_one_fifth_lt</span> : (2 : <span data-d="41">ℝ</span>) ^ (1 / 5 : <span data-d="41">ℝ</span>) &lt; 1.1487 := by
+  have h5 : ((2 : <span data-d="41">ℝ</span>) ^ (1 / 5 : <span data-d="41">ℝ</span>)) ^ 5 = 2 := by
+    rw [← <span data-d="350">Real.rpow_natCast</span>, ← <span data-d="351">Real.rpow_mul</span> (by norm_num)]; norm_num
+  by_contra h
+  have := <span data-d="352">pow_le_pow_left₀</span> (by norm_num) (<span data-d="353">not_lt</span>.1 h) 5
+  rw [h5] at this; norm_num at this</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="appendix-preliminaries.html#eq:dlogincome" title="Decline of the peace income">RES-27 <span>d ln pi bounds</span></a><a class="chip" href="dep_graph.html#RES-19" title="Prize and defeat payoff">RES-19 <span>omega, lambda</span></a><a class="chip" href="trust.html#DEF-09" title="Assumption (POP)">DEF-09 <span>(POP)</span></a><a class="chip" href="dep_graph.html#ML-05" title="Elementary inequalities for exp and log">ML-05 <span>Elementary inequalities for exp and log</span></a><a class="chip" href="dep_graph.html#ML-07" title="Convex functions">ML-07 <span>Convex functions</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-preliminaries.html#step:lem:low_taxes:army" title="Growth of the peacetime army">STEP-07 <span>low_taxes, step 2</span></a><a class="chip" href="appendix-preliminaries.html#lem:low_taxes" title="Low taxes">RES-69 <span>lem:low_taxes</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-05">STEP-05 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>We bound <span class="math inline">-\ln\pi(\tau)</span> and the tax, and then compare each term of <span class="target" id="eq:ln_normalised-income"></span><span class="math display">\begin{equation*}
+        -\ln \pi(\tau)
+        = \underbrace{\left(\frac{1}{1-\alpha\eta} + \rho\right)\ln\frac{1}{1-\tau}}_{(\text{B.7}\textrm{.A})} + \underbrace{\rho\ln\left(\frac{\psi(\tau)}{(1-\alpha)\eta}\right)}_{(\text{B.7}\textrm{.B})}
+        \tag{B.7}
+\end{equation*}</span> with <span class="math inline">\tau</span> times its derivative. As <span class="math inline">\pi(\tau)\geq2^{\rho-1}\text{,}</span> with (POP) <span class="target" id="eq:incomecap"></span><span class="math display">\begin{equation*}
+        0 \;&lt;\; -\ln\pi(\tau) \;\leq\; (1-\rho)\ln2 \;\leq\; \tfrac15\ln2.
+        \tag{B.8}
+\end{equation*}</span> Since <span class="math inline">(\text{B.7}\textrm{.B})\geq-\rho\ln\frac{1}{1-\tau}\text{,}</span> <span class="target" id="eq:taucap"></span><span class="math display">\begin{equation*}
+        \ln\frac{1}{1-\tau} \;\leq\; (1-\alpha\eta)\left(-\ln\pi(\tau)\right) \;\leq\; \tfrac15\ln2 .
+        \tag{B.9}
+\end{equation*}</span> The substitution <span class="math inline">\tau=1-e^{-u}</span> turns <span class="math inline">\frac{\tau}{(1-\tau)\ln\frac{1}{1-\tau}}</span> into <span class="math inline">(e^{u}-1)/u\text{,}</span> which is increasing; on the range <span class="math inline">u\leq\frac15\ln2</span> of (<a class="xref" href="appendix-preliminaries.html#eq:taucap" data-eq="eq:taucap">B.9</a>) it is below 1.075: <span class="target" id="eq:thetacap"></span><span class="math display">\begin{equation*}
+        \frac{\tau}{(1-\tau)\ln\frac{1}{1-\tau}} \;\leq\; \frac{2^{1/5}-1}{\tfrac15\ln2} \;&lt;\; 1.075.
+        \tag{B.10}
+\end{equation*}</span> Now <span class="math inline">\tau\,(\text{B.3}\textrm{.A})</span> equals the left-hand side of (<a class="xref" href="appendix-preliminaries.html#eq:thetacap" data-eq="eq:thetacap">B.10</a>) times <span class="math inline">(\text{B.7}\textrm{.A})\text{,}</span> and <span class="math inline">\tau\,(\text{B.3}\textrm{.B})\leq (\text{B.7}\textrm{.B})\text{,}</span> because <span class="math inline">(\text{B.3}\textrm{.B})</span> is nonincreasing in <span class="math inline">\tau</span> and <span class="math inline">(\text{B.7}\textrm{.B})</span> is its integral over <span class="math inline">[0,\tau]\text{.}</span> Hence <span class="math display">\begin{equation*}
+        \varepsilon_\pi(\tau) \leq 1.075\,(\text{B.7}\textrm{.A})+ (\text{B.7}\textrm{.B})
+        = 1.075\,(-\ln\pi(\tau))-0.075\,(\text{B.7}\textrm{.B}),
+\end{equation*}</span> and as <span class="math inline">-(\text{B.7}\textrm{.B})\leq\rho\ln\frac{1}{1-\tau}\leq\rho\,(-\ln\pi(\tau))</span> by (<a class="xref" href="appendix-preliminaries.html#eq:taucap" data-eq="eq:taucap">B.9</a>), <span class="target" id="eq:incomeelasticity"></span><span class="math display">\begin{equation*}
+        \varepsilon_\pi(\tau)
+        \;\leq\; \big(1.075+0.075\,\rho\big)\left(-\ln\pi(\tau)\right).
+        \tag{B.11}
+\end{equation*}</span> As <span class="math inline">(1.075+0.075\rho)(1-\rho)</span> falls in <span class="math inline">\rho\text{,}</span> (<a class="xref" href="appendix-preliminaries.html#eq:incomecap" data-eq="eq:incomecap">B.8</a>) and (<a class="xref" href="appendix-preliminaries.html#eq:incomeelasticity" data-eq="eq:incomeelasticity">B.11</a>) give <span class="math inline">\varepsilon_\pi(\tau)\leq1.135\cdot\frac15\ln2&lt;0.16\text{.}</span></p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:low_taxes:army"><p><a class="head" href="#step:lem:low_taxes:army">Step 2</a> (growth of <span class="math inline">\sigma</span>). <em>At every tax the bracket of (<a class="xref" href="appendix-preliminaries.html#eq:dlogstrength" data-eq="eq:dlogstrength">B.4</a>) is at most <span class="math inline">\frac1\rho\big(-\frac{d}{d\tau}\ln\pi(\tau)\big)\text{,}</span> so that <span class="math inline">\varepsilon_\sigma(\tau)\geq1-\varepsilon_\pi(\tau)/\rho\text{;}</span> at a tax with <span class="math inline">\pi(\tau)\geq2^{\rho-1}</span> this exceeds <span class="math inline">0.8\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-07"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_low_taxes_step2</span><span class="sum-status">STEP-07 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_low_taxes_step2</code><a class="loc" href="src-DemOlig.Contest.OligOlig.html#L1159-L1224" title="The source, lines 1159–1224">DemOlig/Contest/OligOlig.lean:1159</a></div><pre class="lean"><code>theorem <span data-d="219">lem_low_taxes_step2</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="295">p.strengthBracket</span> τ ≤ <span data-d="95">p.negLogDerivπ</span> τ / <span data-d="171">p.ρ</span> ∧
+      1 - τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ ≤ 1 - <span data-d="21">p.scaledBracket</span> τ ∧
+      (<span data-d="218">p.POP</span> → (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ →
+        1 - (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> 2) ≤ 1 - <span data-d="21">p.scaledBracket</span> τ ∧
+          0.8 &lt; 1 - <span data-d="21">p.scaledBracket</span> τ)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="219">lem_low_taxes_step2</span> {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="295">p.strengthBracket</span> τ ≤ <span data-d="95">p.negLogDerivπ</span> τ / <span data-d="171">p.ρ</span> ∧
+      1 - τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ ≤ 1 - <span data-d="21">p.scaledBracket</span> τ ∧
+      (<span data-d="218">p.POP</span> → (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ →
+        1 - (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> 2) ≤ 1 - <span data-d="21">p.scaledBracket</span> τ ∧
+          0.8 &lt; 1 - <span data-d="21">p.scaledBracket</span> τ) := by
+  obtain ⟨hτ0, hτ1⟩ := hτ
+  have h1τ : 0 &lt; 1 - τ := <span data-d="237">sub_pos</span>.2 hτ1
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hρ1 := <span data-d="2">p.ρ_lt_one</span>
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have hψ := (<span data-d="288">p.ψ_bounds</span> ⟨hτ0.le, hτ1.le⟩).1
+  obtain ⟨hν0, hν1⟩ := <span data-d="308">p.νbar_mem</span>
+  have hF0 : 0 &lt; 1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - τ)) := by positivity
+  have hF := (<span data-d="309">p.π_decline</span> ⟨hτ0.le, hτ1⟩).2.1
+  -- `ρ · γη/(1−αη) · 1/(1−τ) ≤ 1/((1−αη)(1−τ))`, as `γηρ &lt; 1`
+  have hγη : <span data-d="189">p.γ</span> * <span data-d="188">p.η</span> * <span data-d="171">p.ρ</span> ≤ 1 := by
+    have := <span data-d="310">mul_lt_mul&#x27;&#x27;</span> <span data-d="287">p.γ_lt_one</span> <span data-d="296">p.η_lt_one</span> p.γ_pos.le p.η_pos.le
+    have := <span data-d="310">mul_lt_mul&#x27;&#x27;</span> this hρ1 (<span data-d="230">mul_pos</span> <span data-d="300">p.γ_pos</span> <span data-d="232">p.η_pos</span>).le hρ.le
+    linarith
+  have hE : <span data-d="171">p.ρ</span> * (<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 / (1 - τ))) ≤
+      1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - τ)) := by
+    have e : <span data-d="171">p.ρ</span> * (<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 / (1 - τ))) =
+        <span data-d="189">p.γ</span> * <span data-d="188">p.η</span> * <span data-d="171">p.ρ</span> * (1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - τ))) := by field_simp
+    rw [e]
+    exact <span data-d="311">mul_le_of_le_one_left</span> hF0.le hγη
+  have hFc : 1 / ((1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - τ)) ≤ <span data-d="291">p.c1</span> / (1 - τ) := by
+    rw [← <span data-d="312">div_div</span>]
+    exact <span data-d="282">div_le_div_of_nonneg_right</span> (by rw [<span data-d="291">c1</span>]; linarith) h1τ.le
+  have hb : <span data-d="295">p.strengthBracket</span> τ ≤ <span data-d="95">p.negLogDerivπ</span> τ / <span data-d="171">p.ρ</span> := by
+    rw [<span data-d="313">le_div_iff₀</span> hρ, <span data-d="314">mul_comm</span>, <span data-d="295">strengthBracket</span>, <span data-d="315">mul_add</span>]
+    rcases <span data-d="316">le_or_gt</span> 0 <span data-d="290">p.ψ&#x27;</span> with hs | hs
+    · -- `ψ&#x27; ≥ 0`: `(1−ν^s)ψ&#x27;/ψ ≤ ψ&#x27;/ψ`
+      have hq : 0 ≤ <span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ := <span data-d="317">div_nonneg</span> hs hψ.le
+      have : <span data-d="171">p.ρ</span> * ((1 - <span data-d="195">p.νbar</span>) * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ)) ≤ <span data-d="171">p.ρ</span> * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ) :=
+        <span data-d="221">mul_le_mul_of_nonneg_left</span> (by have := <span data-d="303">mul_nonneg</span> hν0.le hq; linarith) hρ.le
+      rw [<span data-d="95">negLogDerivπ</span>]
+      linarith
+    · -- `ψ&#x27; &lt; 0`: the second term is negative, and `1/((1−αη)(1−τ)) &lt; A + D`
+      have hq : <span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ &lt; 0 := <span data-d="318">div_neg_of_neg_of_pos</span> hs hψ
+      have : <span data-d="171">p.ρ</span> * ((1 - <span data-d="195">p.νbar</span>) * (<span data-d="290">p.ψ&#x27;</span> / <span data-d="192">p.ψ</span> τ)) &lt; 0 :=
+        <span data-d="319">mul_neg_of_pos_of_neg</span> hρ (<span data-d="319">mul_neg_of_pos_of_neg</span> (by linarith) hq)
+      linarith
+  have hh : 1 - τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ ≤ 1 - <span data-d="21">p.scaledBracket</span> τ := by
+    have := <span data-d="221">mul_le_mul_of_nonneg_left</span> hb hτ0.le
+    rw [<span data-d="21">scaledBracket</span>]
+    have e : τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ = τ * (<span data-d="95">p.negLogDerivπ</span> τ / <span data-d="171">p.ρ</span>) := by ring
+    linarith
+  refine ⟨hb, hh, fun hPOP hπ ↦ ?_⟩
+  obtain ⟨⟨-, hcap, -⟩, -, -, hs1, hlt⟩ := <span data-d="220">p.lem_low_taxes_step1</span> hPOP ⟨hτ0, hτ1⟩ hπ
+  have hc : 0 ≤ 1.075 + 0.075 * <span data-d="171">p.ρ</span> := by linarith
+  have h1 : τ * <span data-d="95">p.negLogDerivπ</span> τ ≤ (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2) :=
+    hs1.trans (<span data-d="221">mul_le_mul_of_nonneg_left</span> hcap hc)
+  have h2 : τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ ≤
+      (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> 2) := by
+    have e1 : τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ = τ * <span data-d="95">p.negLogDerivπ</span> τ / <span data-d="171">p.ρ</span> := by ring
+    have e2 : (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> 2) =
+        (1.075 + 0.075 * <span data-d="171">p.ρ</span>) * ((1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> 2) / <span data-d="171">p.ρ</span> := by ring
+    rw [e1, e2]
+    exact <span data-d="282">div_le_div_of_nonneg_right</span> h1 hρ.le
+  -- `&gt; 0.8`: `ε_π/ρ &lt; 0.16/ρ ≤ 0.2`, as `ρ ≥ 4/5`
+  have hρ45 : 4 / 5 ≤ <span data-d="171">p.ρ</span> := hPOP
+  have h3 : τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ &lt; 0.2 := by
+    rw [show τ / <span data-d="171">p.ρ</span> * <span data-d="95">p.negLogDerivπ</span> τ = τ * <span data-d="95">p.negLogDerivπ</span> τ / <span data-d="171">p.ρ</span> by ring, <span data-d="320">div_lt_iff₀</span> hρ]
+    linarith
+  exact ⟨by linarith, by linarith⟩</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step 2 of Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a>: the growth of the peacetime army, <span class="math inline">\varepsilon_\sigma=\tau\frac{d}{d\tau}\ln\sigma=1-h(\tau)</span> (with <span class="math inline">h</span> of RES-08), is at least <span class="math inline">1-\varepsilon_\pi/\rho</span> at every tax, and above <span class="math inline">0.8</span> where <span class="math inline">\pi(\tau)\ge2^{\rho-1}\text{,}</span> under (POP); Lean also keeps the intermediate bound <span class="math inline">1-(1.075+0.075\rho)\frac{1-\rho}{\rho}\ln2\text{,}</span> which Lemma <a class="xref" href="appendix-symmetric_peace.html#lem:symmetric2">B.8</a> uses. Follows the paper directly.</p></div></div><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-preliminaries.html#step:lem:low_taxes:income" title="Bounds on the peace income">STEP-05 <span>low_taxes, step 1</span></a><a class="chip" href="appendix-strength.html#step:lem:strength_tax:bracket" title="Logarithmic derivative of strength in the tax">RES-07 <span>d ln s / d tau</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="appendix-preliminaries.html#eq:dlogincome" title="Decline of the peace income">RES-27 <span>d ln pi bounds</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-preliminaries.html#lem:low_taxes" title="Low taxes">RES-69 <span>lem:low_taxes</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-07">STEP-07 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>By (<a class="xref" href="appendix-preliminaries.html#eq:strength-ratio" data-eq="eq:strength-ratio">B.2</a>), <span class="math inline">\sigma</span> has the logarithmic derivative (<a class="xref" href="appendix-preliminaries.html#eq:dlogstrength" data-eq="eq:dlogstrength">B.4</a>) of <span class="math inline">s(\cdot,N)\text{.}</span> We compare its bracket with <span class="math inline">\frac1\rho\big((\text{B.3}\textrm{.A})+(\text{B.3}\textrm{.B})\big)</span> term by term, using <span class="math inline">\rho\,(\text{B.4}\textrm{.C})=(\text{B.3}\textrm{.B})</span> and <span class="math inline">\gamma\eta\leq1\leq\frac1\rho\text{.}</span> If <span class="math inline">(\text{B.4}\textrm{.C})\geq0\text{,}</span> then <span class="math inline">(\text{B.4}\textrm{.A})\leq\frac1\rho(\text{B.3}\textrm{.A})</span> and <span class="math inline">(\text{B.4}\textrm{.B})\cdot(\text{B.4}\textrm{.C})\leq(\text{B.4}\textrm{.C})=\frac1\rho(\text{B.3}\textrm{.B})\text{.}</span> If <span class="math inline">(\text{B.4}\textrm{.C})&lt;0\text{,}</span> the bracket is at most <span class="math inline">(\text{B.4}\textrm{.A})\leq\frac{1}{\rho}\frac{1}{(1-\alpha\eta)(1-\tau)}\leq\frac1\rho\big(-\frac{d}{d\tau}\ln\pi(\tau)\big)</span> by (<a class="xref" href="appendix-preliminaries.html#eq:dlogincome_bound" data-eq="eq:dlogincome_bound">B.5</a>). Hence <span class="math inline">\varepsilon_\sigma(\tau)\geq1-\varepsilon_\pi(\tau)/\rho\text{,}</span> and at a tax with <span class="math inline">\pi(\tau)\geq2^{\rho-1}</span> Step <a class="xref" href="appendix-preliminaries.html#step:lem:low_taxes:income">1</a> and <span class="math inline">\rho\geq\frac45</span> give <span class="math inline">\varepsilon_\sigma(\tau)&gt;1-0.16/\rho\geq0.8\text{.}</span></p>
+</div>
+</div>
+<p> ◻</p>
+</div>
+</div>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

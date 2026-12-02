@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.10 No Entry under Deterrence</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1 id="appendix:no_entry"><span class="secnum">B.10</span> No Entry under Deterrence</h1>
+<div class="result lemma" id="lem:no_entry"><p><a class="head" href="#lem:no_entry">Lemma B.15</a> (No entry under deterrence). Let <span class="math inline">\pi(\tau)\geq2^{\rho-1}\text{.}</span> Then <span class="math inline">\varepsilon_\tau(\tau)\leq0.16&lt;\rho&lt;\varepsilon_N(N)</span> for every <span class="math inline">N\text{,}</span> and the elite’s income <span class="math inline">\Pi(\tau,N;P)</span> falls strictly in <span class="math inline">N\text{,}</span> both when the tax adjusts to hold the budget <span class="math inline">B(\tau,N)</span> fixed and when it adjusts to hold the strength <span class="math inline">s(\tau,N)</span> fixed. An elite at peace with an oligarchy at such a tax, the smallest that deters its rival, gains nothing from admitting entrants, and next to a democracy no elite at peace at its equilibrium tax does.</p>
+</div><details class="lean" id="lean-RES-54"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_no_entry, lem_no_entry_step2_1, lem_no_entry_step2_2</span><span class="sum-status">RES-54 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L650-L668" title="The source, lines 650–668">DemOlig/Contest/NoEntry.lean:650</a></div><pre class="lean"><code>theorem <span data-d="971">lem_no_entry</span> (hPOP : <span data-d="218">p.POP</span>) {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) :
+    <span data-d="36">p.ετ</span> τ ≤ 0.16 ∧ 0.16 &lt; <span data-d="171">p.ρ</span> ∧ (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="171">p.ρ</span> &lt; <span data-d="200">p.εN</span> ν) ∧
+    ∀ N P : <span data-d="41">ℝ</span>, 0 &lt; N → N &lt; P →
+      (∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+        (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N), <span data-d="16">p.budget</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="16">p.budget</span> τ N P) ∧
+        ∃ d &lt; 0, <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P)) d
+          (<span data-d="37">Real.log</span> N)) ∧
+      ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+        (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N),
+          <span data-d="194">p.barrierStrength</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="194">p.barrierStrength</span> τ N P) ∧
+        ∃ d &lt; 0, <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P)) d
+          (<span data-d="37">Real.log</span> N)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="971">lem_no_entry</span> (hPOP : <span data-d="218">p.POP</span>) {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) :
+    <span data-d="36">p.ετ</span> τ ≤ 0.16 ∧ 0.16 &lt; <span data-d="171">p.ρ</span> ∧ (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="171">p.ρ</span> &lt; <span data-d="200">p.εN</span> ν) ∧
+    ∀ N P : <span data-d="41">ℝ</span>, 0 &lt; N → N &lt; P →
+      (∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+        (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N), <span data-d="16">p.budget</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="16">p.budget</span> τ N P) ∧
+        ∃ d &lt; 0, <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P)) d
+          (<span data-d="37">Real.log</span> N)) ∧
+      ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+        (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N),
+          <span data-d="194">p.barrierStrength</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="194">p.barrierStrength</span> τ N P) ∧
+        ∃ d &lt; 0, <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P)) d
+          (<span data-d="37">Real.log</span> N) := by
+  obtain ⟨-, h1, h2, h3, -⟩ := <span data-d="972">p.lem_no_entry_step1_1</span> hPOP hτ hπ
+  refine ⟨h1, h2, h3, fun N P hN hNP ↦ ⟨?_, ?_⟩⟩
+  · obtain ⟨t, a, b, c, d, e⟩ := <span data-d="973">p.lem_no_entry_step1_2</span> hPOP hτ hπ hN hNP
+    exact ⟨t, a, b, c, _, e, d⟩
+  · obtain ⟨t, a, b, c, d, e⟩ := <span data-d="974">p.lem_no_entry_step1_3</span> hPOP hτ hπ hN hNP
+    exact ⟨t, a, b, c, _, e, d⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step2_1</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L504-L596" title="The source, lines 504–596">DemOlig/Contest/NoEntry.lean:504</a></div><pre class="lean"><code>theorem <span data-d="975">lem_no_entry_step2_1</span> (hPOP : <span data-d="218">p.POP</span>) {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ τ τ₁ τ&#x27; N&#x27; : <span data-d="41">ℝ</span>}
+    (hN : ∀ k, 0 &lt; N k) (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hτ₁ : τ₁ ∈ <span data-d="257">Icc</span> 0 δ) (hτ : τ ∈ <span data-d="355">Ioc</span> 0 δ) (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ)
+    (hleast : <span data-d="34">IsLeast</span> {t | t ∈ <span data-d="257">Icc</span> 0 δ ∧ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁]} τ)
+    (hN&#x27; : N 0 &lt; N&#x27;) (hN&#x27;P : N&#x27; &lt; P 0) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> ![N&#x27;, N 1] P δ)).<span data-d="86">Deterred</span> 1 ![τ&#x27;, τ₁]) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; (P 0) &lt; <span data-d="38">p.barrierProfit</span> τ (N 0) (P 0) ∧
+      (N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P 0 → N 1 ≤ (1 - <span data-d="171">p.ρ</span>) * P 1 →
+        <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) (N 0))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="975">lem_no_entry_step2_1</span> (hPOP : <span data-d="218">p.POP</span>) {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ τ τ₁ τ&#x27; N&#x27; : <span data-d="41">ℝ</span>}
+    (hN : ∀ k, 0 &lt; N k) (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hτ₁ : τ₁ ∈ <span data-d="257">Icc</span> 0 δ) (hτ : τ ∈ <span data-d="355">Ioc</span> 0 δ) (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ)
+    (hleast : <span data-d="34">IsLeast</span> {t | t ∈ <span data-d="257">Icc</span> 0 δ ∧ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁]} τ)
+    (hN&#x27; : N 0 &lt; N&#x27;) (hN&#x27;P : N&#x27; &lt; P 0) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> ![N&#x27;, N 1] P δ)).<span data-d="86">Deterred</span> 1 ![τ&#x27;, τ₁]) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; (P 0) &lt; <span data-d="38">p.barrierProfit</span> τ (N 0) (P 0) ∧
+      (N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P 0 → N 1 ≤ (1 - <span data-d="171">p.ρ</span>) * P 1 →
+        <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) (N 0)) := by
+  have hP0 : 0 &lt; P 0 := (hN 0).trans (hNP 0)
+  have hP1 : 0 &lt; P 1 := (hN 1).trans (hNP 1)
+  have hN&#x27;0 : 0 &lt; N&#x27; := (hN 0).trans hN&#x27;
+  have hN2 : ∀ k, 0 &lt; (![N&#x27;, N 1] : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) k := <span data-d="976">Fin.forall_fin_two</span>.2 ⟨hN&#x27;0, hN 1⟩
+  have hNP2 : ∀ k, (![N&#x27;, N 1] : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) k &lt; P k := <span data-d="976">Fin.forall_fin_two</span>.2 ⟨hN&#x27;P, hNP 1⟩
+  have hτδ : τ ∈ <span data-d="257">Icc</span> 0 δ := ⟨hτ.1.le, hτ.2⟩
+  have hτ1 : τ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hτ.1, hτ.2.trans_lt hδ.2⟩
+  obtain ⟨hdet0, hmin⟩ := hleast
+  -- nation `1`&#x27;s payoffs: only `λ₁` depends on nation `0`&#x27;s firms, and it rises in them
+  have hω : <span data-d="104">p.ωAsym</span> ![N&#x27;, N 1] P 1 = <span data-d="104">p.ωAsym</span> N P 1 := <span data-d="245">rfl</span>
+  obtain ⟨-, hω1, hL, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ 1
+  obtain ⟨-, -, hL&#x27;, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN2 hNP2 hδ 1
+  have hPi1 := <span data-d="270">p.barrierProfit_pos</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ (hN 1) (hNP 1)
+  have hlam : <span data-d="105">p.lamAsym</span> N P 1 &lt; <span data-d="105">p.lamAsym</span> ![N&#x27;, N 1] P 1 := by
+    rw [← hL, ← hL&#x27;]
+    refine <span data-d="277">div_lt_div_of_pos_right</span> ?_ hPi1
+    exact <span data-d="977">p.wage_zero_lt</span> (hN 0) hN&#x27; (by change N&#x27; &lt; P 1 + P 0; linarith)
+  -- `A = s̄₁ (ω₁ − π(τ₁)) &gt; 0`
+  have hπ₁ : <span data-d="203">p.π</span> τ₁ ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨hτ₁.1, hτ₁.2.trans hδ.2.le⟩
+  have hfull1 : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN 1) (hNP 1)
+  have hfull0 : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN 0) (hNP 0)
+  have hfull&#x27; : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ N&#x27; (P 0) := <span data-d="546">p.barrierStrength_pos</span> hδ hN&#x27;0 hN&#x27;P
+  obtain ⟨A, hA⟩ : ∃ A, A = <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) * (<span data-d="104">p.ωAsym</span> N P 1 - <span data-d="203">p.π</span> τ₁) :=
+    ⟨_, <span data-d="245">rfl</span>⟩
+  have hA0 : 0 &lt; A := by rw [hA]; exact <span data-d="230">mul_pos</span> hfull1 (by linarith)
+  obtain ⟨hiff, hgap⟩ := <span data-d="978">p.deterred_one_iff</span> hN hNP hδ hτδ hτ₁
+  obtain ⟨hiff&#x27;, hgap&#x27;⟩ := <span data-d="978">p.deterred_one_iff</span> hN2 hNP2 hδ hτ&#x27; hτ₁
+  have hc0 : 0 &lt; <span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1 := <span data-d="237">sub_pos</span>.2 (hgap hdet0.2)
+  have hc&#x27; : 0 &lt; <span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> ![N&#x27;, N 1] P 1 := <span data-d="237">sub_pos</span>.2 (hgap&#x27; hdet)
+  have hA&#x27; : A ≤ <span data-d="91">p.σ</span> δ τ&#x27; * <span data-d="201">p.oligFullStrength</span> δ N&#x27; (P 0) *
+      (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> ![N&#x27;, N 1] P 1) := by
+    rw [hA, ← hω]
+    exact hiff&#x27;.1 hdet
+  -- at the smallest tax, deterrence binds: `s(τ,N₀) c ≤ A`
+  have hbind : <span data-d="91">p.σ</span> δ τ * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) * (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1) ≤ A := by
+    have hcon : <span data-d="760">ContinuousWithinAt</span> (<span data-d="91">p.σ</span> δ) (<span data-d="224">Ico</span> 0 τ) τ :=
+      ((<span data-d="93">p.σ_props</span> hδ hδs).1 τ hτδ).mono fun x hx ↦ ⟨hx.1, hx.2.le.trans hτ.2⟩
+    have hlim : <span data-d="18">Tendsto</span> (fun t ↦ <span data-d="91">p.σ</span> δ t * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) *
+        (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1)) (<span data-d="19">𝓝</span>[<span data-d="224">Ico</span> 0 τ] τ)
+        (<span data-d="19">𝓝</span> (<span data-d="91">p.σ</span> δ τ * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) * (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1))) :=
+      (hcon.tendsto.mul_const _).mul_const _
+    have : (<span data-d="19">𝓝</span>[<span data-d="224">Ico</span> 0 τ] τ).NeBot := <span data-d="979">right_nhdsWithin_Ico_neBot</span> hτ.1
+    refine <span data-d="980">le_of_tendsto</span> hlim ?_
+    filter_upwards [<span data-d="446">self_mem_nhdsWithin</span>] with t ht
+    have htδ : t ∈ <span data-d="257">Icc</span> 0 δ := ⟨ht.1, ht.2.le.trans hτ.2⟩
+    by_contra! hlt
+    have hd := (<span data-d="978">p.deterred_one_iff</span> hN hNP hδ htδ hτ₁).1.2 (by rw [← hA]; exact hlt.le)
+    exact absurd (hmin ⟨htδ, hd⟩) (<span data-d="414">not_le</span>.2 ht.2)
+  -- hence `τ&#x27; &gt; 0` and the strength at `(τ&#x27;, N&#x27;)` is at least that at `(τ, N₀)`
+  have hτ&#x27;0 : 0 &lt; τ&#x27; := by
+    rcases hτ&#x27;.1.eq_or_lt with h | h
+    · rw [← h, (<span data-d="93">p.σ_props</span> hδ hδs).2.2.1] at hA&#x27;
+      simp only [zero_mul] at hA&#x27;
+      linarith
+    · exact h
+  have hτ&#x27;1 : τ&#x27; ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hτ&#x27;0, hτ&#x27;.2.trans_lt hδ.2⟩
+  have hs : <span data-d="194">p.barrierStrength</span> τ (N 0) (P 0) = <span data-d="91">p.σ</span> δ τ * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) :=
+    <span data-d="981">p.barrierStrength_eq_σ_mul</span> hδ ⟨hτ1.1.le, hτ1.2⟩ (hN 0) (hNP 0)
+  have hs&#x27; : <span data-d="194">p.barrierStrength</span> τ&#x27; N&#x27; (P 0) = <span data-d="91">p.σ</span> δ τ&#x27; * <span data-d="201">p.oligFullStrength</span> δ N&#x27; (P 0) :=
+    <span data-d="981">p.barrierStrength_eq_σ_mul</span> hδ ⟨hτ&#x27;1.1.le, hτ&#x27;1.2⟩ hN&#x27;0 hN&#x27;P
+  have hs&#x27;0 : 0 &lt; <span data-d="194">p.barrierStrength</span> τ&#x27; N&#x27; (P 0) := <span data-d="546">p.barrierStrength_pos</span> hτ&#x27;1 hN&#x27;0 hN&#x27;P
+  have hcmp : <span data-d="194">p.barrierStrength</span> τ (N 0) (P 0) ≤ <span data-d="194">p.barrierStrength</span> τ&#x27; N&#x27; (P 0) := by
+    refine <span data-d="798">le_of_mul_le_mul_right</span> ?_ hc0
+    rw [← hs] at hbind
+    rw [← hs&#x27;] at hA&#x27;
+    calc _ ≤ A := hbind
+      _ ≤ _ := hA&#x27;
+      _ ≤ _ := <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith) hs&#x27;0.le
+  refine ⟨<span data-d="982">p.lem_no_entry_step1_4</span> hPOP hτ1 hπ (hN 0) hN&#x27; hN&#x27;P
+    ⟨hτ&#x27;0, hτ&#x27;.2.trans hδs⟩ hcmp, fun hN&#x27;le hN1le ↦ ?_⟩
+  -- the attack payoff (RES-53)
+  have hN0le : N 0 ≤ (1 - <span data-d="171">p.ρ</span>) * P 0 := hN&#x27;.le.trans hN&#x27;le
+  have hfe := <span data-d="908">p.freeExit_zero_of_le</span> (hN 0) (hNP 0) hN0le
+  have hL1 := (<span data-d="272">p.freeExit_bounds</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ (hN 0) (hNP 0) hfe).2.2.2.2 (P 1) (N 1) (hN 1)
+    hN1le
+  have hL0 : 0 &lt; <span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1) :=
+    (<span data-d="274">p.wage_spec</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ (hN 1) (by linarith [hNP 1])).2.2.1
+  have hs₂ : 0 ≤ <span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1) := by
+    rw [<span data-d="981">p.barrierStrength_eq_σ_mul</span> hδ ⟨hτ₁.1, hτ₁.2.trans_lt hδ.2⟩ (hN 1) (hNP 1)]
+    exact <span data-d="303">mul_nonneg</span> (<span data-d="797">p.σ_nonneg</span> hδ hτ₁) hfull1.le
+  exact <span data-d="491">p.lem_no_entrants</span> hPOP hδ hP0 hP1 hs₂ ⟨hL0.le, hL1.le⟩ ⟨hN 0, hN0le⟩ ⟨hN&#x27;0, hN&#x27;le⟩ hN&#x27;</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step2_2</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L604-L642" title="The source, lines 604–642">DemOlig/Contest/NoEntry.lean:604</a></div><pre class="lean"><code>theorem <span data-d="983">lem_no_entry_step2_2</span> (hPOP : <span data-d="218">p.POP</span>) {N N&#x27; P δ τ&#x27; : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;)
+    (hN&#x27;P : N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="132">oligDem</span> N P P δ)).<span data-d="588">Peace</span>) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : <span data-d="117">p.TaxDeters</span> δ N&#x27; P P τ&#x27;) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N P ∧
+      ∀ s₂ : <span data-d="41">ℝ</span>, 0 ≤ s₂ →
+        <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="983">lem_no_entry_step2_2</span> (hPOP : <span data-d="218">p.POP</span>) {N N&#x27; P δ τ&#x27; : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;)
+    (hN&#x27;P : N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="132">oligDem</span> N P P δ)).<span data-d="588">Peace</span>) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : <span data-d="117">p.TaxDeters</span> δ N&#x27; P P τ&#x27;) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N P ∧
+      ∀ s₂ : <span data-d="41">ℝ</span>, 0 ≤ s₂ →
+        <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N := by
+  have hρ1 : 0 &lt; 1 - <span data-d="171">p.ρ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hN&#x27;0 : 0 &lt; N&#x27; := hN.trans hNN&#x27;
+  have hP : 0 &lt; P := by
+    by_contra! h
+    have : (1 - <span data-d="171">p.ρ</span>) * P ≤ 0 := <span data-d="814">mul_nonpos_of_nonneg_of_nonpos</span> hρ1.le h
+    linarith
+  have hρP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith
+  have hN&#x27;P&#x27; : N&#x27; &lt; P := hN&#x27;P.trans_lt hρP
+  have hNP : N &lt; P := hNN&#x27;.trans hN&#x27;P&#x27;
+  have hNle : N ≤ (1 - <span data-d="171">p.ρ</span>) * P := hNN&#x27;.le.trans hN&#x27;P
+  obtain ⟨-, hpos⟩ := <span data-d="118">p.taxDeters_iff</span> hN hNP hP hδ
+  obtain ⟨hm, hleast, -⟩ := <span data-d="945">p.lem_od_floor</span> hN hNP hP hδ (hpos.1 hpeace)
+  have hτ&#x27;0 : 0 &lt; τ&#x27; := ((<span data-d="119">p.taxDeters_props</span> hN&#x27;0 hN&#x27;P&#x27; hP hδ).1 τ&#x27; hτ&#x27; hdet).2.2
+  have hdet&#x27; : <span data-d="117">p.TaxDeters</span> δ N P P τ&#x27; :=
+    (<span data-d="850">p.lem_od_statics_breadth</span> hPOP hP hδ).2.1 τ&#x27; ⟨hτ&#x27;0, hτ&#x27;.2⟩ N N&#x27; hN hNN&#x27;.le hN&#x27;P&#x27; hdet
+  have hle : <span data-d="130">p.τlowD</span> δ N P P ≤ τ&#x27; := hleast.2 ⟨hτ&#x27;, hdet&#x27;⟩
+  have hlow1 : <span data-d="130">p.τlowD</span> δ N P P ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hm.1.le, hm.2.trans_lt hδ.2⟩
+  constructor
+  · calc <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; P
+        ≤ <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N&#x27; P :=
+          (<span data-d="483">p.lem_optimal_firms_step1_3</span>.2.2 N&#x27; P hN&#x27;0 hN&#x27;P&#x27;).antitoneOn hlow1
+            ⟨hτ&#x27;0.le, hτ&#x27;.2.trans_lt hδ.2⟩ hle
+      _ &lt; <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N P :=
+          <span data-d="984">p.barrierProfit_lt_of_firms</span> hlow1 hN hNN&#x27; hN&#x27;P&#x27;
+  · intro s₂ hs₂
+    have hδ0 : δ ∈ <span data-d="224">Ico</span> 0 1 := ⟨hδ.1.le, hδ.2⟩
+    have hI1 := (<span data-d="269">p.oligDem_full_mobilisation</span> hN hNP hP hδ ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩
+      (<span data-d="908">p.freeExit_zero_of_le</span> hN hNP hNle)).2.2.1
+    exact <span data-d="491">p.lem_no_entrants</span> hPOP hδ hP hP hs₂ ⟨(<span data-d="253">p.demIncomeZero_pos</span> hδ0).le, hI1⟩ ⟨hN, hNle⟩
+      ⟨hN&#x27;0, hN&#x27;P⟩ hNN&#x27;</code></pre></details></div><div class="remark"><div class="remark-text"><p>The lemma: the bounds on the marginal costs, and for every <span class="math inline">0&lt;N&lt;P</span> the two implicit taxes, each with a negative derivative of income. Its last sentence, that an elite at peace gains nothing from entrants, is carried by the two theorems of STEP-39. Follows the paper directly.</p></div><div class="aud" id="AUD-22"><div class="aud-head"><b>AUD-22</b> <span class="aud-class">representation</span></div><dl><dt>The paper</dt><dd>free exit at the peacetime tax</dd><dt>The formalisation</dt><dd>free exit at some tax <code>τ₀ ∈ [0,1)</code>: the proofs use it only through <code>N ≤ (1−ρ)P</code> (RES-15); where the elite share varies (Proposition 4, <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a>, STEP-20) as <code>ν ≤ 1−ρ</code>, which is free exit at a zero tax</dd></dl></div></div><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:income" title="Income falls in N at a given budget or strength">STEP-38 <span>no_entry, first part</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:peace" title="Entry does not pay in peace">STEP-39 <span>no_entry, second part</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a><a class="chip assumption" href="trust.html#A3">A3 <span>Capacity below the strength-maximising tax</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a><a class="chip assumption" href="trust.html#A5">A5 <span>Free exit</span></a><a class="chip assumption" href="trust.html#A7">A7 <span>Equal sizes, oligarchy and democracy</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-54">RES-54 in the dependency graph</a></div></div></div></details>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(9)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-5"><span class="math inline">\tau\text{,}</span> <span class="math inline">\tau^R\text{,}</span> <span class="math inline">\tau^s</span></a></td><td>tax, revenue-maximising and strength-maximising tax</td></tr><tr><td><a href="appendix-notation.html#notation-7"><span class="math inline">w(\tau,N;P)\text{,}</span> <span class="math inline">\Pi(\tau,N;P)</span></a></td><td>wage and profit when all revenue goes to the military</td></tr><tr><td><a href="appendix-notation.html#notation-8"><span class="math inline">s(\tau,N)\text{,}</span> <span class="math inline">\nu^s</span></a></td><td>military strength; strength-maximising share <span class="math inline">\gamma(1-\rho)</span></td></tr><tr><td><a href="appendix-notation.html#notation-10"><span class="math inline">I^D(B)\text{,}</span> <span class="math inline">\bar B^D\text{,}</span> <span class="math inline">\nu^D\text{,}</span> <span class="math inline">\bar s^D</span></a></td><td>democratic income; maximal budget, and share of entrepreneurs and full strength there</td></tr><tr><td><a href="appendix-notation.html#notation-11"><span class="math inline">N^O(B)\text{,}</span> <span class="math inline">\varepsilon_\tau\text{,}</span> <span class="math inline">\varepsilon_N</span></a></td><td>elite-optimal firm number; marginal cost of the tax and of the entry margin</td></tr><tr><td><a href="appendix-notation.html#notation-15"><span class="math inline">\pi(\tau)</span></a></td><td>elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-17"><span class="math inline">\sigma(\tau)</span></a></td><td>peacetime share of full strength, <span class="math inline">s(\tau,N)/\bar s^O(N)</span></td></tr><tr><td><a href="appendix-notation.html#notation-23"><span class="math inline">\underline\tau^{D}</span></a></td><td>equilibrium peacetime tax of an oligarchy next to a democracy</td></tr><tr><td><a href="appendix-notation.html#notation-26"><span class="math inline">\varepsilon_\pi\text{,}</span> <span class="math inline">\varepsilon_\sigma</span></a></td><td>elasticities of <span class="math inline">\pi</span> and <span class="math inline">\sigma</span> in the tax; <span class="math inline">\varepsilon_\tau=(1-\tau)\,\varepsilon_\pi</span></td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> An entrant adds more to the elite’s costs than to its army: at a given budget or strength it lowers every incumbent’s profit, and keeping the peace with more firms needs at least the army or the tax the elite held, while attacking pays less with more firms.</p>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:no_entry:income"><p><a class="head" href="#step:lem:no_entry:income">Step 1</a> (income at a given budget or strength). <em>The bounds and the two derivatives of the lemma hold. Moreover, more firms at a tax up to <span class="math inline">\tau^s</span> that buys at least the strength <span class="math inline">s(\tau,N)</span> give a strictly lower income: if <span class="math inline">N&lt;N&#x27;\text{,}</span> <span class="math inline">\tau&#x27;\leq\tau^s</span> and <span class="math inline">s(\tau&#x27;,N&#x27;)\geq s(\tau,N)\text{,}</span> then <span class="math inline">\Pi(\tau&#x27;,N&#x27;;P)&lt;\Pi(\tau,N;P)\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-38"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_no_entry_step1_1, lem_no_entry_step1_2, lem_no_entry_step1_3, lem_no_entry_step1_4</span><span class="sum-status">STEP-38 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step1_1</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L219-L258" title="The source, lines 219–258">DemOlig/Contest/NoEntry.lean:219</a></div><pre class="lean"><code>theorem <span data-d="972">lem_no_entry_step1_1</span> (hPOP : <span data-d="218">p.POP</span>) {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) :
+    <span data-d="208">p.επ</span> τ ≤ 0.16 ∧ <span data-d="36">p.ετ</span> τ ≤ 0.16 ∧ 0.16 &lt; <span data-d="171">p.ρ</span> ∧ (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="171">p.ρ</span> &lt; <span data-d="200">p.εN</span> ν) ∧
+      0.8 ≤ <span data-d="209">p.εσ</span> τ ∧ τ &lt; <span data-d="23">p.τs</span> ∧ τ &lt; <span data-d="191">p.τR</span></code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="972">lem_no_entry_step1_1</span> (hPOP : <span data-d="218">p.POP</span>) {τ : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) :
+    <span data-d="208">p.επ</span> τ ≤ 0.16 ∧ <span data-d="36">p.ετ</span> τ ≤ 0.16 ∧ 0.16 &lt; <span data-d="171">p.ρ</span> ∧ (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="171">p.ρ</span> &lt; <span data-d="200">p.εN</span> ν) ∧
+      0.8 ≤ <span data-d="209">p.εσ</span> τ ∧ τ &lt; <span data-d="23">p.τs</span> ∧ τ &lt; <span data-d="191">p.τR</span> := by
+  have hρ45 : 4 / 5 ≤ <span data-d="171">p.ρ</span> := hPOP
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  -- Lemma B.1 (`lem:low_taxes`): `ε_π &lt; 0.16` and `ε_σ &gt; 0.8`
+  obtain ⟨hs, hcap, hconst, hεσ8⟩ := (<span data-d="137">p.lem_low_taxes</span> hτ).2 hPOP hπ
+  have hεπ : <span data-d="208">p.επ</span> τ ≤ 0.16 := by linarith
+  obtain ⟨-, -, -, -, -, hετ, hTle, -⟩ := <span data-d="286">p.elasticities_eq</span> hτ
+  have hT : 0 &lt; <span data-d="101">p.taxRatio</span> τ := by
+    have := hτ.1
+    have h1 : 0 &lt; 1 - τ := <span data-d="237">sub_pos</span>.2 hτ.2
+    have hd := <span data-d="226">p.one_sub_αη_pos</span>
+    rw [<span data-d="101">taxRatio</span>]
+    positivity
+  have hπ0 : 0 &lt; <span data-d="208">p.επ</span> τ := hT.trans_le hTle
+  have hετle : <span data-d="36">p.ετ</span> τ ≤ 0.16 := by
+    rw [hετ]
+    have : (1 - τ) * <span data-d="208">p.επ</span> τ ≤ 1 * <span data-d="208">p.επ</span> τ :=
+      <span data-d="333">mul_le_mul_of_nonneg_right</span> (by linarith [hτ.1]) hπ0.le
+    linarith
+  have hεN : ∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="171">p.ρ</span> &lt; <span data-d="200">p.εN</span> ν := by
+    intro ν hν
+    have h1 : 0 &lt; 1 - ν := <span data-d="237">sub_pos</span>.2 hν.2
+    rw [<span data-d="200">εN</span>, <span data-d="326">lt_div_iff₀</span> h1]
+    nlinarith [hν.1, hρ]
+  have hεσ : 0.8 ≤ <span data-d="209">p.εσ</span> τ := hεσ8.le
+  have hτs : τ &lt; <span data-d="23">p.τs</span> := by
+    obtain ⟨hs0, hs1⟩ := <span data-d="305">p.τs_spec</span>
+    by_contra! h
+    have hm := <span data-d="307">p.scaledBracket_props</span>.2.2.1.monotoneOn ⟨hs0.1.le, hs0.2⟩ ⟨hτ.1.le, hτ.2⟩ h
+    rw [<span data-d="209">εσ</span>] at hεσ
+    linarith
+  have hτR : τ &lt; <span data-d="191">p.τR</span> := by
+    obtain ⟨hR0, hR1⟩ := <span data-d="417">p.τR_spec</span>
+    by_contra! h
+    have hm := <span data-d="379">p.ετ_strictMonoOn</span>.2.monotoneOn ⟨hR0.1.le, hR0.2.le⟩ ⟨hτ.1.le, hτ.2.le⟩ h
+    linarith
+  exact ⟨hεπ, hετle, by linarith, hεN, hεσ, hτs, hτR⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step1_2</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L263-L298" title="The source, lines 263–298">DemOlig/Contest/NoEntry.lean:263</a></div><pre class="lean"><code>theorem <span data-d="973">lem_no_entry_step1_2</span> (hPOP : <span data-d="218">p.POP</span>) {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+      (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N), <span data-d="16">p.budget</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="16">p.budget</span> τ N P) ∧
+      <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P))
+        ((<span data-d="36">p.ετ</span> τ - <span data-d="200">p.εN</span> (N / P)) / (1 - <span data-d="36">p.ετ</span> τ)) (<span data-d="37">Real.log</span> N) ∧
+      (<span data-d="36">p.ετ</span> τ - <span data-d="200">p.εN</span> (N / P)) / (1 - <span data-d="36">p.ετ</span> τ) &lt; 0</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="973">lem_no_entry_step1_2</span> (hPOP : <span data-d="218">p.POP</span>) {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+      (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N), <span data-d="16">p.budget</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="16">p.budget</span> τ N P) ∧
+      <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P))
+        ((<span data-d="36">p.ετ</span> τ - <span data-d="200">p.εN</span> (N / P)) / (1 - <span data-d="36">p.ετ</span> τ)) (<span data-d="37">Real.log</span> N) ∧
+      (<span data-d="36">p.ετ</span> τ - <span data-d="200">p.εN</span> (N / P)) / (1 - <span data-d="36">p.ετ</span> τ) &lt; 0 := by
+  obtain ⟨-, hετ, hρ, hεN, -, -, hτR⟩ := <span data-d="972">p.lem_no_entry_step1_1</span> hPOP hτ hπ
+  obtain ⟨hR, -⟩ := <span data-d="417">p.τR_spec</span>
+  have hP : 0 &lt; P := hN.trans hNP
+  have hν : N / P ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨<span data-d="233">div_pos</span> hN hP, (<span data-d="247">div_lt_one</span> hP).2 hNP⟩
+  have hε1 : 0 &lt; 1 - <span data-d="36">p.ετ</span> τ := by linarith
+  have h0 := hτ.1.ne&#x27;
+  have h1 := (<span data-d="237">sub_pos</span>.2 hτ.2).ne&#x27;
+  have hg : (1 - <span data-d="36">p.ετ</span> τ) / (τ * (1 - τ)) ≠ 0 :=
+    (<span data-d="233">div_pos</span> hε1 (<span data-d="230">mul_pos</span> hτ.1 (<span data-d="237">sub_pos</span>.2 hτ.2))).ne&#x27;
+  have hc : <span data-d="258">ContinuousOn</span> <span data-d="418">p.logBudgetTax</span> (<span data-d="217">Ioo</span> 0 <span data-d="191">p.τR</span>) := fun x hx ↦
+    (<span data-d="985">p.hasDerivAt_logBudgetTax</span> ⟨hx.1, hx.2.trans hR.2⟩ <span data-d="271">one_pos</span>
+      <span data-d="453">one_lt_two</span>).continuousAt.continuousWithinAt
+  obtain ⟨t, ht0, htc, hev, htd⟩ := <span data-d="149">exists_implicit_sep</span> (a := 0) (b := <span data-d="191">p.τR</span>) ⟨hτ.1, hτR⟩
+    (p.logBudgetTax_strictMonoOn.mono <span data-d="986">Ioo_subset_Ioc_self</span>) hc
+    (<span data-d="985">p.hasDerivAt_logBudgetTax</span> hτ hN hNP) hg (<span data-d="987">p.hasDerivAt_logBudgetFirms</span> hτ hN hNP)
+  refine ⟨t, ht0, htc, ?_, ?_, <span data-d="318">div_neg_of_neg_of_pos</span> (by linarith [hεN _ hν]) hε1⟩
+  · filter_upwards [hev, <span data-d="427">Iio_mem_nhds</span> (<span data-d="435">Real.log_lt_log</span> hN hNP)] with u hu hu&#x27;
+    have he : <span data-d="39">Real.exp</span> u &lt; P := by rw [← <span data-d="339">Real.exp_log</span> hP]; exact <span data-d="436">Real.exp_lt_exp</span>.2 hu&#x27;
+    have ht1 : t u ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hu.1.1, hu.1.2.trans hR.2⟩
+    have e := hu.2
+    simp only [<span data-d="339">Real.exp_log</span> hN] at e
+    refine <span data-d="988">Real.log_injOn_pos</span> (<span data-d="449">p.budget_pos</span> ht1 (<span data-d="428">Real.exp_pos</span> u) he) (<span data-d="449">p.budget_pos</span> hτ hN hNP) ?_
+    rw [<span data-d="49">p.log_budget_sep</span> ht1 (<span data-d="428">Real.exp_pos</span> u) he, <span data-d="49">p.log_budget_sep</span> hτ hN hNP]
+    exact e
+  · refine (<span data-d="989">p.hasDerivAt_log_barrierProfit_along</span> hτ hN hNP ht0 htd
+      (hev.mono fun u hu ↦ ⟨hu.1.1, hu.1.2.trans hR.2⟩)).congr_deriv ?_
+    have := hε1.ne&#x27;
+    field_simp
+    ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step1_3</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L303-L376" title="The source, lines 303–376">DemOlig/Contest/NoEntry.lean:303</a></div><pre class="lean"><code>theorem <span data-d="974">lem_no_entry_step1_3</span> (hPOP : <span data-d="218">p.POP</span>) {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+      (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N),
+        <span data-d="194">p.barrierStrength</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="194">p.barrierStrength</span> τ N P) ∧
+      <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P))
+        (-(<span data-d="171">p.ρ</span> / (1 - N / P)) + (<span data-d="195">p.νbar</span> - N / P) / (1 - N / P) * (<span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ))
+        (<span data-d="37">Real.log</span> N) ∧
+      -(<span data-d="171">p.ρ</span> / (1 - N / P)) + (<span data-d="195">p.νbar</span> - N / P) / (1 - N / P) * (<span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ) &lt; 0</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="974">lem_no_entry_step1_3</span> (hPOP : <span data-d="218">p.POP</span>) {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t (<span data-d="37">Real.log</span> N) = τ ∧ <span data-d="430">ContinuousAt</span> t (<span data-d="37">Real.log</span> N) ∧
+      (∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N),
+        <span data-d="194">p.barrierStrength</span> (t u) (<span data-d="39">Real.exp</span> u) P = <span data-d="194">p.barrierStrength</span> τ N P) ∧
+      <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P))
+        (-(<span data-d="171">p.ρ</span> / (1 - N / P)) + (<span data-d="195">p.νbar</span> - N / P) / (1 - N / P) * (<span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ))
+        (<span data-d="37">Real.log</span> N) ∧
+      -(<span data-d="171">p.ρ</span> / (1 - N / P)) + (<span data-d="195">p.νbar</span> - N / P) / (1 - N / P) * (<span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ) &lt; 0 := by
+  obtain ⟨hεπ, -, hρ16, -, hεσ, hτs, -⟩ := <span data-d="972">p.lem_no_entry_step1_1</span> hPOP hτ hπ
+  obtain ⟨hs, -⟩ := <span data-d="305">p.τs_spec</span>
+  have hρ45 : 4 / 5 ≤ <span data-d="171">p.ρ</span> := hPOP
+  have hP : 0 &lt; P := hN.trans hNP
+  have hν0 : 0 &lt; N / P := <span data-d="233">div_pos</span> hN hP
+  have hν1 : 0 &lt; 1 - N / P := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP]; exact hNP
+  have hσ0 : 0 &lt; <span data-d="209">p.εσ</span> τ := by linarith
+  have h0 := hτ.1.ne&#x27;
+  have h1 := (<span data-d="237">sub_pos</span>.2 hτ.2).ne&#x27;
+  have hg : <span data-d="209">p.εσ</span> τ / τ ≠ 0 := (<span data-d="233">div_pos</span> hσ0 hτ.1).ne&#x27;
+  have hσd : ∀ x ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="17">HasDerivAt</span> (fun t ↦ <span data-d="37">Real.log</span> (<span data-d="91">p.σ</span> <span data-d="23">p.τs</span> t)) (<span data-d="209">p.εσ</span> x / x) x := by
+    intro x hx
+    refine (<span data-d="746">p.hasDerivAt_log_σ</span> hs hx).congr_deriv ?_
+    rw [<span data-d="557">p.one_div_sub_strengthBracket</span> hx.1.ne&#x27;, <span data-d="209">εσ</span>]
+  have hm : <span data-d="248">StrictMonoOn</span> (fun t ↦ <span data-d="37">Real.log</span> (<span data-d="91">p.σ</span> <span data-d="23">p.τs</span> t)) (<span data-d="217">Ioo</span> 0 <span data-d="23">p.τs</span>) := by
+    intro x hx y hy hxy
+    exact <span data-d="435">Real.log_lt_log</span> (<span data-d="990">p.σ_pos</span> hs ⟨hx.1, hx.2.trans hs.2⟩)
+      ((<span data-d="93">p.σ_props</span> hs <span data-d="254">le_rfl</span>).2.1 ⟨hx.1.le, hx.2.le⟩ ⟨hy.1.le, hy.2.le⟩ hxy)
+  have hc : <span data-d="258">ContinuousOn</span> (fun t ↦ <span data-d="37">Real.log</span> (<span data-d="91">p.σ</span> <span data-d="23">p.τs</span> t)) (<span data-d="217">Ioo</span> 0 <span data-d="23">p.τs</span>) := fun x hx ↦
+    (hσd x ⟨hx.1, hx.2.trans hs.2⟩).continuousAt.continuousWithinAt
+  obtain ⟨t, ht0, htc, hev, htd⟩ := <span data-d="149">exists_implicit_sep</span> (a := 0) (b := <span data-d="23">p.τs</span>) ⟨hτ.1, hτs⟩ hm hc
+    (hσd τ hτ) hg (<span data-d="991">p.hasDerivAt_log_oligFullStrength_firms</span> hs hN hNP)
+  refine ⟨t, ht0, htc, ?_, ?_, ?_⟩
+  · filter_upwards [hev, <span data-d="427">Iio_mem_nhds</span> (<span data-d="435">Real.log_lt_log</span> hN hNP)] with u hu hu&#x27;
+    have he : <span data-d="39">Real.exp</span> u &lt; P := by rw [← <span data-d="339">Real.exp_log</span> hP]; exact <span data-d="436">Real.exp_lt_exp</span>.2 hu&#x27;
+    have ht1 : t u ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hu.1.1, hu.1.2.trans hs.2⟩
+    have e := hu.2
+    simp only [<span data-d="339">Real.exp_log</span> hN] at e
+    refine <span data-d="988">Real.log_injOn_pos</span> (<span data-d="546">p.barrierStrength_pos</span> ht1 (<span data-d="428">Real.exp_pos</span> u) he)
+      (<span data-d="546">p.barrierStrength_pos</span> hτ hN hNP) ?_
+    rw [<span data-d="992">p.log_barrierStrength_sep</span> hs ht1 (<span data-d="428">Real.exp_pos</span> u) he,
+      <span data-d="992">p.log_barrierStrength_sep</span> hs hτ hN hNP]
+    exact e
+  · refine (<span data-d="989">p.hasDerivAt_log_barrierProfit_along</span> hτ hN hNP ht0 htd
+      (hev.mono fun u hu ↦ ⟨hu.1.1, hu.1.2.trans hs.2⟩)).congr_deriv ?_
+    rw [(<span data-d="286">p.elasticities_eq</span> hτ).2.2.2.2.2.1, <span data-d="200">εN</span>]
+    have := hσ0.ne&#x27;
+    have := hν1.ne&#x27;
+    field_simp
+    ring
+  · -- `(ν^s − ν)/(1 − ν) ≤ ν^s &lt; 1/5` and `0 ≤ ε_π/ε_σ ≤ 1/5`
+    obtain ⟨-, hb1⟩ := <span data-d="308">p.νbar_mem</span>
+    obtain ⟨hb0, -⟩ := <span data-d="308">p.νbar_mem</span>
+    have hx : (<span data-d="195">p.νbar</span> - N / P) / (1 - N / P) ≤ 1 / 5 := by
+      rw [<span data-d="299">div_le_iff₀</span> hν1]
+      nlinarith
+    have hT : 0 ≤ <span data-d="208">p.επ</span> τ := by
+      obtain ⟨-, -, -, -, -, -, hTle, -⟩ := <span data-d="286">p.elasticities_eq</span> hτ
+      have h1τ : 0 &lt; 1 - τ := <span data-d="237">sub_pos</span>.2 hτ.2
+      have hd := <span data-d="226">p.one_sub_αη_pos</span>
+      have := hτ.1
+      have : 0 ≤ <span data-d="101">p.taxRatio</span> τ := by rw [<span data-d="101">taxRatio</span>]; positivity
+      linarith
+    have hy0 : 0 ≤ <span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ := <span data-d="317">div_nonneg</span> hT hσ0.le
+    have hy : <span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ ≤ 1 / 5 := by
+      rw [<span data-d="299">div_le_iff₀</span> hσ0]
+      linarith
+    have hxy : (<span data-d="195">p.νbar</span> - N / P) / (1 - N / P) * (<span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ) ≤ 1 / 25 := by
+      calc _ ≤ 1 / 5 * (<span data-d="208">p.επ</span> τ / <span data-d="209">p.εσ</span> τ) := <span data-d="333">mul_le_mul_of_nonneg_right</span> hx hy0
+        _ ≤ 1 / 5 * (1 / 5) := <span data-d="221">mul_le_mul_of_nonneg_left</span> hy (by norm_num)
+        _ = 1 / 25 := by norm_num
+    have hρν : <span data-d="171">p.ρ</span> ≤ <span data-d="171">p.ρ</span> / (1 - N / P) := by
+      rw [<span data-d="313">le_div_iff₀</span> hν1]
+      nlinarith
+    linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step1_4</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L381-L467" title="The source, lines 381–467">DemOlig/Contest/NoEntry.lean:381</a></div><pre class="lean"><code>theorem <span data-d="982">lem_no_entry_step1_4</span> (hPOP : <span data-d="218">p.POP</span>) {τ N N&#x27; P t&#x27; : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;) (hN&#x27;P : N&#x27; &lt; P)
+    (ht&#x27; : t&#x27; ∈ <span data-d="355">Ioc</span> 0 <span data-d="23">p.τs</span>) (hs : <span data-d="194">p.barrierStrength</span> τ N P ≤ <span data-d="194">p.barrierStrength</span> t&#x27; N&#x27; P) :
+    <span data-d="38">p.barrierProfit</span> t&#x27; N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> τ N P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="982">lem_no_entry_step1_4</span> (hPOP : <span data-d="218">p.POP</span>) {τ N N&#x27; P t&#x27; : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ) (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;) (hN&#x27;P : N&#x27; &lt; P)
+    (ht&#x27; : t&#x27; ∈ <span data-d="355">Ioc</span> 0 <span data-d="23">p.τs</span>) (hs : <span data-d="194">p.barrierStrength</span> τ N P ≤ <span data-d="194">p.barrierStrength</span> t&#x27; N&#x27; P) :
+    <span data-d="38">p.barrierProfit</span> t&#x27; N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> τ N P := by
+  have hNP : N &lt; P := hNN&#x27;.trans hN&#x27;P
+  have hN&#x27; : 0 &lt; N&#x27; := hN.trans hNN&#x27;
+  have hP : 0 &lt; P := hN.trans hNP
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hρ45 : 4 / 5 ≤ <span data-d="171">p.ρ</span> := hPOP
+  obtain ⟨hτs, -⟩ := <span data-d="305">p.τs_spec</span>
+  have ht&#x27;1 : t&#x27; &lt; 1 := ht&#x27;.2.trans_lt hτs.2
+  have hτ&#x27; : τ ∈ <span data-d="224">Ico</span> 0 1 := ⟨hτ.1.le, hτ.2⟩
+  have ht&#x27;m : t&#x27; ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨ht&#x27;.1, ht&#x27;1⟩
+  have ht&#x27;i : t&#x27; ∈ <span data-d="257">Icc</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨ht&#x27;.1.le, ht&#x27;1.le⟩
+  have hτi : τ ∈ <span data-d="257">Icc</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hτ.1.le, hτ.2.le⟩
+  -- the case of a higher tax
+  rcases <span data-d="834">lt_or_ge</span> τ t&#x27; with h | h
+  · calc <span data-d="38">p.barrierProfit</span> t&#x27; N&#x27; P
+        &lt; <span data-d="38">p.barrierProfit</span> τ N&#x27; P :=
+          <span data-d="483">p.lem_optimal_firms_step1_3</span>.2.2 N&#x27; P hN&#x27; hN&#x27;P hτ&#x27; ⟨ht&#x27;.1.le, ht&#x27;1⟩ h
+      _ &lt; <span data-d="38">p.barrierProfit</span> τ N P := <span data-d="984">p.barrierProfit_lt_of_firms</span> hτ&#x27; hN hNN&#x27; hN&#x27;P
+  -- `ln π + 0.2 ln σ` is nondecreasing on `[t&#x27;, τ]`
+  have hder : ∀ x ∈ <span data-d="257">Icc</span> t&#x27; τ, x ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 ∧
+      <span data-d="17">HasDerivAt</span> (fun y ↦ - -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> y) + 0.2 * <span data-d="37">Real.log</span> (<span data-d="91">p.σ</span> τ y))
+        (-(<span data-d="95">p.negLogDerivπ</span> x) + 0.2 * (1 / x - <span data-d="295">p.strengthBracket</span> x)) x := by
+    intro x hx
+    have hx1 : x ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨ht&#x27;.1.trans_le hx.1, hx.2.trans_lt hτ.2⟩
+    exact ⟨hx1, (<span data-d="309">p.π_decline</span> ⟨hx1.1.le, hx1.2⟩).1.<span data-d="239">neg.add</span>
+      ((<span data-d="746">p.hasDerivAt_log_σ</span> hτ hx1).const_mul 0.2)⟩
+  have hmono : <span data-d="838">MonotoneOn</span> (fun y ↦ - -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> y) + 0.2 * <span data-d="37">Real.log</span> (<span data-d="91">p.σ</span> τ y)) (<span data-d="257">Icc</span> t&#x27; τ) := by
+    apply <span data-d="841">monotoneOn_of_deriv_nonneg</span> (<span data-d="262">convex_Icc</span> _ _)
+      (fun x hx ↦ (hder x hx).2.continuousAt.continuousWithinAt)
+    · rw [<span data-d="263">interior_Icc</span>]
+      exact fun x hx ↦ (hder x ⟨hx.1.le, hx.2.le⟩).2.differentiableAt.differentiableWithinAt
+    · rw [<span data-d="263">interior_Icc</span>]
+      intro x hx
+      obtain ⟨hx1, hd⟩ := hder x ⟨hx.1.le, hx.2.le⟩
+      rw [hd.deriv]
+      have hπx : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> x :=
+        hπ.trans (<span data-d="324">p.π_props</span>.2.1.antitoneOn ⟨hx1.1.le, hx1.2.le⟩ hτi hx.2.le)
+      obtain ⟨h1, -, -, -, h2, -, -⟩ := <span data-d="972">p.lem_no_entry_step1_1</span> hPOP hx1 hπx
+      have e : -(<span data-d="95">p.negLogDerivπ</span> x) + 0.2 * (1 / x - <span data-d="295">p.strengthBracket</span> x) =
+          (-<span data-d="208">p.επ</span> x + 0.2 * <span data-d="209">p.εσ</span> x) / x := by
+        rw [<span data-d="557">p.one_div_sub_strengthBracket</span> hx1.1.ne&#x27;, <span data-d="208">επ</span>, <span data-d="209">εσ</span>]
+        have := hx1.1.ne&#x27;
+        field_simp
+      rw [e]
+      exact <span data-d="317">div_nonneg</span> (by linarith) hx1.1.le
+  have hm := hmono ⟨<span data-d="254">le_rfl</span>, h⟩ ⟨h, <span data-d="254">le_rfl</span>⟩ h
+  simp only [<span data-d="884">neg_neg</span>, <span data-d="800">p.σ_self</span> hτ, <span data-d="510">Real.log_one</span>, mul_zero, <span data-d="597">add_zero</span>] at hm
+  -- the strength constraint in logarithms
+  obtain ⟨K, hK⟩ := <span data-d="993">p.log_oligFullStrength_sep</span> hτ hP
+  have hls := <span data-d="328">Real.log_le_log</span> (<span data-d="546">p.barrierStrength_pos</span> hτ hN hNP) hs
+  rw [<span data-d="992">p.log_barrierStrength_sep</span> hτ hτ hN hNP, <span data-d="992">p.log_barrierStrength_sep</span> hτ ht&#x27;m hN&#x27; hN&#x27;P,
+    <span data-d="800">p.σ_self</span> hτ, <span data-d="510">Real.log_one</span>, hK N hN hNP, hK N&#x27; hN&#x27; hN&#x27;P] at hls
+  -- the elite shares
+  have hν : 0 &lt; N / P := <span data-d="233">div_pos</span> hN hP
+  have hν&#x27; : 0 &lt; N&#x27; / P := <span data-d="233">div_pos</span> hN&#x27; hP
+  have hlt : N / P &lt; N&#x27; / P := <span data-d="277">div_lt_div_of_pos_right</span> hNN&#x27; hP
+  have h1ν&#x27; : 0 &lt; 1 - N&#x27; / P := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP]; exact hN&#x27;P
+  have h1ν : 0 &lt; 1 - N / P := by linarith
+  have ha : 0 &lt; <span data-d="37">Real.log</span> (N&#x27; / P) - <span data-d="37">Real.log</span> (N / P) := <span data-d="237">sub_pos</span>.2 (<span data-d="435">Real.log_lt_log</span> hν hlt)
+  have hb : <span data-d="37">Real.log</span> (1 - N&#x27; / P) - <span data-d="37">Real.log</span> (1 - N / P) &lt; 0 :=
+    <span data-d="459">sub_neg</span>.2 (<span data-d="435">Real.log_lt_log</span> h1ν&#x27; (by linarith))
+  -- `Π(t,M) = π(t) Π(0,M)`
+  have hPi : ∀ t ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ M, 0 &lt; M → M &lt; P → <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> t M P) =
+      <span data-d="37">Real.log</span> (<span data-d="203">p.π</span> t) + <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> 0 M P) := by
+    intro t ht M hM hMP
+    have h0 := <span data-d="270">p.barrierProfit_pos</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ hM hMP
+    rw [← <span data-d="721">p.barrierProfit_div_eq_π</span> ⟨ht.1.le, ht.2⟩ hM hMP,
+      <span data-d="336">Real.log_div</span> (<span data-d="270">p.barrierProfit_pos</span> ⟨ht.1.le, ht.2⟩ hM hMP).ne&#x27; h0.ne&#x27;]
+    ring
+  have h0 : (0 : <span data-d="41">ℝ</span>) ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩
+  have hPi&#x27; : <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> 0 N&#x27; P) - <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> 0 N P) =
+      -<span data-d="171">p.ρ</span> * (<span data-d="37">Real.log</span> (N&#x27; / P) - <span data-d="37">Real.log</span> (N / P)) +
+        <span data-d="171">p.ρ</span> * (<span data-d="37">Real.log</span> (1 - N&#x27; / P) - <span data-d="37">Real.log</span> (1 - N / P)) := by
+    rw [<span data-d="451">p.log_barrierProfit_eq</span> h0 hN&#x27; hN&#x27;P, <span data-d="451">p.log_barrierProfit_eq</span> h0 hN hNP,
+      <span data-d="336">Real.log_div</span> hν&#x27;.ne&#x27; h1ν&#x27;.ne&#x27;, <span data-d="336">Real.log_div</span> hν.ne&#x27; h1ν.ne&#x27;]
+    ring
+  obtain ⟨hb0, hb1⟩ := <span data-d="308">p.νbar_mem</span>
+  have hρb : 0.2 * <span data-d="195">p.νbar</span> - <span data-d="171">p.ρ</span> &lt; 0 := by linarith
+  have hρc : 0 &lt; 0.2 * (1 - <span data-d="195">p.νbar</span>) + <span data-d="171">p.ρ</span> := by linarith
+  have h1 := <span data-d="873">mul_neg_of_neg_of_pos</span> hρb ha
+  have h2 := <span data-d="319">mul_neg_of_pos_of_neg</span> hρc hb
+  rw [← <span data-d="252">Real.log_lt_log_iff</span> (<span data-d="270">p.barrierProfit_pos</span> ⟨ht&#x27;.1.le, ht&#x27;1⟩ hN&#x27; hN&#x27;P)
+    (<span data-d="270">p.barrierProfit_pos</span> hτ&#x27; hN hNP), hPi t&#x27; ht&#x27;m N&#x27; hN&#x27; hN&#x27;P, hPi τ hτ N hN hNP]
+  nlinarith</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step 1 of the proof, in four parts: the bounds on the marginal costs (<span class="math inline">\varepsilon_\pi,\varepsilon_\tau\le0.16&lt;\rho&lt;\varepsilon_N\text{,}</span> <span class="math inline">\varepsilon_\sigma\ge0.8\text{)}</span> where <span class="math inline">\pi(\tau)\ge2^{\rho-1}\text{;}</span> the implicit tax at a constant budget and at a constant strength, with the derivative of income along each; and a global form of the second (part 4): more firms at a tax that buys at least the same strength give a strictly lower income. Part 4 is the paper’s comparison over a discrete step of entry, which the local derivative does not control. The bounds <span class="math inline">\varepsilon_\pi&lt;0.16</span> and <span class="math inline">\varepsilon_\sigma&gt;0.8</span> come from Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a> (<code class="lean-inline"><span data-d="137">lem_low_taxes</span></code>), as in the paper. At a constant strength the bound holds in one step, without the paper’s case distinction on <span class="math inline">\nu\ge\nu^s\text{.}</span> Follows the paper.</p></div></div><details class="support"><summary>Supporting declarations (11)</summary><div class="decl"><div class="decl-name"><code>DemOlig.exists_implicit_sep</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L33-L68" title="The source, lines 33–68">DemOlig/Contest/NoEntry.lean:33</a></div><pre class="lean"><code>theorem <span data-d="149">exists_implicit_sep</span> {G H : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>} {a b τ u₀ g h : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> a b)
+    (hGm : <span data-d="248">StrictMonoOn</span> G (<span data-d="217">Ioo</span> a b)) (hGc : <span data-d="258">ContinuousOn</span> G (<span data-d="217">Ioo</span> a b))
+    (hG : <span data-d="17">HasDerivAt</span> G g τ) (hg : g ≠ 0) (hH : <span data-d="17">HasDerivAt</span> H h u₀) :
+    ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t u₀ = τ ∧ <span data-d="430">ContinuousAt</span> t u₀ ∧
+      (∀ᶠ u in <span data-d="19">𝓝</span> u₀, t u ∈ <span data-d="217">Ioo</span> a b ∧ G (t u) + H u = G τ + H u₀) ∧
+      <span data-d="17">HasDerivAt</span> t (g⁻¹ * -h) u₀</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="149">exists_implicit_sep</span> {G H : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>} {a b τ u₀ g h : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> a b)
+    (hGm : <span data-d="248">StrictMonoOn</span> G (<span data-d="217">Ioo</span> a b)) (hGc : <span data-d="258">ContinuousOn</span> G (<span data-d="217">Ioo</span> a b))
+    (hG : <span data-d="17">HasDerivAt</span> G g τ) (hg : g ≠ 0) (hH : <span data-d="17">HasDerivAt</span> H h u₀) :
+    ∃ t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, t u₀ = τ ∧ <span data-d="430">ContinuousAt</span> t u₀ ∧
+      (∀ᶠ u in <span data-d="19">𝓝</span> u₀, t u ∈ <span data-d="217">Ioo</span> a b ∧ G (t u) + H u = G τ + H u₀) ∧
+      <span data-d="17">HasDerivAt</span> t (g⁻¹ * -h) u₀ := by
+  obtain ⟨c, hac, hcτ⟩ := <span data-d="994">exists_between</span> hτ.1
+  obtain ⟨d, hτd, hdb⟩ := <span data-d="994">exists_between</span> hτ.2
+  have hsub : <span data-d="257">Icc</span> c d ⊆ <span data-d="217">Ioo</span> a b := fun x hx ↦ ⟨hac.trans_le hx.1, hx.2.trans_lt hdb⟩
+  have hc&#x27; : c ∈ <span data-d="217">Ioo</span> a b := ⟨hac, hcτ.trans hτ.2⟩
+  have hd&#x27; : d ∈ <span data-d="217">Ioo</span> a b := ⟨hτ.1.trans hτd, hdb⟩
+  obtain ⟨Ginv, hGinv⟩ : ∃ f : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, f = <span data-d="995">Function.invFunOn</span> G (<span data-d="217">Ioo</span> a b) := ⟨_, <span data-d="245">rfl</span>⟩
+  have hev : ∀ᶠ y in <span data-d="19">𝓝</span> (G τ), Ginv y ∈ <span data-d="217">Ioo</span> a b ∧ G (Ginv y) = y := by
+    filter_upwards [<span data-d="241">Ioo_mem_nhds</span> (hGm hc&#x27; hτ hcτ) (hGm hτ hd&#x27; hτd)] with y hy
+    obtain ⟨x, hx, hxy⟩ := <span data-d="484">intermediate_value_Ioo</span> (hcτ.trans hτd).le (hGc.mono hsub) hy
+    rw [hGinv]
+    exact <span data-d="996">Function.invFunOn_pos</span> ⟨x, ⟨hac.trans hx.1, hx.2.trans hdb⟩, hxy⟩
+  have hy₀ : Ginv (G τ) = τ := hGm.injOn hev.self_of_nhds.1 hτ hev.self_of_nhds.2
+  have hlim : <span data-d="18">Tendsto</span> (fun y ↦ G (Ginv y)) (<span data-d="19">𝓝</span> (G τ)) (<span data-d="19">𝓝</span> (G (Ginv (G τ)))) := by
+    rw [hev.self_of_nhds.2]
+    exact tendsto_id.congr&#x27; (hev.mono fun y hy ↦ hy.2.symm)
+  have hcont : <span data-d="430">ContinuousAt</span> Ginv (G τ) :=
+    <span data-d="50">tendsto_of_strictMonoOn_comp</span> <span data-d="997">ordConnected_Ioo</span> hGm hev.self_of_nhds.1
+      (hev.mono fun y hy ↦ hy.1) hlim
+  have hinv : <span data-d="17">HasDerivAt</span> Ginv g⁻¹ (G τ) :=
+    <span data-d="433">HasDerivAt.of_local_left_inverse</span> hcont (by rw [hy₀]; exact hG) hg (hev.mono fun y hy ↦ hy.2)
+  have hH&#x27; : <span data-d="17">HasDerivAt</span> (fun u ↦ G τ + H u₀ - H u) (-h) u₀ := hH.const_sub _
+  have hH0 : G τ + H u₀ - H u₀ = G τ := by ring
+  have hHt : <span data-d="18">Tendsto</span> (fun u ↦ G τ + H u₀ - H u) (<span data-d="19">𝓝</span> u₀) (<span data-d="19">𝓝</span> (G τ)) := by
+    have := hH&#x27;.continuousAt.tendsto
+    rwa [hH0] at this
+  have hd : <span data-d="17">HasDerivAt</span> (fun u ↦ Ginv (G τ + H u₀ - H u)) (g⁻¹ * -h) u₀ :=
+    hinv.comp_of_eq u₀ hH&#x27; hH0.symm
+  refine ⟨fun u ↦ Ginv (G τ + H u₀ - H u), by simp only [hH0, hy₀], hd.continuousAt, ?_, hd⟩
+  filter_upwards [hHt.eventually hev] with u hu
+  exact ⟨hu.1, by rw [hu.2]; ring⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.σ_pos</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L75-L83" title="The source, lines 75–83">DemOlig/Contest/NoEntry.lean:75</a></div><pre class="lean"><code>theorem <span data-d="990">σ_pos</span> {δ τ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) : 0 &lt; <span data-d="91">p.σ</span> δ τ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="990">σ_pos</span> {δ τ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) : 0 &lt; <span data-d="91">p.σ</span> δ τ := by
+  have h1τ : 0 &lt; 1 - τ := <span data-d="237">sub_pos</span>.2 hτ.2
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+  have hψτ := (<span data-d="288">p.ψ_bounds</span> ⟨hτ.1.le, hτ.2.le⟩).1
+  have hψδ := (<span data-d="288">p.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+  have h0 := hτ.1
+  have h1 := hδ.1
+  rw [σ]
+  positivity</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.barrierStrength_eq_σ_mul</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L86-L90" title="The source, lines 86–90">DemOlig/Contest/NoEntry.lean:86</a></div><pre class="lean"><code>theorem <span data-d="981">barrierStrength_eq_σ_mul</span> {δ t M P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (ht : t ∈ <span data-d="224">Ico</span> 0 1)
+    (hM : 0 &lt; M) (hMP : M &lt; P) :
+    <span data-d="194">p.barrierStrength</span> t M P = <span data-d="91">p.σ</span> δ t * <span data-d="201">p.oligFullStrength</span> δ M P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="981">barrierStrength_eq_σ_mul</span> {δ t M P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (ht : t ∈ <span data-d="224">Ico</span> 0 1)
+    (hM : 0 &lt; M) (hMP : M &lt; P) :
+    <span data-d="194">p.barrierStrength</span> t M P = <span data-d="91">p.σ</span> δ t * <span data-d="201">p.oligFullStrength</span> δ M P := by
+  have hs : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ M P := <span data-d="546">p.barrierStrength_pos</span> hδ hM hMP
+  rw [← <span data-d="92">p.barrierStrength_div_eq_σ</span> hδ ht hM hMP, <span data-d="730">div_mul_cancel₀</span> _ hs.ne&#x27;]</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.log_barrierStrength_sep</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L94-L100" title="The source, lines 94–100">DemOlig/Contest/NoEntry.lean:94</a></div><pre class="lean"><code>theorem <span data-d="992">log_barrierStrength_sep</span> {δ t M P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (ht : t ∈ <span data-d="217">Ioo</span> 0 1)
+    (hM : 0 &lt; M) (hMP : M &lt; P) :
+    <span data-d="37">Real.log</span> (<span data-d="194">p.barrierStrength</span> t M P) =
+      <span data-d="37">Real.log</span> (<span data-d="91">p.σ</span> δ t) + <span data-d="37">Real.log</span> (<span data-d="201">p.oligFullStrength</span> δ M P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="992">log_barrierStrength_sep</span> {δ t M P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (ht : t ∈ <span data-d="217">Ioo</span> 0 1)
+    (hM : 0 &lt; M) (hMP : M &lt; P) :
+    <span data-d="37">Real.log</span> (<span data-d="194">p.barrierStrength</span> t M P) =
+      <span data-d="37">Real.log</span> (<span data-d="91">p.σ</span> δ t) + <span data-d="37">Real.log</span> (<span data-d="201">p.oligFullStrength</span> δ M P) := by
+  have hs : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ M P := <span data-d="546">p.barrierStrength_pos</span> hδ hM hMP
+  rw [<span data-d="981">p.barrierStrength_eq_σ_mul</span> hδ ⟨ht.1.le, ht.2⟩ hM hMP,
+    <span data-d="242">Real.log_mul</span> (<span data-d="990">p.σ_pos</span> hδ ht).ne&#x27; hs.ne&#x27;]</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.log_oligFullStrength_sep</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L104-L122" title="The source, lines 104–122">DemOlig/Contest/NoEntry.lean:104</a></div><pre class="lean"><code>theorem <span data-d="993">log_oligFullStrength_sep</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    ∃ K : <span data-d="41">ℝ</span>, ∀ M, 0 &lt; M → M &lt; P → <span data-d="37">Real.log</span> (<span data-d="201">p.oligFullStrength</span> δ M P) =
+      K + <span data-d="195">p.νbar</span> * <span data-d="37">Real.log</span> (M / P) + (1 - <span data-d="195">p.νbar</span>) * <span data-d="37">Real.log</span> (1 - M / P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="993">log_oligFullStrength_sep</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    ∃ K : <span data-d="41">ℝ</span>, ∀ M, 0 &lt; M → M &lt; P → <span data-d="37">Real.log</span> (<span data-d="201">p.oligFullStrength</span> δ M P) =
+      K + <span data-d="195">p.νbar</span> * <span data-d="37">Real.log</span> (M / P) + (1 - <span data-d="195">p.νbar</span>) * <span data-d="37">Real.log</span> (1 - M / P) := by
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+  have hψ := (<span data-d="288">p.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+  have hκ := <span data-d="493">p.κ_pos</span>
+  have hδ0 := hδ.1
+  refine ⟨<span data-d="37">Real.log</span> (<span data-d="492">p.κ</span> * P * δ * (1 - δ) ^ (<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+    <span data-d="192">p.ψ</span> δ ^ (-(1 - <span data-d="195">p.νbar</span>))), fun M hM hMP ↦ ?_⟩
+  have hν : 0 &lt; M / P := <span data-d="233">div_pos</span> hM hP
+  have hν1 : 0 &lt; 1 - M / P := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP]; exact hMP
+  have e : <span data-d="201">p.oligFullStrength</span> δ M P = (<span data-d="492">p.κ</span> * P * δ * (1 - δ) ^ (<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+      <span data-d="192">p.ψ</span> δ ^ (-(1 - <span data-d="195">p.νbar</span>))) * ((M / P) ^ <span data-d="195">p.νbar</span> * (1 - M / P) ^ (1 - <span data-d="195">p.νbar</span>)) := by
+    rw [<span data-d="201">oligFullStrength</span>, <span data-d="494">p.barrierStrength_eq</span> ⟨hδ.1.le, hδ.2⟩ hM hMP]
+    ring
+  rw [e, <span data-d="242">Real.log_mul</span> (by positivity) (by positivity),
+    <span data-d="242">Real.log_mul</span> (x := (M / P) ^ <span data-d="195">p.νbar</span>) (by positivity) (by positivity), <span data-d="244">Real.log_rpow</span> hν,
+    <span data-d="244">Real.log_rpow</span> hν1]
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.hasDerivAt_log_oligFullStrength_firms</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L125-L147" title="The source, lines 125–147">DemOlig/Contest/NoEntry.lean:125</a></div><pre class="lean"><code>theorem <span data-d="991">hasDerivAt_log_oligFullStrength_firms</span> {δ N P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N)
+    (hNP : N &lt; P) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="201">p.oligFullStrength</span> δ (<span data-d="39">Real.exp</span> u) P))
+      ((<span data-d="195">p.νbar</span> - N / P) / (1 - N / P)) (<span data-d="37">Real.log</span> N)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="991">hasDerivAt_log_oligFullStrength_firms</span> {δ N P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N)
+    (hNP : N &lt; P) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="201">p.oligFullStrength</span> δ (<span data-d="39">Real.exp</span> u) P))
+      ((<span data-d="195">p.νbar</span> - N / P) / (1 - N / P)) (<span data-d="37">Real.log</span> N) := by
+  have hP : 0 &lt; P := hN.trans hNP
+  have hν1 : 0 &lt; 1 - N / P := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP]; exact hNP
+  have hlogN : <span data-d="37">Real.log</span> N &lt; <span data-d="37">Real.log</span> P := <span data-d="435">Real.log_lt_log</span> hN hNP
+  obtain ⟨K, hK⟩ := <span data-d="993">p.log_oligFullStrength_sep</span> hδ hP
+  have hin : <span data-d="17">HasDerivAt</span> (fun u ↦ 1 - <span data-d="39">Real.exp</span> u / P) (-(N / P)) (<span data-d="37">Real.log</span> N) := by
+    have h := ((<span data-d="998">Real.hasDerivAt_exp</span> (<span data-d="37">Real.log</span> N)).div_const P).const_sub 1
+    rwa [<span data-d="339">Real.exp_log</span> hN] at h
+  have hin0 : 1 - <span data-d="39">Real.exp</span> (<span data-d="37">Real.log</span> N) / P ≠ 0 := by rw [<span data-d="339">Real.exp_log</span> hN]; exact hν1.ne&#x27;
+  have h := (((<span data-d="238">hasDerivAt_id</span> (<span data-d="37">Real.log</span> N)).sub_const (<span data-d="37">Real.log</span> P)).const_mul <span data-d="195">p.νbar</span>).<span data-d="239">add</span>
+    ((hin.log hin0).const_mul (1 - <span data-d="195">p.νbar</span>))
+  refine ((h.const_add K).congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [<span data-d="427">Iio_mem_nhds</span> hlogN] with u hu
+    have he : <span data-d="39">Real.exp</span> u &lt; P := by rw [← <span data-d="339">Real.exp_log</span> hP]; exact <span data-d="436">Real.exp_lt_exp</span>.2 hu
+    rw [hK _ (<span data-d="428">Real.exp_pos</span> u) he, <span data-d="336">Real.log_div</span> (<span data-d="428">Real.exp_pos</span> u).ne&#x27; hP.ne&#x27;, <span data-d="406">Real.log_exp</span>]
+    simp only [<span data-d="561">Pi.add_apply</span>, <span data-d="403">id</span>]
+    ring
+  · rw [<span data-d="339">Real.exp_log</span> hN]
+    field_simp
+    ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.hasDerivAt_logBudgetTax</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L151-L157" title="The source, lines 151–157">DemOlig/Contest/NoEntry.lean:151</a></div><pre class="lean"><code>theorem <span data-d="985">hasDerivAt_logBudgetTax</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="17">HasDerivAt</span> <span data-d="418">p.logBudgetTax</span> ((1 - <span data-d="36">p.ετ</span> τ) / (τ * (1 - τ))) τ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="985">hasDerivAt_logBudgetTax</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="17">HasDerivAt</span> <span data-d="418">p.logBudgetTax</span> ((1 - <span data-d="36">p.ετ</span> τ) / (τ * (1 - τ))) τ := by
+  refine ((<span data-d="423">p.hasDerivAt_log_barrierProfit_tax</span> hτ hN hNP).2.sub_const
+    (<span data-d="419">p.logBudgetFirms</span> N P)).congr_of_eventuallyEq ?_
+  filter_upwards [<span data-d="241">Ioo_mem_nhds</span> hτ.1 hτ.2] with t ht
+  rw [<span data-d="49">p.log_budget_sep</span> ht hN hNP]
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.hasDerivAt_logBudgetFirms</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L161-L169" title="The source, lines 161–169">DemOlig/Contest/NoEntry.lean:161</a></div><pre class="lean"><code>theorem <span data-d="987">hasDerivAt_logBudgetFirms</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="419">p.logBudgetFirms</span> (<span data-d="39">Real.exp</span> u) P) (1 - <span data-d="200">p.εN</span> (N / P)) (<span data-d="37">Real.log</span> N)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="987">hasDerivAt_logBudgetFirms</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="419">p.logBudgetFirms</span> (<span data-d="39">Real.exp</span> u) P) (1 - <span data-d="200">p.εN</span> (N / P)) (<span data-d="37">Real.log</span> N) := by
+  refine (((<span data-d="434">p.hasDerivAt_log_barrierProfit_firms</span> ⟨hτ.1.le, hτ.2⟩ hN hNP).2 hτ.1).sub_const
+    (<span data-d="418">p.logBudgetTax</span> τ)).congr_of_eventuallyEq ?_
+  filter_upwards [<span data-d="427">Iio_mem_nhds</span> (<span data-d="435">Real.log_lt_log</span> hN hNP)] with u hu
+  have hP : 0 &lt; P := hN.trans hNP
+  have he : <span data-d="39">Real.exp</span> u &lt; P := by rw [← <span data-d="339">Real.exp_log</span> hP]; exact <span data-d="436">Real.exp_lt_exp</span>.2 hu
+  rw [<span data-d="49">p.log_budget_sep</span> hτ (<span data-d="428">Real.exp_pos</span> u) he]
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.log_barrierProfit_sep</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L172-L178" title="The source, lines 172–178">DemOlig/Contest/NoEntry.lean:172</a></div><pre class="lean"><code>theorem <span data-d="999">log_barrierProfit_sep</span> {t τ M N P : <span data-d="41">ℝ</span>} (ht : t ∈ <span data-d="224">Ico</span> 0 1) (hτ : τ ∈ <span data-d="224">Ico</span> 0 1) (hM : 0 &lt; M)
+    (hMP : M &lt; P) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> t M P) = <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> t N P) +
+      <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> τ M P) - <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> τ N P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="999">log_barrierProfit_sep</span> {t τ M N P : <span data-d="41">ℝ</span>} (ht : t ∈ <span data-d="224">Ico</span> 0 1) (hτ : τ ∈ <span data-d="224">Ico</span> 0 1) (hM : 0 &lt; M)
+    (hMP : M &lt; P) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> t M P) = <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> t N P) +
+      <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> τ M P) - <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> τ N P) := by
+  rw [<span data-d="451">p.log_barrierProfit_eq</span> ht hM hMP, <span data-d="451">p.log_barrierProfit_eq</span> ht hN hNP,
+    <span data-d="451">p.log_barrierProfit_eq</span> hτ hM hMP, <span data-d="451">p.log_barrierProfit_eq</span> hτ hN hNP]
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.hasDerivAt_log_barrierProfit_along</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L182-L195" title="The source, lines 182–195">DemOlig/Contest/NoEntry.lean:182</a></div><pre class="lean"><code>theorem <span data-d="989">hasDerivAt_log_barrierProfit_along</span> {t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>} {τ N P d : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hN : 0 &lt; N) (hNP : N &lt; P) (ht0 : t (<span data-d="37">Real.log</span> N) = τ) (hd : <span data-d="17">HasDerivAt</span> t d (<span data-d="37">Real.log</span> N))
+    (hmem : ∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N), t u ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P))
+      (-(<span data-d="36">p.ετ</span> τ / (τ * (1 - τ))) * d + -<span data-d="200">p.εN</span> (N / P)) (<span data-d="37">Real.log</span> N)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="989">hasDerivAt_log_barrierProfit_along</span> {t : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>} {τ N P d : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hN : 0 &lt; N) (hNP : N &lt; P) (ht0 : t (<span data-d="37">Real.log</span> N) = τ) (hd : <span data-d="17">HasDerivAt</span> t d (<span data-d="37">Real.log</span> N))
+    (hmem : ∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N), t u ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> (t u) (<span data-d="39">Real.exp</span> u) P))
+      (-(<span data-d="36">p.ετ</span> τ / (τ * (1 - τ))) * d + -<span data-d="200">p.εN</span> (N / P)) (<span data-d="37">Real.log</span> N) := by
+  have hP : 0 &lt; P := hN.trans hNP
+  have hτ&#x27; : τ ∈ <span data-d="224">Ico</span> 0 1 := ⟨hτ.1.le, hτ.2⟩
+  have hA := (<span data-d="423">p.hasDerivAt_log_barrierProfit_tax</span> hτ hN hNP).1.comp_of_eq (<span data-d="37">Real.log</span> N) hd ht0.symm
+  have hC := (<span data-d="434">p.hasDerivAt_log_barrierProfit_firms</span> hτ&#x27; hN hNP).1
+  refine ((<span data-d="239">hA.add</span> hC).sub_const (<span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> τ N P))).congr_of_eventuallyEq ?_
+  filter_upwards [hmem, <span data-d="427">Iio_mem_nhds</span> (<span data-d="435">Real.log_lt_log</span> hN hNP)] with u hu hu&#x27;
+  have he : <span data-d="39">Real.exp</span> u &lt; P := by rw [← <span data-d="339">Real.exp_log</span> hP]; exact <span data-d="436">Real.exp_lt_exp</span>.2 hu&#x27;
+  rw [<span data-d="999">p.log_barrierProfit_sep</span> ⟨hu.1.le, hu.2⟩ hτ&#x27; (<span data-d="428">Real.exp_pos</span> u) he hN hNP]
+  <span data-d="245">rfl</span></code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.barrierProfit_lt_of_firms</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L198-L214" title="The source, lines 198–214">DemOlig/Contest/NoEntry.lean:198</a></div><pre class="lean"><code>theorem <span data-d="984">barrierProfit_lt_of_firms</span> {τ N N&#x27; P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="224">Ico</span> 0 1) (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;)
+    (hN&#x27;P : N&#x27; &lt; P) : <span data-d="38">p.barrierProfit</span> τ N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> τ N P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="984">barrierProfit_lt_of_firms</span> {τ N N&#x27; P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="224">Ico</span> 0 1) (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;)
+    (hN&#x27;P : N&#x27; &lt; P) : <span data-d="38">p.barrierProfit</span> τ N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> τ N P := by
+  have hNP : N &lt; P := hNN&#x27;.trans hN&#x27;P
+  have hN&#x27; : 0 &lt; N&#x27; := hN.trans hNN&#x27;
+  have hP : 0 &lt; P := hN.trans hNP
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have h1 : N / P &lt; N&#x27; / P := <span data-d="277">div_lt_div_of_pos_right</span> hNN&#x27; hP
+  have hν : 0 &lt; N / P := <span data-d="233">div_pos</span> hN hP
+  have hν1 : 0 &lt; 1 - N&#x27; / P := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP]; exact hN&#x27;P
+  have hν2 : 0 &lt; 1 - N / P := by linarith
+  have hodds : (N / P) / (1 - N / P) &lt; (N&#x27; / P) / (1 - N&#x27; / P) := by
+    rw [<span data-d="509">div_lt_div_iff₀</span> hν2 hν1]
+    nlinarith
+  have hl := <span data-d="435">Real.log_lt_log</span> (<span data-d="233">div_pos</span> hν hν2) hodds
+  rw [← <span data-d="252">Real.log_lt_log_iff</span> (<span data-d="270">p.barrierProfit_pos</span> hτ hN&#x27; hN&#x27;P) (<span data-d="270">p.barrierProfit_pos</span> hτ hN hNP),
+    <span data-d="451">p.log_barrierProfit_eq</span> hτ hN&#x27; hN&#x27;P, <span data-d="451">p.log_barrierProfit_eq</span> hτ hN hNP]
+  nlinarith</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-preliminaries.html#lem:low_taxes" title="Low taxes">RES-69 <span>lem:low_taxes</span></a><a class="chip" href="proof-optimal_number_firms.html#eq:pf_elast" title="Formulas of the marginal costs">RES-12 <span>eps formulas</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing" title="Single crossing of the elite&#x27;s income">STEP-03 <span>optimal firms, step 4</span></a><a class="chip" href="dep_graph.html#RES-06" title="Strength in the elite share and the tax">RES-06 <span>strength scale</span></a><a class="chip" href="appendix-preliminaries.html#eq:T_notation" title="Elasticities in the tax">RES-30 <span>taxRatio, eps_pi, eps_sigma</span></a><a class="chip" href="trust.html#DEF-09" title="Assumption (POP)">DEF-09 <span>(POP)</span></a><a class="chip" href="appendix-strength.html#step:lem:strength_tax:bracket" title="Logarithmic derivative of strength in the tax">RES-07 <span>d ln s / d tau</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:costs" title="Both marginal costs rise">STEP-01 <span>optimal firms, step 1</span></a><a class="chip" href="trust.html#DEF-14" title="Revenue-maximising tax">DEF-14 <span>tau^R</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible" title="Feasible budgets">STEP-02 <span>optimal firms, step 3</span></a><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a><a class="chip" href="dep_graph.html#ML-03" title="Intermediate value theorem">ML-03 <span>Intermediate value theorem</span></a><a class="chip" href="dep_graph.html#ML-09" title="Inverse function theorem in one variable">ML-09 <span>Inverse function theorem in one variable</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:peace" title="Entry does not pay in peace">STEP-39 <span>no_entry, second part</span></a><a class="chip" href="appendix-no_entry.html#lem:no_entry" title="No entry under deterrence">RES-54 <span>lem:no_entry</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:boundary" title="The boundary of peace between oligarchies">STEP-24 <span>od_vs_oo, step 1</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:derivative" title="The derivative along the boundary">STEP-58 <span>od_vs_oo, step 4</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-38">STEP-38 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>By Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a>, <span class="math inline">\varepsilon_\pi(\tau)&lt;0.16\text{.}</span> By (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_elast" data-eq="eq:pf_elast">B.13</a>), <span class="math inline">\varepsilon_\tau(\tau)=(1-\tau)\,\varepsilon_\pi(\tau)\text{,}</span> while <span class="math inline">\varepsilon_N=\frac{\rho}{1-\nu}&gt;\rho\geq\frac45\text{.}</span> At a given budget the income hence falls strictly in <span class="math inline">N\text{,}</span> as the derivative (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_foc" data-eq="eq:pf_foc">B.14</a>) has a negative numerator and a positive denominator.</p>
+<p>At a given strength, (<span class="xref ext" data-eq="eq:strength-scale">4</span>) gives <span class="math inline">\frac{\partial\ln s}{\partial\ln N}=\frac{\nu^s-\nu}{1-\nu}&lt;\frac15</span> and <span class="math inline">\tau\frac{\partial\ln s}{\partial\tau}=\varepsilon_\sigma(\tau)\text{,}</span> so along a constant strength <span class="math display">\begin{equation*}
+        \frac{d\ln\Pi}{d\ln N}=-\frac{\rho}{1-\nu}+\frac{\nu^s-\nu}{1-\nu}\cdot\frac{\varepsilon_\pi(\tau)}{\varepsilon_\sigma(\tau)} .
+\end{equation*}</span> By Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a> the denominator <span class="math inline">\varepsilon_\sigma(\tau)</span> exceeds <span class="math inline">0.8\text{.}</span> The second term is thus nonpositive for <span class="math inline">\nu\geq\nu^s</span> and otherwise below <span class="math inline">\frac15\cdot0.16/0.8=0.04&lt;\rho\text{.}</span></p>
+<p>The discrete comparison weighs the income that a lower tax saves against the strength it gives up, which the larger elite must make up. Write <span class="math inline">\nu&#x27;=N&#x27;/P\text{;}</span> by (<span class="xref ext" data-eq="eq:olig_wage">3</span>), <span class="math inline">\Pi(t,N;P)=\pi(t)\,\Pi(0,N;P)</span> with <span class="math inline">\ln\Pi(0,N;P)=\rho\ln\frac{1-\nu}{\nu}</span> plus a constant. If <span class="math inline">\tau&#x27;&gt;\tau\text{,}</span> both the higher tax and the larger elite lower the income.</p>
+<p>Let <span class="math inline">\tau&#x27;\leq\tau\text{.}</span> By (<span class="xref ext" data-eq="eq:strength-scale">4</span>) strength is the product of <span class="math inline">\nu^{\nu^s}(1-\nu)^{1-\nu^s}</span> and a factor of the tax proportional to <span class="math inline">\sigma\text{,}</span> so that <span class="math inline">s(\tau&#x27;,N&#x27;)\geq s(\tau,N)</span> gives <span class="math inline">\ln\sigma(\tau)-\ln\sigma(\tau&#x27;)\leq\nu^s\ln\frac{\nu&#x27;}{\nu}+(1-\nu^s)\ln\frac{1-\nu&#x27;}{1-\nu}\text{.}</span> On <span class="math inline">[\tau&#x27;,\tau]</span> the peace income is at least <span class="math inline">\pi(\tau)\geq2^{\rho-1}\text{,}</span> so by Lemma <a class="xref" href="appendix-preliminaries.html#lem:low_taxes">B.1</a> <span class="math inline">\varepsilon_\pi\leq0.16</span> and <span class="math inline">\varepsilon_\sigma\geq0.8</span> there; hence <span class="math inline">\ln\pi+0.2\ln\sigma</span> rises weakly on <span class="math inline">[\tau&#x27;,\tau]\text{,}</span> and <span class="math inline">\ln\pi(\tau&#x27;)-\ln\pi(\tau)\leq0.2\big(\ln\sigma(\tau)-\ln\sigma(\tau&#x27;)\big)\text{.}</span> Together, <span class="math display">\begin{equation*}
+        \ln\frac{\Pi(\tau&#x27;,N&#x27;;P)}{\Pi(\tau,N;P)}\leq\big(0.2\,\nu^s-\rho\big)\ln\frac{\nu&#x27;}{\nu}+\big(0.2(1-\nu^s)+\rho\big)\ln\frac{1-\nu&#x27;}{1-\nu}&lt;0,
+\end{equation*}</span> since <span class="math inline">\nu&#x27;&gt;\nu</span> and <span class="math inline">0.2\,\nu^s&lt;\rho\text{.}</span></p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:no_entry:peace"><p><a class="head" href="#step:lem:no_entry:peace">Step 2</a> (entry in peace). <em>Let the elite hold, against a rival oligarchy whose firms and tax stay fixed, the smallest tax in <span class="math inline">[0,\delta]</span> that deters the rival, with <span class="math inline">\pi(\tau)\geq2^{\rho-1}\text{.}</span> With more firms every tax that deters the rival pays the elite strictly less in peace, and within free exit attacking pays it strictly less. Next to a democracy, an elite at peace at its equilibrium tax <span class="math inline">\underline\tau^D</span> earns strictly less in peace at every deterring tax with more firms, up to <span class="math inline">(1-\rho)P\text{,}</span> and strictly less from attacking.</em></p>
+</div><details class="lean" id="lean-STEP-39"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_no_entry_step2_1, lem_no_entry_step2_2</span><span class="sum-status">STEP-39 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step2_1</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L504-L596" title="The source, lines 504–596">DemOlig/Contest/NoEntry.lean:504</a></div><pre class="lean"><code>theorem <span data-d="975">lem_no_entry_step2_1</span> (hPOP : <span data-d="218">p.POP</span>) {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ τ τ₁ τ&#x27; N&#x27; : <span data-d="41">ℝ</span>}
+    (hN : ∀ k, 0 &lt; N k) (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hτ₁ : τ₁ ∈ <span data-d="257">Icc</span> 0 δ) (hτ : τ ∈ <span data-d="355">Ioc</span> 0 δ) (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ)
+    (hleast : <span data-d="34">IsLeast</span> {t | t ∈ <span data-d="257">Icc</span> 0 δ ∧ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁]} τ)
+    (hN&#x27; : N 0 &lt; N&#x27;) (hN&#x27;P : N&#x27; &lt; P 0) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> ![N&#x27;, N 1] P δ)).<span data-d="86">Deterred</span> 1 ![τ&#x27;, τ₁]) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; (P 0) &lt; <span data-d="38">p.barrierProfit</span> τ (N 0) (P 0) ∧
+      (N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P 0 → N 1 ≤ (1 - <span data-d="171">p.ρ</span>) * P 1 →
+        <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) (N 0))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="975">lem_no_entry_step2_1</span> (hPOP : <span data-d="218">p.POP</span>) {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ τ τ₁ τ&#x27; N&#x27; : <span data-d="41">ℝ</span>}
+    (hN : ∀ k, 0 &lt; N k) (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hτ₁ : τ₁ ∈ <span data-d="257">Icc</span> 0 δ) (hτ : τ ∈ <span data-d="355">Ioc</span> 0 δ) (hπ : (2 : <span data-d="41">ℝ</span>) ^ (<span data-d="171">p.ρ</span> - 1) ≤ <span data-d="203">p.π</span> τ)
+    (hleast : <span data-d="34">IsLeast</span> {t | t ∈ <span data-d="257">Icc</span> 0 δ ∧ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁]} τ)
+    (hN&#x27; : N 0 &lt; N&#x27;) (hN&#x27;P : N&#x27; &lt; P 0) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> ![N&#x27;, N 1] P δ)).<span data-d="86">Deterred</span> 1 ![τ&#x27;, τ₁]) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; (P 0) &lt; <span data-d="38">p.barrierProfit</span> τ (N 0) (P 0) ∧
+      (N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P 0 → N 1 ≤ (1 - <span data-d="171">p.ρ</span>) * P 1 →
+        <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ (P 0) (P 1) (<span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1))
+            (<span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1)) (N 0)) := by
+  have hP0 : 0 &lt; P 0 := (hN 0).trans (hNP 0)
+  have hP1 : 0 &lt; P 1 := (hN 1).trans (hNP 1)
+  have hN&#x27;0 : 0 &lt; N&#x27; := (hN 0).trans hN&#x27;
+  have hN2 : ∀ k, 0 &lt; (![N&#x27;, N 1] : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) k := <span data-d="976">Fin.forall_fin_two</span>.2 ⟨hN&#x27;0, hN 1⟩
+  have hNP2 : ∀ k, (![N&#x27;, N 1] : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) k &lt; P k := <span data-d="976">Fin.forall_fin_two</span>.2 ⟨hN&#x27;P, hNP 1⟩
+  have hτδ : τ ∈ <span data-d="257">Icc</span> 0 δ := ⟨hτ.1.le, hτ.2⟩
+  have hτ1 : τ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hτ.1, hτ.2.trans_lt hδ.2⟩
+  obtain ⟨hdet0, hmin⟩ := hleast
+  -- nation `1`&#x27;s payoffs: only `λ₁` depends on nation `0`&#x27;s firms, and it rises in them
+  have hω : <span data-d="104">p.ωAsym</span> ![N&#x27;, N 1] P 1 = <span data-d="104">p.ωAsym</span> N P 1 := <span data-d="245">rfl</span>
+  obtain ⟨-, hω1, hL, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ 1
+  obtain ⟨-, -, hL&#x27;, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN2 hNP2 hδ 1
+  have hPi1 := <span data-d="270">p.barrierProfit_pos</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ (hN 1) (hNP 1)
+  have hlam : <span data-d="105">p.lamAsym</span> N P 1 &lt; <span data-d="105">p.lamAsym</span> ![N&#x27;, N 1] P 1 := by
+    rw [← hL, ← hL&#x27;]
+    refine <span data-d="277">div_lt_div_of_pos_right</span> ?_ hPi1
+    exact <span data-d="977">p.wage_zero_lt</span> (hN 0) hN&#x27; (by change N&#x27; &lt; P 1 + P 0; linarith)
+  -- `A = s̄₁ (ω₁ − π(τ₁)) &gt; 0`
+  have hπ₁ : <span data-d="203">p.π</span> τ₁ ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨hτ₁.1, hτ₁.2.trans hδ.2.le⟩
+  have hfull1 : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN 1) (hNP 1)
+  have hfull0 : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN 0) (hNP 0)
+  have hfull&#x27; : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ N&#x27; (P 0) := <span data-d="546">p.barrierStrength_pos</span> hδ hN&#x27;0 hN&#x27;P
+  obtain ⟨A, hA⟩ : ∃ A, A = <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) * (<span data-d="104">p.ωAsym</span> N P 1 - <span data-d="203">p.π</span> τ₁) :=
+    ⟨_, <span data-d="245">rfl</span>⟩
+  have hA0 : 0 &lt; A := by rw [hA]; exact <span data-d="230">mul_pos</span> hfull1 (by linarith)
+  obtain ⟨hiff, hgap⟩ := <span data-d="978">p.deterred_one_iff</span> hN hNP hδ hτδ hτ₁
+  obtain ⟨hiff&#x27;, hgap&#x27;⟩ := <span data-d="978">p.deterred_one_iff</span> hN2 hNP2 hδ hτ&#x27; hτ₁
+  have hc0 : 0 &lt; <span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1 := <span data-d="237">sub_pos</span>.2 (hgap hdet0.2)
+  have hc&#x27; : 0 &lt; <span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> ![N&#x27;, N 1] P 1 := <span data-d="237">sub_pos</span>.2 (hgap&#x27; hdet)
+  have hA&#x27; : A ≤ <span data-d="91">p.σ</span> δ τ&#x27; * <span data-d="201">p.oligFullStrength</span> δ N&#x27; (P 0) *
+      (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> ![N&#x27;, N 1] P 1) := by
+    rw [hA, ← hω]
+    exact hiff&#x27;.1 hdet
+  -- at the smallest tax, deterrence binds: `s(τ,N₀) c ≤ A`
+  have hbind : <span data-d="91">p.σ</span> δ τ * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) * (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1) ≤ A := by
+    have hcon : <span data-d="760">ContinuousWithinAt</span> (<span data-d="91">p.σ</span> δ) (<span data-d="224">Ico</span> 0 τ) τ :=
+      ((<span data-d="93">p.σ_props</span> hδ hδs).1 τ hτδ).mono fun x hx ↦ ⟨hx.1, hx.2.le.trans hτ.2⟩
+    have hlim : <span data-d="18">Tendsto</span> (fun t ↦ <span data-d="91">p.σ</span> δ t * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) *
+        (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1)) (<span data-d="19">𝓝</span>[<span data-d="224">Ico</span> 0 τ] τ)
+        (<span data-d="19">𝓝</span> (<span data-d="91">p.σ</span> δ τ * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) * (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1))) :=
+      (hcon.tendsto.mul_const _).mul_const _
+    have : (<span data-d="19">𝓝</span>[<span data-d="224">Ico</span> 0 τ] τ).NeBot := <span data-d="979">right_nhdsWithin_Ico_neBot</span> hτ.1
+    refine <span data-d="980">le_of_tendsto</span> hlim ?_
+    filter_upwards [<span data-d="446">self_mem_nhdsWithin</span>] with t ht
+    have htδ : t ∈ <span data-d="257">Icc</span> 0 δ := ⟨ht.1, ht.2.le.trans hτ.2⟩
+    by_contra! hlt
+    have hd := (<span data-d="978">p.deterred_one_iff</span> hN hNP hδ htδ hτ₁).1.2 (by rw [← hA]; exact hlt.le)
+    exact absurd (hmin ⟨htδ, hd⟩) (<span data-d="414">not_le</span>.2 ht.2)
+  -- hence `τ&#x27; &gt; 0` and the strength at `(τ&#x27;, N&#x27;)` is at least that at `(τ, N₀)`
+  have hτ&#x27;0 : 0 &lt; τ&#x27; := by
+    rcases hτ&#x27;.1.eq_or_lt with h | h
+    · rw [← h, (<span data-d="93">p.σ_props</span> hδ hδs).2.2.1] at hA&#x27;
+      simp only [zero_mul] at hA&#x27;
+      linarith
+    · exact h
+  have hτ&#x27;1 : τ&#x27; ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hτ&#x27;0, hτ&#x27;.2.trans_lt hδ.2⟩
+  have hs : <span data-d="194">p.barrierStrength</span> τ (N 0) (P 0) = <span data-d="91">p.σ</span> δ τ * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) :=
+    <span data-d="981">p.barrierStrength_eq_σ_mul</span> hδ ⟨hτ1.1.le, hτ1.2⟩ (hN 0) (hNP 0)
+  have hs&#x27; : <span data-d="194">p.barrierStrength</span> τ&#x27; N&#x27; (P 0) = <span data-d="91">p.σ</span> δ τ&#x27; * <span data-d="201">p.oligFullStrength</span> δ N&#x27; (P 0) :=
+    <span data-d="981">p.barrierStrength_eq_σ_mul</span> hδ ⟨hτ&#x27;1.1.le, hτ&#x27;1.2⟩ hN&#x27;0 hN&#x27;P
+  have hs&#x27;0 : 0 &lt; <span data-d="194">p.barrierStrength</span> τ&#x27; N&#x27; (P 0) := <span data-d="546">p.barrierStrength_pos</span> hτ&#x27;1 hN&#x27;0 hN&#x27;P
+  have hcmp : <span data-d="194">p.barrierStrength</span> τ (N 0) (P 0) ≤ <span data-d="194">p.barrierStrength</span> τ&#x27; N&#x27; (P 0) := by
+    refine <span data-d="798">le_of_mul_le_mul_right</span> ?_ hc0
+    rw [← hs] at hbind
+    rw [← hs&#x27;] at hA&#x27;
+    calc _ ≤ A := hbind
+      _ ≤ _ := hA&#x27;
+      _ ≤ _ := <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith) hs&#x27;0.le
+  refine ⟨<span data-d="982">p.lem_no_entry_step1_4</span> hPOP hτ1 hπ (hN 0) hN&#x27; hN&#x27;P
+    ⟨hτ&#x27;0, hτ&#x27;.2.trans hδs⟩ hcmp, fun hN&#x27;le hN1le ↦ ?_⟩
+  -- the attack payoff (RES-53)
+  have hN0le : N 0 ≤ (1 - <span data-d="171">p.ρ</span>) * P 0 := hN&#x27;.le.trans hN&#x27;le
+  have hfe := <span data-d="908">p.freeExit_zero_of_le</span> (hN 0) (hNP 0) hN0le
+  have hL1 := (<span data-d="272">p.freeExit_bounds</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ (hN 0) (hNP 0) hfe).2.2.2.2 (P 1) (N 1) (hN 1)
+    hN1le
+  have hL0 : 0 &lt; <span data-d="193">p.wage</span> 0 (N 1) (P 0 + P 1) :=
+    (<span data-d="274">p.wage_spec</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ (hN 1) (by linarith [hNP 1])).2.2.1
+  have hs₂ : 0 ≤ <span data-d="194">p.barrierStrength</span> τ₁ (N 1) (P 1) := by
+    rw [<span data-d="981">p.barrierStrength_eq_σ_mul</span> hδ ⟨hτ₁.1, hτ₁.2.trans_lt hδ.2⟩ (hN 1) (hNP 1)]
+    exact <span data-d="303">mul_nonneg</span> (<span data-d="797">p.σ_nonneg</span> hδ hτ₁) hfull1.le
+  exact <span data-d="491">p.lem_no_entrants</span> hPOP hδ hP0 hP1 hs₂ ⟨hL0.le, hL1.le⟩ ⟨hN 0, hN0le⟩ ⟨hN&#x27;0, hN&#x27;le⟩ hN&#x27;</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entry_step2_2</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L604-L642" title="The source, lines 604–642">DemOlig/Contest/NoEntry.lean:604</a></div><pre class="lean"><code>theorem <span data-d="983">lem_no_entry_step2_2</span> (hPOP : <span data-d="218">p.POP</span>) {N N&#x27; P δ τ&#x27; : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;)
+    (hN&#x27;P : N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="132">oligDem</span> N P P δ)).<span data-d="588">Peace</span>) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : <span data-d="117">p.TaxDeters</span> δ N&#x27; P P τ&#x27;) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N P ∧
+      ∀ s₂ : <span data-d="41">ℝ</span>, 0 ≤ s₂ →
+        <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="983">lem_no_entry_step2_2</span> (hPOP : <span data-d="218">p.POP</span>) {N N&#x27; P δ τ&#x27; : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;)
+    (hN&#x27;P : N&#x27; ≤ (1 - <span data-d="171">p.ρ</span>) * P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="132">oligDem</span> N P P δ)).<span data-d="588">Peace</span>) (hτ&#x27; : τ&#x27; ∈ <span data-d="257">Icc</span> 0 δ)
+    (hdet : <span data-d="117">p.TaxDeters</span> δ N&#x27; P P τ&#x27;) :
+    <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; P &lt; <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N P ∧
+      ∀ s₂ : <span data-d="41">ℝ</span>, 0 ≤ s₂ →
+        <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N&#x27; &lt;
+          <span data-d="57">p.attackPayoff</span> δ P P s₂ (<span data-d="225">p.demIncomeZero</span> δ) N := by
+  have hρ1 : 0 &lt; 1 - <span data-d="171">p.ρ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hN&#x27;0 : 0 &lt; N&#x27; := hN.trans hNN&#x27;
+  have hP : 0 &lt; P := by
+    by_contra! h
+    have : (1 - <span data-d="171">p.ρ</span>) * P ≤ 0 := <span data-d="814">mul_nonpos_of_nonneg_of_nonpos</span> hρ1.le h
+    linarith
+  have hρP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith
+  have hN&#x27;P&#x27; : N&#x27; &lt; P := hN&#x27;P.trans_lt hρP
+  have hNP : N &lt; P := hNN&#x27;.trans hN&#x27;P&#x27;
+  have hNle : N ≤ (1 - <span data-d="171">p.ρ</span>) * P := hNN&#x27;.le.trans hN&#x27;P
+  obtain ⟨-, hpos⟩ := <span data-d="118">p.taxDeters_iff</span> hN hNP hP hδ
+  obtain ⟨hm, hleast, -⟩ := <span data-d="945">p.lem_od_floor</span> hN hNP hP hδ (hpos.1 hpeace)
+  have hτ&#x27;0 : 0 &lt; τ&#x27; := ((<span data-d="119">p.taxDeters_props</span> hN&#x27;0 hN&#x27;P&#x27; hP hδ).1 τ&#x27; hτ&#x27; hdet).2.2
+  have hdet&#x27; : <span data-d="117">p.TaxDeters</span> δ N P P τ&#x27; :=
+    (<span data-d="850">p.lem_od_statics_breadth</span> hPOP hP hδ).2.1 τ&#x27; ⟨hτ&#x27;0, hτ&#x27;.2⟩ N N&#x27; hN hNN&#x27;.le hN&#x27;P&#x27; hdet
+  have hle : <span data-d="130">p.τlowD</span> δ N P P ≤ τ&#x27; := hleast.2 ⟨hτ&#x27;, hdet&#x27;⟩
+  have hlow1 : <span data-d="130">p.τlowD</span> δ N P P ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨hm.1.le, hm.2.trans_lt hδ.2⟩
+  constructor
+  · calc <span data-d="38">p.barrierProfit</span> τ&#x27; N&#x27; P
+        ≤ <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N&#x27; P :=
+          (<span data-d="483">p.lem_optimal_firms_step1_3</span>.2.2 N&#x27; P hN&#x27;0 hN&#x27;P&#x27;).antitoneOn hlow1
+            ⟨hτ&#x27;0.le, hτ&#x27;.2.trans_lt hδ.2⟩ hle
+      _ &lt; <span data-d="38">p.barrierProfit</span> (<span data-d="130">p.τlowD</span> δ N P P) N P :=
+          <span data-d="984">p.barrierProfit_lt_of_firms</span> hlow1 hN hNN&#x27; hN&#x27;P&#x27;
+  · intro s₂ hs₂
+    have hδ0 : δ ∈ <span data-d="224">Ico</span> 0 1 := ⟨hδ.1.le, hδ.2⟩
+    have hI1 := (<span data-d="269">p.oligDem_full_mobilisation</span> hN hNP hP hδ ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩
+      (<span data-d="908">p.freeExit_zero_of_le</span> hN hNP hNle)).2.2.1
+    exact <span data-d="491">p.lem_no_entrants</span> hPOP hδ hP hP hs₂ ⟨(<span data-d="253">p.demIncomeZero_pos</span> hδ0).le, hI1⟩ ⟨hN, hNle⟩
+      ⟨hN&#x27;0, hN&#x27;P⟩ hNN&#x27;</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step 2 of the paper’s proof. Against an oligarchy (<code class="lean-inline">_step2_1</code>): the rival’s firms and tax are held fixed; if nation <code class="lean-inline">0</code> is at the least tax that deters its rival, then every tax that deters the rival with more firms (<code class="lean-inline"><span data-d="138">oligarchies</span> ![N&#x27;, N 1] P δ</code>) gives a lower income, and, for elites within free exit, a lower attack payoff (RES-53). Against a democracy (<code class="lean-inline">_step2_2</code>, A7): the oligarchy at peace at its equilibrium tax <span class="math inline">\underline\tau^D</span> gains nothing from more firms, up to <span class="math inline">(1-\rho)P\text{,}</span> at any deterring tax, and its attack payoff falls against any peacetime strength of the democracy. A3 is used in the first, not in the second <span class="aud-ref" title="presentation (fewer hypotheses)">AUD-20</span>. Follows the paper directly.</p></div><div class="aud" id="AUD-10"><div class="aud-head"><b>AUD-10</b> <span class="aud-class">as in the paper</span></div><dl><dt>The paper</dt><dd>the rival&#x27;s firms and tax stay fixed; the incomes are compared through the strength that deters the rival, and against a democracy through its smallest deterring tax and the breadth result</dd><dt>The formalisation</dt><dd>the rival&#x27;s armament is held fixed against an oligarchy, and incomes are compared globally (STEP-38, part 4); against a democracy via minimality of the equilibrium tax and the breadth result</dd></dl></div><div class="aud" id="AUD-20"><div class="aud-head"><b>AUD-20</b> <span class="aud-class">presentation (fewer hypotheses)</span></div><dl><dt>The paper</dt><dd>stated under the standing hypotheses of their section, or for the cases the text needs</dd><dt>The formalisation</dt><dd>stated with the hypotheses their proofs use only: <code>M_D</code> continuous without A3 (RES-35); <a class="xref" href="appendix-od_cs.html#lem:tax_cap">Lemma B.11</a> part 2 under (POP) only, part 1 under &quot;A3 or τ = δ&quot; (RES-37; its steps STEP-49 to STEP-51); the step &quot;the floor&quot; of <a class="xref" href="appendix-capacity.html#lem:capacity_race">Lemma B.17</a> (STEP-52) without <code>λ &lt; 1</code>, (POP) and A5; STEP-14, <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a> part 1, <a class="xref" href="appendix-od_tax.html#lem:od_floor">Lemma B.13</a>, <a class="xref" href="appendix-od_tax.html#lem:od_outer">Lemma B.14</a>, <a class="xref" href="appendix-od_tax.html#eq:dem_cost" data-eq="eq:dem_cost">equation (B.25)</a>, RES-43 for every <code>P_D</code> and without (POP), A5, A7 (and A3 for <a class="xref" href="appendix-od_tax.html#lem:od_floor">Lemma B.13</a>); <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a> part 2, first claim (STEP-19), without (POP), A3, A5; <a class="xref" href="appendix-od_cs.html#lem:od_statics">Lemma B.12</a> part 1 without A3, A5, part 2 for capacities <code>δ₂ &lt; 1</code> in place of <code>δ₂ ≤ τ^s</code>, part 3 (STEP-18) without A3, A5; <a class="xref" href="appendix-capacity.html#lem:capacity_race">Lemma B.17</a> part 1 without (POP), A5, part 3 without (POP), part 4 without either; <a class="xref" href="proof-no_entrants.html#lem:no_entrants">Lemma B.3</a> for any payoff from defeat in [0,1]; STEP-39 part 2 without A3; the case distinction of <a class="xref" href="appendix-od_cs.html#lem:od_statics">Lemma B.12</a> (RES-60) without (POP), A3, A5, part 1 for every <code>P_D</code>, part 2 for every <code>δ ∈ [δ^*, 1)</code>; the size of the democracy (RES-61), part 1 without A3; <a class="xref" href="appendix-tribute.html#lem:tribute">Lemma B.19</a> part 2, first claim, without (POP), second claim for every <code>δ ∈ (0,1)</code> in place of <code>δ ∈ (0, τ^s]</code>, part 3, first claim, without (POP), A3, A5</dd></dl></div><div class="aud" id="AUD-22"><div class="aud-head"><b>AUD-22</b> <span class="aud-class">representation</span></div><dl><dt>The paper</dt><dd>free exit at the peacetime tax</dd><dt>The formalisation</dt><dd>free exit at some tax <code>τ₀ ∈ [0,1)</code>: the proofs use it only through <code>N ≤ (1−ρ)P</code> (RES-15); where the elite share varies (Proposition 4, <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a>, STEP-20) as <code>ν ≤ 1−ρ</code>, which is free exit at a zero tax</dd></dl></div></div><details class="support"><summary>Supporting declarations (2)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.wage_zero_lt</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L470-L485" title="The source, lines 470–485">DemOlig/Contest/NoEntry.lean:470</a></div><pre class="lean"><code>theorem <span data-d="977">wage_zero_lt</span> {N N&#x27; Q : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;) (hN&#x27;Q : N&#x27; &lt; Q) :
+    <span data-d="193">p.wage</span> 0 N Q &lt; <span data-d="193">p.wage</span> 0 N&#x27; Q</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="977">wage_zero_lt</span> {N N&#x27; Q : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNN&#x27; : N &lt; N&#x27;) (hN&#x27;Q : N&#x27; &lt; Q) :
+    <span data-d="193">p.wage</span> 0 N Q &lt; <span data-d="193">p.wage</span> 0 N&#x27; Q := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hρ1 : 0 &lt; 1 - <span data-d="171">p.ρ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>
+  have hN&#x27; : 0 &lt; N&#x27; := hN.trans hNN&#x27;
+  have hNQ : N &lt; Q := hNN&#x27;.trans hN&#x27;Q
+  have h1 : 0 &lt; Q - N := <span data-d="237">sub_pos</span>.2 hNQ
+  have h2 : 0 &lt; Q - N&#x27; := <span data-d="237">sub_pos</span>.2 hN&#x27;Q
+  obtain ⟨-, W, -⟩ := <span data-d="283">p.warPayoff_eq</span> hN hNQ
+  obtain ⟨-, W&#x27;, -⟩ := <span data-d="283">p.warPayoff_eq</span> hN&#x27; hN&#x27;Q
+  simp only [<span data-d="285">oligDefeatPayoff</span>] at W W&#x27;
+  rw [W, W&#x27;]
+  refine <span data-d="228">Real.rpow_lt_rpow</span> (by positivity) ?_ hρ1
+  refine <span data-d="513">mul_lt_mul_of_pos_left</span> ?_ (<span data-d="233">div_pos</span> hρ hρ1)
+  rw [<span data-d="509">div_lt_div_iff₀</span> h1 h2]
+  nlinarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.deterred_one_iff</code><a class="loc" href="src-DemOlig.Contest.NoEntry.html#L488-L495" title="The source, lines 488–495">DemOlig/Contest/NoEntry.lean:488</a></div><pre class="lean"><code>theorem <span data-d="978">deterred_one_iff</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ t τ₁ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (ht : t ∈ <span data-d="257">Icc</span> 0 δ) (hτ₁ : τ₁ ∈ <span data-d="257">Icc</span> 0 δ) :
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁] ↔
+      <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) * (<span data-d="104">p.ωAsym</span> N P 1 - <span data-d="203">p.π</span> τ₁) ≤
+        <span data-d="91">p.σ</span> δ t * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) * (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1)) ∧
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁] → <span data-d="105">p.lamAsym</span> N P 1 &lt; <span data-d="203">p.π</span> τ₁)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="978">deterred_one_iff</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ t τ₁ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (ht : t ∈ <span data-d="257">Icc</span> 0 δ) (hτ₁ : τ₁ ∈ <span data-d="257">Icc</span> 0 δ) :
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁] ↔
+      <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) * (<span data-d="104">p.ωAsym</span> N P 1 - <span data-d="203">p.π</span> τ₁) ≤
+        <span data-d="91">p.σ</span> δ t * <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) * (<span data-d="203">p.π</span> τ₁ - <span data-d="105">p.lamAsym</span> N P 1)) ∧
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> 1 ![t, τ₁] → <span data-d="105">p.lamAsym</span> N P 1 &lt; <span data-d="203">p.π</span> τ₁) :=
+  have h := <span data-d="796">p.deterred_asym_iff</span> hN hNP hδ (a := ![t, τ₁]) (<span data-d="976">Fin.forall_fin_two</span>.2 ⟨ht, hτ₁⟩) 1
+  ⟨h.1, h.2.1⟩</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:income" title="Income falls in N at a given budget or strength">STEP-38 <span>no_entry, first part</span></a><a class="chip" href="proof-no_entrants.html#lem:no_entrants" title="Attackers admit no entrants">RES-53 <span>lem:no_entrants</span></a><a class="chip" href="appendix-oo_asym.html#eq:asym-deterrence" title="Oligarchies of different size and breadth">RES-31 <span>asymmetric setup</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:breadth" title="Breadth">STEP-15 <span>od_statics (breadth)</span></a><a class="chip" href="appendix-od_tax.html#lem:od_floor" title="Equilibrium tax against a democracy">RES-40 <span>lem:od_floor</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="dep_graph.html#RES-14" title="War payoffs at a zero tax">RES-14 <span>post-war Pi, w</span></a><a class="chip" href="dep_graph.html#RES-15" title="Bounds from free exit">RES-15 <span>free-exit bounds</span></a><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="appendix-preliminaries.html#par:full_mobilisation" title="Full mobilisation">RES-34 <span>I^D(0) facts</span></a><a class="chip" href="appendix-od_tax.html#eq:slack_identity" title="Peace as nonnegative slacks">RES-35 <span>slacks &gt;= 0</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:costs" title="Both marginal costs rise">STEP-01 <span>optimal firms, step 1</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-no_entry.html#lem:no_entry" title="No entry under deterrence">RES-54 <span>lem:no_entry</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a><a class="chip assumption" href="trust.html#A3">A3 <span>Capacity below the strength-maximising tax</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a><a class="chip assumption" href="trust.html#A5">A5 <span>Free exit</span></a><a class="chip assumption" href="trust.html#A7">A7 <span>Equal sizes, oligarchy and democracy</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-39">STEP-39 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>Against an oligarchy, the rival’s prize, its peace income and its full strength do not depend on the elite’s firms, while its payoff from defeat, the wage that the elite’s firms pay after conquest, rises in their number by (<span class="xref ext" data-eq="eq:olig_wage">3</span>). By (<span class="xref ext" data-eq="deterrence_condition">7</span>) the rival is therefore deterred exactly when the elite’s strength reaches a level that rises in the elite’s firms. Where the rival’s peace income exceeds its payoff from defeat, the elite’s strength rises continuously from zero in its tax up to <span class="math inline">\delta</span> (Lemma <a class="xref" href="appendix-strength.html#lem:strength_tax">B.4</a>), so its smallest deterring tax buys exactly this level. With more firms, every deterring tax buys a strictly larger strength, and by Step <a class="xref" href="appendix-no_entry.html#step:lem:no_entry:income">1</a>, with <span class="math inline">\delta\leq\tau^s\text{,}</span> it pays a strictly lower income. Attacking pays less after entry, by Lemma <a class="xref" href="proof-no_entrants.html#lem:no_entrants">B.3</a> against the rival’s peacetime army, for firm numbers within free exit.</p>
+<p>Against a democracy, every tax below <span class="math inline">\underline\tau^D</span> fails to deter with the elite’s present firms, and hence with more, since a pair at war at a given tax stays at war there as the elite broadens (Step <a class="xref" href="appendix-od_cs.html#step:lem:od_statics:breadth">1</a> of the proof of Lemma <a class="xref" href="appendix-od_cs.html#lem:od_statics">B.12</a>). So every deterring tax with more firms is at least <span class="math inline">\underline\tau^D\text{,}</span> and there the elite earns strictly less than now: its income falls in the tax (Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:costs">1</a> of the proof of Lemma <a class="xref" href="proof-optimal_number_firms.html#lem:optimal_firms">B.2</a>) and, at a given tax, in its firms by (<span class="xref ext" data-eq="eq:olig_wage">3</span>). Its attack payoff falls by Lemma <a class="xref" href="proof-no_entrants.html#lem:no_entrants">B.3</a>, with <span class="math inline">I^D(0)</span> in place of the wage, against the democracy’s unchanged budget.</p>
+</div>
+</div>
+<p> ◻</p>
+</div>
+</div>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

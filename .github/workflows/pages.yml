@@ -1,0 +1,42 @@
+# The website on GitHub Pages, from a release tag (v1.0, ...): the proofs are checked on the tag
+# (lean.yml), and only if that passes is the folder site/ published. Needs, once,
+# Settings > Pages > Source: "GitHub Actions".
+name: Pages
+
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/lean.yml
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

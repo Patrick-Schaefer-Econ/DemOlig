@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.3 An Attacker Admits no Entrants</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1 id="proof:no_entrants"><span class="secnum">B.3</span> An Attacker Admits no Entrants</h1>
+<div class="result lemma" id="lem:no_entrants"><p><a class="head" href="#lem:no_entrants">Lemma B.3</a> (Attackers admit no entrants). The attack payoff of an oligarchy is strictly decreasing in <span class="math inline">N\text{:}</span> an attacker admits no entrants.</p>
+</div><details class="lean" id="lean-RES-53"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_no_entrants</span><span class="sum-status">RES-53 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_no_entrants</code><a class="loc" href="src-DemOlig.Regimes.html#L2167-L2271" title="The source, lines 2167–2271">DemOlig/Regimes.lean:2167</a></div><pre class="lean"><code>theorem <span data-d="491">lem_no_entrants</span> (hPOP : <span data-d="218">p.POP</span>) {δ P P₂ s₂ L : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hP₂ : 0 &lt; P₂) (hs₂ : 0 ≤ s₂) (hL : L ∈ <span data-d="257">Icc</span> 0 1) :
+    <span data-d="223">StrictAntiOn</span> (<span data-d="57">p.attackPayoff</span> δ P P₂ s₂ L) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="491">lem_no_entrants</span> (hPOP : <span data-d="218">p.POP</span>) {δ P P₂ s₂ L : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hP₂ : 0 &lt; P₂) (hs₂ : 0 ≤ s₂) (hL : L ∈ <span data-d="257">Icc</span> 0 1) :
+    <span data-d="223">StrictAntiOn</span> (<span data-d="57">p.attackPayoff</span> δ P P₂ s₂ L) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hρ1 : 0 &lt; 1 - <span data-d="171">p.ρ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>
+  obtain ⟨hb0, hb1⟩ := <span data-d="308">p.νbar_mem</span>
+  have hbρ : <span data-d="195">p.νbar</span> &lt; <span data-d="171">p.ρ</span> := by unfold <span data-d="218">POP</span> at hPOP; linarith
+  have hδ&#x27; : δ ∈ <span data-d="224">Ico</span> 0 1 := ⟨hδ.1.le, hδ.2⟩
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+  have hψ := (<span data-d="288">p.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+  -- the constant factor of the strength
+  obtain ⟨K, hK⟩ : ∃ K, K = <span data-d="492">p.κ</span> * P * δ * (1 - δ) ^ (<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+      <span data-d="192">p.ψ</span> δ ^ (-(1 - <span data-d="195">p.νbar</span>)) := ⟨_, <span data-d="245">rfl</span>⟩
+  have hK0 : 0 &lt; K := by rw [hK]; have := <span data-d="493">p.κ_pos</span>; have := hδ.1; positivity
+  -- the logarithms of the strength and of the prize, and the attack payoff, on `(0,P)`
+  obtain ⟨lS, hlS⟩ : ∃ lS : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, lS = fun N ↦ <span data-d="37">Real.log</span> K + <span data-d="195">p.νbar</span> * <span data-d="37">Real.log</span> (N / P) +
+      (1 - <span data-d="195">p.νbar</span>) * <span data-d="37">Real.log</span> (1 - N / P) := ⟨_, <span data-d="245">rfl</span>⟩
+  obtain ⟨lPi, hlPi⟩ : ∃ lPi : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, lPi = fun N ↦ <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> ((1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span>) +
+      <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> (P + P₂ - N) - <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> N := ⟨_, <span data-d="245">rfl</span>⟩
+  obtain ⟨Af, hAf⟩ : ∃ Af : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>, Af = fun N ↦
+      <span data-d="39">Real.exp</span> (lS N) / (<span data-d="39">Real.exp</span> (lS N) + s₂) * <span data-d="39">Real.exp</span> (lPi N) +
+        (1 - <span data-d="39">Real.exp</span> (lS N) / (<span data-d="39">Real.exp</span> (lS N) + s₂)) * L := ⟨_, <span data-d="245">rfl</span>⟩
+  have hS : ∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="201">p.oligFullStrength</span> δ N P = <span data-d="39">Real.exp</span> (lS N) := by
+    intro N hN
+    have hν : 0 &lt; N / P := <span data-d="233">div_pos</span> hN.1 hP
+    have hν1 : 0 &lt; 1 - N / P := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP]; exact hN.2
+    rw [<span data-d="201">oligFullStrength</span>, <span data-d="494">p.barrierStrength_eq</span> hδ&#x27; hN.1 hN.2, hlS, <span data-d="495">Real.exp_add</span>, <span data-d="495">Real.exp_add</span>,
+      <span data-d="339">Real.exp_log</span> hK0, <span data-d="314">mul_comm</span> <span data-d="195">p.νbar</span>, <span data-d="314">mul_comm</span> (1 - <span data-d="195">p.νbar</span>), ← <span data-d="340">Real.rpow_def_of_pos</span> hν,
+      ← <span data-d="340">Real.rpow_def_of_pos</span> hν1, hK]
+    ring
+  have hPi : ∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="284">p.oligWinPayoff</span> N (P + P₂) = <span data-d="39">Real.exp</span> (lPi N) := by
+    intro N hN
+    have hQN : 0 &lt; P + P₂ - N := by linarith [hN.2]
+    have hr : 0 &lt; (1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span> := <span data-d="233">div_pos</span> hρ1 hρ
+    have hq : 0 &lt; (P + P₂ - N) / N := <span data-d="233">div_pos</span> hQN hN.1
+    rw [(<span data-d="283">p.warPayoff_eq</span> hN.1 (by linarith [hN.2])).1, <span data-d="340">Real.rpow_def_of_pos</span> (<span data-d="230">mul_pos</span> hr hq),
+      hlPi, <span data-d="242">Real.log_mul</span> hr.ne&#x27; hq.ne&#x27;, <span data-d="336">Real.log_div</span> hQN.ne&#x27; hN.1.ne&#x27;]
+    ring_nf
+  have hAeq : <span data-d="496">EqOn</span> (<span data-d="57">p.attackPayoff</span> δ P P₂ s₂ L) Af (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) := by
+    intro N hN
+    have hN&#x27; : N ∈ <span data-d="217">Ioo</span> 0 P := ⟨hN.1, by nlinarith [hN.2]⟩
+    rw [<span data-d="57">attackPayoff</span>, hS N hN&#x27;, hPi N hN&#x27;, hAf]
+  -- the derivatives on `(0,P)`
+  have hdS : ∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="17">HasDerivAt</span> lS (<span data-d="195">p.νbar</span> / N - (1 - <span data-d="195">p.νbar</span>) / (P - N)) N := by
+    intro N hN
+    have hν : 0 &lt; N / P := <span data-d="233">div_pos</span> hN.1 hP
+    have hν1 : 0 &lt; 1 - N / P := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP]; exact hN.2
+    have h1 := ((<span data-d="497">hasDerivAt_id&#x27;</span> N).div_const P).log hν.ne&#x27;
+    have h2 := (((<span data-d="497">hasDerivAt_id&#x27;</span> N).div_const P).const_sub 1).log hν1.ne&#x27;
+    have h := ((h1.const_mul <span data-d="195">p.νbar</span>).const_add (<span data-d="37">Real.log</span> K)).<span data-d="239">add</span> (h2.const_mul (1 - <span data-d="195">p.νbar</span>))
+    rw [hlS]
+    refine h.congr_deriv ?_
+    have hPN : P - N ≠ 0 := (<span data-d="237">sub_pos</span>.2 hN.2).ne&#x27;
+    field_simp
+    ring
+  have hdPi : ∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="17">HasDerivAt</span> lPi (-<span data-d="171">p.ρ</span> / (P + P₂ - N) - <span data-d="171">p.ρ</span> / N) N := by
+    intro N hN
+    have hQN : 0 &lt; P + P₂ - N := by linarith [hN.2]
+    have h1 := ((<span data-d="497">hasDerivAt_id&#x27;</span> N).const_sub (P + P₂)).log hQN.ne&#x27;
+    have h2 := (<span data-d="497">hasDerivAt_id&#x27;</span> N).log hN.1.ne&#x27;
+    have h := ((h1.const_mul <span data-d="171">p.ρ</span>).const_add (<span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> ((1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span>))).<span data-d="404">sub</span>
+      (h2.const_mul <span data-d="171">p.ρ</span>)
+    rw [hlPi]
+    refine h.congr_deriv ?_
+    field_simp
+  -- the derivative of the attack payoff: `p · [a (1−p) (Π − L) + Π b]` in the notation of the paper
+  have hdA : ∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="17">HasDerivAt</span> Af
+      (<span data-d="39">Real.exp</span> (lS N) / (<span data-d="39">Real.exp</span> (lS N) + s₂) *
+        ((<span data-d="195">p.νbar</span> / N - (1 - <span data-d="195">p.νbar</span>) / (P - N)) * (s₂ / (<span data-d="39">Real.exp</span> (lS N) + s₂)) *
+          (<span data-d="39">Real.exp</span> (lPi N) - L) + <span data-d="39">Real.exp</span> (lPi N) * (-<span data-d="171">p.ρ</span> / (P + P₂ - N) - <span data-d="171">p.ρ</span> / N))) N := by
+    intro N hN
+    have hSd := (hdS N hN).exp
+    have hPid := (hdPi N hN).exp
+    have hden : <span data-d="39">Real.exp</span> (lS N) + s₂ ≠ 0 := (<span data-d="498">add_pos_of_pos_of_nonneg</span> (<span data-d="428">Real.exp_pos</span> _) hs₂).ne&#x27;
+    have hp := <span data-d="401">hSd.div</span> (hSd.add_const s₂) hden
+    have h := (<span data-d="259">hp.mul</span> hPid).<span data-d="239">add</span> ((hp.const_sub 1).mul_const L)
+    rw [hAf]
+    refine h.congr_deriv ?_
+    simp only [<span data-d="402">Pi.div_apply</span>]
+    generalize <span data-d="39">Real.exp</span> (lS N) = e at hden ⊢
+    generalize <span data-d="39">Real.exp</span> (lPi N) = π
+    generalize <span data-d="195">p.νbar</span> / N - (1 - <span data-d="195">p.νbar</span>) / (P - N) = a
+    generalize -<span data-d="171">p.ρ</span> / (P + P₂ - N) - <span data-d="171">p.ρ</span> / N = b
+    field_simp
+    ring
+  have hc : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith
+  have hsub : <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P) ⊆ <span data-d="217">Ioo</span> 0 P := fun N hN ↦ ⟨hN.1, <span data-d="499">lt_of_le_of_lt</span> hN.2 hc⟩
+  refine <span data-d="500">StrictAntiOn.congr</span> (<span data-d="441">strictAntiOn_of_deriv_neg</span> (<span data-d="455">convex_Ioc</span> _ _)
+    (fun N hN ↦ (hdA N (hsub hN)).continuousAt.continuousWithinAt) ?_) hAeq.symm
+  intro N hN
+  rw [<span data-d="457">interior_Ioc</span>] at hN
+  have hN&#x27; := hsub ⟨hN.1, hN.2.le⟩
+  rw [(hdA N hN&#x27;).deriv]
+  have hden : 0 &lt; <span data-d="39">Real.exp</span> (lS N) + s₂ := <span data-d="498">add_pos_of_pos_of_nonneg</span> (<span data-d="428">Real.exp_pos</span> _) hs₂
+  -- the prize exceeds one, hence the payoff from defeat (RES-14)
+  have hLPi : L ≤ <span data-d="39">Real.exp</span> (lPi N) := by
+    have hQN : 0 &lt; P + P₂ - N := by linarith [hN&#x27;.2]
+    rw [← hPi N hN&#x27;, (<span data-d="283">p.warPayoff_eq</span> hN&#x27;.1 (by linarith [hN&#x27;.2])).1]
+    refine hL.2.trans (<span data-d="501">Real.one_le_rpow</span> ?_ hρ.le)
+    rw [<span data-d="502">div_mul_div_comm</span>, <span data-d="503">one_le_div</span> (<span data-d="230">mul_pos</span> hρ hN&#x27;.1)]
+    nlinarith [<span data-d="230">mul_pos</span> hρ1 hP₂, hN.2]
+  refine <span data-d="319">mul_neg_of_pos_of_neg</span> (<span data-d="233">div_pos</span> (<span data-d="428">Real.exp_pos</span> _) hden) (<span data-d="58">noEntrants_bracket_neg</span> hN.1 hN&#x27;.2
+    (by linarith : P &lt; P + P₂) hb0.le (by linarith) hρ hbρ
+    ⟨<span data-d="317">div_nonneg</span> hs₂ hden.le, by rw [<span data-d="343">div_le_one</span> hden]; linarith [<span data-d="428">Real.exp_pos</span> (lS N)]⟩ hL.1 hLPi
+    (<span data-d="428">Real.exp_pos</span> _))</code></pre></details></div><div class="remark"><div class="remark-text"><p><code class="lean-inline"><span data-d="57">attackPayoff</span> δ P P₂ s₂ L N</code> is the expected payoff <span class="math inline">p\,\Pi(0,N;P+P_2)+(1-p)L</span> of an oligarchy with <span class="math inline">N</span> firms and population <span class="math inline">P</span> that attacks, fully mobilised, a rival with population <span class="math inline">P_2</span> and peacetime strength <span class="math inline">s_2\text{;}</span> <span class="math inline">p=\bar s^O(N)/(\bar s^O(N)+s_2)</span> is written out. The payoff <span class="math inline">L</span> of defeat is any number in <span class="math inline">[0,1]\text{.}</span> This covers both cases of the paper, the wage <span class="math inline">w(0,N_2;P+P_2)&lt;1</span> paid by an oligarchic victor (RES-15) and <span class="math inline">I^D(0)\le1</span> paid by a democratic one (RES-56) <span class="aud-ref" title="presentation (fewer hypotheses)">AUD-20</span>. The lemma says that the attack payoff falls strictly on <span class="math inline">(0,(1-\rho)P]\text{,}</span> the interval that contains every firm number with free exit. The proof is the paper’s: it differentiates the attack payoff and bounds the bracket, with a slightly sharper bound on its first term (<code class="lean-inline"><span data-d="58">noEntrants_bracket_neg</span></code>). (POP) enters only through <span class="math inline">\nu^s&lt;\rho\text{.}</span> Follows the paper directly.</p></div><div class="aud" id="AUD-20"><div class="aud-head"><b>AUD-20</b> <span class="aud-class">presentation (fewer hypotheses)</span></div><dl><dt>The paper</dt><dd>stated under the standing hypotheses of their section, or for the cases the text needs</dd><dt>The formalisation</dt><dd>stated with the hypotheses their proofs use only: <code>M_D</code> continuous without A3 (RES-35); <a class="xref" href="appendix-od_cs.html#lem:tax_cap">Lemma B.11</a> part 2 under (POP) only, part 1 under &quot;A3 or τ = δ&quot; (RES-37; its steps STEP-49 to STEP-51); the step &quot;the floor&quot; of <a class="xref" href="appendix-capacity.html#lem:capacity_race">Lemma B.17</a> (STEP-52) without <code>λ &lt; 1</code>, (POP) and A5; STEP-14, <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a> part 1, <a class="xref" href="appendix-od_tax.html#lem:od_floor">Lemma B.13</a>, <a class="xref" href="appendix-od_tax.html#lem:od_outer">Lemma B.14</a>, <a class="xref" href="appendix-od_tax.html#eq:dem_cost" data-eq="eq:dem_cost">equation (B.25)</a>, RES-43 for every <code>P_D</code> and without (POP), A5, A7 (and A3 for <a class="xref" href="appendix-od_tax.html#lem:od_floor">Lemma B.13</a>); <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a> part 2, first claim (STEP-19), without (POP), A3, A5; <a class="xref" href="appendix-od_cs.html#lem:od_statics">Lemma B.12</a> part 1 without A3, A5, part 2 for capacities <code>δ₂ &lt; 1</code> in place of <code>δ₂ ≤ τ^s</code>, part 3 (STEP-18) without A3, A5; <a class="xref" href="appendix-capacity.html#lem:capacity_race">Lemma B.17</a> part 1 without (POP), A5, part 3 without (POP), part 4 without either; <a class="xref" href="proof-no_entrants.html#lem:no_entrants">Lemma B.3</a> for any payoff from defeat in [0,1]; STEP-39 part 2 without A3; the case distinction of <a class="xref" href="appendix-od_cs.html#lem:od_statics">Lemma B.12</a> (RES-60) without (POP), A3, A5, part 1 for every <code>P_D</code>, part 2 for every <code>δ ∈ [δ^*, 1)</code>; the size of the democracy (RES-61), part 1 without A3; <a class="xref" href="appendix-tribute.html#lem:tribute">Lemma B.19</a> part 2, first claim, without (POP), second claim for every <code>δ ∈ (0,1)</code> in place of <code>δ ∈ (0, τ^s]</code>, part 3, first claim, without (POP), A3, A5</dd></dl></div></div><details class="support"><summary>Supporting declarations (2)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.attackPayoff</code><a class="loc" href="src-DemOlig.Regimes.html#L2130-L2132" title="The source, lines 2130–2132">DemOlig/Regimes.lean:2130</a></div><pre class="lean"><code>noncomputable def <span data-d="57">attackPayoff</span> (δ P P₂ s₂ L N : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> :=
+  <span data-d="201">p.oligFullStrength</span> δ N P / (<span data-d="201">p.oligFullStrength</span> δ N P + s₂) * <span data-d="284">p.oligWinPayoff</span> N (P + P₂) +
+    (1 - <span data-d="201">p.oligFullStrength</span> δ N P / (<span data-d="201">p.oligFullStrength</span> δ N P + s₂)) * L</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.noEntrants_bracket_neg</code><a class="loc" href="src-DemOlig.Regimes.html#L2138-L2159" title="The source, lines 2138–2159">DemOlig/Regimes.lean:2138</a></div><pre class="lean"><code>theorem <span data-d="58">noEntrants_bracket_neg</span> {νb ρ N P Q π L q : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hPQ : P &lt; Q)
+    (hb0 : 0 ≤ νb) (hb1 : νb ≤ 1) (hρ : 0 &lt; ρ) (hbρ : νb &lt; ρ) (hq : q ∈ <span data-d="257">Icc</span> 0 1)
+    (hL : 0 ≤ L) (hπL : L ≤ π) (hπ : 0 &lt; π) :
+    (νb / N - (1 - νb) / (P - N)) * q * (π - L) + π * (-ρ / (Q - N) - ρ / N) &lt; 0</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="58">noEntrants_bracket_neg</span> {νb ρ N P Q π L q : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hPQ : P &lt; Q)
+    (hb0 : 0 ≤ νb) (hb1 : νb ≤ 1) (hρ : 0 &lt; ρ) (hbρ : νb &lt; ρ) (hq : q ∈ <span data-d="257">Icc</span> 0 1)
+    (hL : 0 ≤ L) (hπL : L ≤ π) (hπ : 0 &lt; π) :
+    (νb / N - (1 - νb) / (P - N)) * q * (π - L) + π * (-ρ / (Q - N) - ρ / N) &lt; 0 := by
+  have hPN : 0 &lt; P - N := <span data-d="237">sub_pos</span>.2 hNP
+  have hQN : 0 &lt; Q - N := by linarith
+  have ha : νb / N - (1 - νb) / (P - N) ≤ νb / N := by
+    have : 0 ≤ (1 - νb) / (P - N) := <span data-d="317">div_nonneg</span> (by linarith) hPN.le
+    linarith
+  have hqπ : 0 ≤ q * (π - L) := <span data-d="303">mul_nonneg</span> hq.1 (by linarith)
+  have h1 : (νb / N - (1 - νb) / (P - N)) * q * (π - L) ≤ νb / N * π := by
+    rw [<span data-d="292">mul_assoc</span>]
+    calc (νb / N - (1 - νb) / (P - N)) * (q * (π - L)) ≤ νb / N * (q * (π - L)) :=
+          <span data-d="333">mul_le_mul_of_nonneg_right</span> ha hqπ
+      _ ≤ νb / N * π := by
+          apply <span data-d="221">mul_le_mul_of_nonneg_left</span> _ (<span data-d="317">div_nonneg</span> hb0 hN.le)
+          nlinarith [hq.2]
+  have h2 : π * (-ρ / (Q - N) - ρ / N) = -(ρ * π / (Q - N)) - ρ / N * π := by ring
+  have h3 : 0 &lt; ρ * π / (Q - N) := by positivity
+  have h4 : νb / N * π &lt; ρ / N * π :=
+    <span data-d="504">mul_lt_mul_of_pos_right</span> (<span data-d="277">div_lt_div_of_pos_right</span> hbρ hN) hπ
+  linarith</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="dep_graph.html#RES-15" title="Bounds from free exit">RES-15 <span>free-exit bounds</span></a><a class="chip" href="dep_graph.html#RES-14" title="War payoffs at a zero tax">RES-14 <span>post-war Pi, w</span></a><a class="chip" href="dep_graph.html#RES-06" title="Strength in the elite share and the tax">RES-06 <span>strength scale</span></a><a class="chip" href="trust.html#DEF-17" title="Full strength of an oligarchy">DEF-17 <span>s^O</span></a><a class="chip" href="trust.html#DEF-19" title="The contest">DEF-19 <span>contest</span></a><a class="chip" href="trust.html#DEF-09" title="Assumption (POP)">DEF-09 <span>(POP)</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a><a class="chip" href="appendix-preliminaries.html#par:full_mobilisation" title="Democratic income and capacity">RES-56 <span>I^D(0) in delta</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:peace" title="Entry does not pay in peace">STEP-39 <span>no_entry, second part</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-53">RES-53 in the dependency graph</a></div></div></div></details>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(5)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-7"><span class="math inline">w(\tau,N;P)\text{,}</span> <span class="math inline">\Pi(\tau,N;P)</span></a></td><td>wage and profit when all revenue goes to the military</td></tr><tr><td><a href="appendix-notation.html#notation-8"><span class="math inline">s(\tau,N)\text{,}</span> <span class="math inline">\nu^s</span></a></td><td>military strength; strength-maximising share <span class="math inline">\gamma(1-\rho)</span></td></tr><tr><td><a href="appendix-notation.html#notation-10"><span class="math inline">I^D(B)\text{,}</span> <span class="math inline">\bar B^D\text{,}</span> <span class="math inline">\nu^D\text{,}</span> <span class="math inline">\bar s^D</span></a></td><td>democratic income; maximal budget, and share of entrepreneurs and full strength there</td></tr><tr><td><a href="appendix-notation.html#notation-12"><span class="math inline">\bar s^O(N)</span></a></td><td>full strength of an oligarchy, at the tax <span class="math inline">\delta</span></td></tr><tr><td><a href="appendix-notation.html#notation-14"><span class="math inline">p</span></a></td><td>probability that the attacker wins</td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof of Lemma <a class="xref" href="proof-no_entrants.html#lem:no_entrants">B.3</a>.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> An entrant adds to the attacker’s strength and with it to the odds of victory, but shares the profit of the conquered population with the incumbents. Under (POP) strength responds too little to the number of firms for the first effect to outweigh the second.</p>
+</div>
+<div class="argument">
+<p>Let an oligarchy with <span class="math inline">N</span> firms and population <span class="math inline">P</span> attack an oligarchy with <span class="math inline">N_2</span> firms, population <span class="math inline">P_2</span> and peacetime strength <span class="math inline">s_2\text{.}</span> It wins with probability <span class="math inline">p=\bar s^O(N)/(\bar s^O(N)+s_2)</span> and then earns <span class="math inline">\Pi_{\text{win}}:=\Pi(0,N;P+P_2)\text{;}</span> otherwise it earns the wage <span class="math inline">w_{\text{loss}}:=w(0,N_2;P+P_2)\text{,}</span> which does not depend on <span class="math inline">N\text{.}</span></p>
+<p>Free exit bounds both elites, <span class="math inline">N\leq(1-\rho)P</span> and <span class="math inline">N_2\leq(1-\rho)P_2\text{,}</span> and gives <span class="math inline">\Pi_{\text{win}}&gt;1&gt;w_{\text{loss}}</span> (Appendix <a class="xref" href="appendix-preliminaries.html#appendix:preliminaries">B.1</a>). We show that the attack payoff <span class="math inline">p\,\Pi_{\text{win}}+(1-p)w_{\text{loss}}</span> falls in <span class="math inline">N\text{.}</span> Since <span class="math inline">\frac{\partial p}{\partial\ln N}=p(1-p)\frac{\partial\ln\bar s^O}{\partial\ln N}\text{,}</span> <span class="math display">\begin{gather*}
+        \frac{\partial\ln[p\,\Pi_{\text{win}} + (1-p)w_{\text{loss}}]}{\partial\ln N}
+        = \frac{p(\Pi_{\text{win}}-w_{\text{loss}})}{p\Pi_{\text{win}}+(1-p)w_{\text{loss}}}\\
+        \cdot\left[(1-p)\frac{\partial\ln \bar s^O}{\partial\ln N} + \frac{\Pi_{\text{win}}}{\Pi_{\text{win}}-w_{\text{loss}}}\,\frac{\partial\ln\Pi_{\text{win}}}{\partial\ln N}\right],
+\end{gather*}</span> where the first factor is positive; it remains to show that the bracket is negative. By (<span class="xref ext" data-eq="eq:strength-scale">4</span>) and (<span class="xref ext" data-eq="eq:olig_wage">3</span>), <span class="math display">\begin{equation*}
+        \frac{\partial\ln \bar s^O}{\partial\ln N}=\frac{\nu^s-\nu}{1-\nu}\leq\frac{\nu^s}{\rho},
+        \qquad
+        \frac{\partial\ln\Pi_{\text{win}}}{\partial\ln N} = -\rho\,\frac{P+P_2}{P+P_2-N} &lt; -\rho,
+\end{equation*}</span> the first by <span class="math inline">\nu\leq1-\rho\text{.}</span> With <span class="math inline">1-p\leq1</span> and <span class="math inline">\frac{\Pi_{\text{win}}}{\Pi_{\text{win}}-w_{\text{loss}}}\geq1</span> the bracket is below <span class="math inline">\frac{\nu^s}{\rho}-\rho\text{,}</span> which is negative, because (POP) gives <span class="math inline">\frac{\nu^s}{\rho}=\gamma\frac{1-\rho}{\rho}&lt;\frac14&lt;\rho\text{.}</span></p>
+<p>Against a democracy the same argument applies, with <span class="math inline">I^D(0)\leq1</span> (Appendix <a class="xref" href="appendix-preliminaries.html#appendix:preliminaries">B.1</a>) in place of the wage.</p>
+</div>
+<p> ◻</p>
+</div>
+</div>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

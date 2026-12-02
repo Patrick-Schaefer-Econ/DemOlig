@@ -1,0 +1,70 @@
+# Every proof is checked: lake build with the Mathlib cache, the axioms of the goal theorems
+# (Axioms.lean), and that the zip the website offers holds exactly the Lean files of this
+# repository.
+name: Lean
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The zip of the website holds these files
+        run: |
+          zip=$(ls site/DemOlig-*.zip)
+          mkdir "$RUNNER_TEMP/zip"
+          unzip -q "$zip" -d "$RUNNER_TEMP/zip"
+          cd "$RUNNER_TEMP/zip"/DemOlig-*
+          find . -type f ! -name README.md -print0 | while IFS= read -r -d '' f; do
+            cmp "$f" "$GITHUB_WORKSPACE/$f"
+          done
+          cd "$GITHUB_WORKSPACE"
+          n=$(git ls-files '*.lean' | wc -l)
+          m=$(unzip -Z1 "$zip" | grep -c '\.lean$')
+          echo "Lean files here: $n, in the zip: $m"
+          test "$n" = "$m"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache the toolchain and Mathlib
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            .lake/packages
+          key: mathlib-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Mathlib cache
+        run: lake exe cache get
+
+      - name: lake build
+        run: lake build
+
+      - name: Axioms of the goal theorems
+        run: |
+          out="$RUNNER_TEMP/axioms.out"
+          lake env lean Axioms.lean | tee "$out"
+          printed=$(grep -c '^#print axioms' Axioms.lean)
+          lines=$(grep -c . "$out")
+          good=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" "$out" || true)
+          echo "#print axioms: $printed, output lines: $lines, standard axioms only: $good"
+          test "$printed" -gt 0 && test "$lines" = "$printed" && test "$good" = "$printed"

@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.7 Breadth, Size and Capacity</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1 id="appendix:oo_asym"><span class="secnum">B.7</span> Breadth, Size and Capacity</h1>
+<h4 id="overview.">Overview.</h4>
+<p>Of Proposition <a class="xref" href="appendix-symmetric_peace.html#prop:symmetric_peace">3</a>, part 2 follows from the explicit form of the condition of part 1 and, for the armament, from Lemma <a class="xref" href="appendix-symmetric_peace.html#lem:symmetric2">B.8</a>. Part 3 compares the two elites’ conditions at a common peace income, and so holds for both brackets of the peace region between asymmetric oligarchies (Lemma <a class="xref" href="appendix-oo_asym.html#lem:asym_brackets">B.9</a>). Lemma <a class="xref" href="appendix-oo_asym.html#lem:size">B.10</a> bounds the size ratio of oligarchies at peace.</p>
+<div class="labelled-par" id="par:setup"><p><a class="head" href="#par:setup">Setup.</a> Let the nations differ in population <span class="math inline">P_i</span> and elite share <span class="math inline">\nu_i=N_i/P_i\text{.}</span> Condition (<span class="xref ext" data-eq="deterrence_condition">7</span>) holds nation by nation with <span class="math inline">\pi</span> unchanged; normalised by <span class="math inline">\Pi(0,N_i;P_i)\text{,}</span> the war payoffs of nation <span class="math inline">i</span> against nation <span class="math inline">j</span> are <span class="math display">\begin{equation*}
+    \omega_i = \left[1+\frac{P_j}{P_i(1-\nu_i)}\right]^{\rho},
+    \qquad
+    \lambda_i = \frac{\rho}{1-\rho}
+        \left[\frac{\nu_jP_j}{P_i+P_j(1-\nu_j)}\right]^{1-\rho}
+        \left[\frac{\nu_i}{1-\nu_i}\right]^{\rho}.
+\end{equation*}</span> By (<span class="xref ext" data-eq="eq:strength-scale">4</span>) full strength <span class="math inline">\bar s_i</span> is proportional to <span class="math inline">P_i\,\nu_i^{\nu^s}(1-\nu_i)^{1-\nu^s}\text{.}</span> Nation <span class="math inline">j</span> fields <span class="math inline">\sigma(\tau_j)\bar s_j</span> in peace, so nation <span class="math inline">i</span> wins an attack with probability <span class="math inline">p_i=\bar s_i/(\bar s_i+\sigma(\tau_j)\bar s_j)</span> and is deterred if and only if <span class="math inline">\pi(\tau_i)&gt;\lambda_i</span> and <span class="target" id="eq:asym-deterrence"></span><span class="math display">\begin{equation*}
+    \sigma(\tau_j)\,\bar s_j\;\geq\;\bar s_i\,\frac{\omega_i-\pi(\tau_i)}{\pi(\tau_i)-\lambda_i}.
+    \tag{B.17}
+\end{equation*}</span> Populations enter only through the ratio <span class="math inline">P_j/P_i\text{,}</span> so we normalise <span class="math inline">P_1=1\text{.}</span></p>
+</div><details class="lean" id="lean-RES-31"><summary><span class="tag ok">Lean</span><span class="sum-names">oligarchies</span><span class="sum-status">RES-31 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.oligarchies</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L29-L29" title="The source, lines 29–29">DemOlig/Contest/OligOligCompStat.lean:29</a></div><pre class="lean"><code>def <span data-d="138">oligarchies</span> (N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) (δ : <span data-d="41">ℝ</span>) : <span data-d="72">Fin</span> 2 → <span data-d="80">Nation</span> := fun i ↦ ⟨.olig (N i), P i, δ⟩</code></pre></div><div class="remark"><div class="remark-text"><p>(<a class="xref" href="appendix-oo_asym.html#eq:asym-deterrence" data-eq="eq:asym-deterrence">B.17</a>): nation <span class="math inline">i</span>’s normalised payoffs of victory and defeat <span class="math inline">\omega_i&gt;1\text{,}</span> <span class="math inline">\lambda_i&gt;0</span> are definitions by their closed forms in <span class="math inline">N</span> and <span class="math inline">P</span> (<code class="lean-inline"><span data-d="104">ωAsym</span></code>, <code class="lean-inline"><span data-d="105">lamAsym</span></code>), and <code class="lean-inline"><span data-d="106">asym_payoffs_eq</span></code> proves that they are the ratios. Full strength is <span class="math inline">\kappa_\delta P_i\,\nu_i^{\nu^s}(1-\nu_i)^{1-\nu^s}</span> with a factor <span class="math inline">\kappa_\delta&gt;0</span> common to both nations. Deterrence is <span class="math inline">\bar s_i(\omega_i-\pi(\tau_i))\le\sigma(\tau_j)\bar s_j(\pi(\tau_i)-\lambda_i)\text{,}</span> which forces <span class="math inline">\pi(\tau_i)&gt;\lambda_i</span> and then reads <span class="math inline">\bar s_i\sigma^*(\tau_i)\le\sigma(\tau_j)\bar s_j\text{.}</span> A3 is not used. Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (6)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.ωAsym</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L38-L39" title="The source, lines 38–39">DemOlig/Contest/OligOligCompStat.lean:38</a></div><pre class="lean"><code>noncomputable def <span data-d="104">ωAsym</span> (N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) (i : <span data-d="72">Fin</span> 2) : <span data-d="41">ℝ</span> :=
+  (1 + P <span data-d="76">i.rev</span> / (P i * (1 - N i / P i))) ^ <span data-d="171">p.ρ</span></code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lamAsym</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L43-L46" title="The source, lines 43–46">DemOlig/Contest/OligOligCompStat.lean:43</a></div><pre class="lean"><code>noncomputable def <span data-d="105">lamAsym</span> (N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) (i : <span data-d="72">Fin</span> 2) : <span data-d="41">ℝ</span> :=
+  <span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>) *
+    (N <span data-d="76">i.rev</span> / P <span data-d="76">i.rev</span> * P <span data-d="76">i.rev</span> / (P i + P <span data-d="76">i.rev</span> * (1 - N <span data-d="76">i.rev</span> / P <span data-d="76">i.rev</span>))) ^ (1 - <span data-d="171">p.ρ</span>) *
+    (N i / P i / (1 - N i / P i)) ^ <span data-d="171">p.ρ</span></code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.κδ</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L50-L51" title="The source, lines 50–51">DemOlig/Contest/OligOligCompStat.lean:50</a></div><pre class="lean"><code>noncomputable def <span data-d="803">κδ</span> (δ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> :=
+  <span data-d="492">p.κ</span> * δ * (1 - δ) ^ (<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) * <span data-d="192">p.ψ</span> δ ^ (-(1 - <span data-d="195">p.νbar</span>))</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.strengthProfile</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L54-L54" title="The source, lines 54–54">DemOlig/Contest/OligOligCompStat.lean:54</a></div><pre class="lean"><code>noncomputable def <span data-d="805">strengthProfile</span> (ν : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := ν ^ <span data-d="195">p.νbar</span> * (1 - ν) ^ (1 - <span data-d="195">p.νbar</span>)</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.asym_payoffs_eq</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L59-L115" title="The source, lines 59–115">DemOlig/Contest/OligOligCompStat.lean:59</a></div><pre class="lean"><code>theorem <span data-d="106">asym_payoffs_eq</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k) (hNP : ∀ k, N k &lt; P k)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (i : <span data-d="72">Fin</span> 2) :
+    <span data-d="38">p.barrierProfit</span> 0 (N i) (P i + P <span data-d="76">i.rev</span>) / <span data-d="38">p.barrierProfit</span> 0 (N i) (P i) = <span data-d="104">p.ωAsym</span> N P i ∧
+      1 &lt; <span data-d="104">p.ωAsym</span> N P i ∧
+      <span data-d="193">p.wage</span> 0 (N <span data-d="76">i.rev</span>) (P i + P <span data-d="76">i.rev</span>) / <span data-d="38">p.barrierProfit</span> 0 (N i) (P i) = <span data-d="105">p.lamAsym</span> N P i ∧
+      0 &lt; <span data-d="105">p.lamAsym</span> N P i ∧
+      <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) = <span data-d="803">p.κδ</span> δ * P i * <span data-d="805">p.strengthProfile</span> (N i / P i) ∧
+      0 &lt; <span data-d="803">p.κδ</span> δ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="106">asym_payoffs_eq</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k) (hNP : ∀ k, N k &lt; P k)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (i : <span data-d="72">Fin</span> 2) :
+    <span data-d="38">p.barrierProfit</span> 0 (N i) (P i + P <span data-d="76">i.rev</span>) / <span data-d="38">p.barrierProfit</span> 0 (N i) (P i) = <span data-d="104">p.ωAsym</span> N P i ∧
+      1 &lt; <span data-d="104">p.ωAsym</span> N P i ∧
+      <span data-d="193">p.wage</span> 0 (N <span data-d="76">i.rev</span>) (P i + P <span data-d="76">i.rev</span>) / <span data-d="38">p.barrierProfit</span> 0 (N i) (P i) = <span data-d="105">p.lamAsym</span> N P i ∧
+      0 &lt; <span data-d="105">p.lamAsym</span> N P i ∧
+      <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) = <span data-d="803">p.κδ</span> δ * P i * <span data-d="805">p.strengthProfile</span> (N i / P i) ∧
+      0 &lt; <span data-d="803">p.κδ</span> δ := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hρ1 : 0 &lt; 1 - <span data-d="171">p.ρ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>
+  have hPi : 0 &lt; P i := (hN i).trans (hNP i)
+  have hPj : 0 &lt; P <span data-d="76">i.rev</span> := (hN <span data-d="76">i.rev</span>).trans (hNP <span data-d="76">i.rev</span>)
+  have hNi := hN i
+  have hNj := hN <span data-d="76">i.rev</span>
+  have hPNi : 0 &lt; P i - N i := <span data-d="237">sub_pos</span>.2 (hNP i)
+  have hPNj : 0 &lt; P <span data-d="76">i.rev</span> - N <span data-d="76">i.rev</span> := <span data-d="237">sub_pos</span>.2 (hNP <span data-d="76">i.rev</span>)
+  have hQi : N i &lt; P i + P <span data-d="76">i.rev</span> := by linarith [hNP i]
+  have hQj : N <span data-d="76">i.rev</span> &lt; P i + P <span data-d="76">i.rev</span> := by linarith [hNP <span data-d="76">i.rev</span>]
+  have hk : 0 &lt; <span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>) := <span data-d="233">div_pos</span> hρ hρ1
+  obtain ⟨W0, -, -⟩ := <span data-d="283">p.warPayoff_eq</span> (hN i) (hNP i)
+  obtain ⟨WQ, -, -⟩ := <span data-d="283">p.warPayoff_eq</span> (hN i) hQi
+  obtain ⟨-, LQ, -⟩ := <span data-d="283">p.warPayoff_eq</span> (hN <span data-d="76">i.rev</span>) hQj
+  simp only [<span data-d="284">oligWinPayoff</span>, <span data-d="285">oligDefeatPayoff</span>] at W0 WQ LQ
+  -- the base of `Π(0,N_i;P_i)` is `(k b)⁻¹` with `k = ρ/(1−ρ)`, `b = ν_i/(1−ν_i)`
+  have hb : N i / P i / (1 - N i / P i) = N i / (P i - N i) := by field_simp
+  have ha : N <span data-d="76">i.rev</span> / P <span data-d="76">i.rev</span> * P <span data-d="76">i.rev</span> / (P i + P <span data-d="76">i.rev</span> * (1 - N <span data-d="76">i.rev</span> / P <span data-d="76">i.rev</span>)) =
+      N <span data-d="76">i.rev</span> / (P i + P <span data-d="76">i.rev</span> - N <span data-d="76">i.rev</span>) := by
+    rw [<span data-d="730">div_mul_cancel₀</span> _ hPj.ne&#x27;, <span data-d="748">mul_sub</span>, <span data-d="347">mul_one</span>, <span data-d="806">mul_div_cancel₀</span> _ hPj.ne&#x27;, <span data-d="807">add_sub_assoc</span>]
+  have eB : (1 - <span data-d="171">p.ρ</span>) / <span data-d="171">p.ρ</span> * ((P i - N i) / N i) = (<span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>) * (N i / (P i - N i)))⁻¹ := by
+    field_simp
+  have hω : <span data-d="104">p.ωAsym</span> N P i = ((P i + P <span data-d="76">i.rev</span> - N i) / (P i - N i)) ^ <span data-d="171">p.ρ</span> := by
+    rw [<span data-d="104">ωAsym</span>]; congr 1; field_simp; ring
+  have hκδ : 0 &lt; <span data-d="803">p.κδ</span> δ := by
+    have := <span data-d="493">p.κ_pos</span>
+    have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+    have hψ := (<span data-d="288">p.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+    have := hδ.1
+    rw [<span data-d="803">κδ</span>]; positivity
+  refine ⟨?_, ?_, ?_, ?_, ?_, hκδ⟩
+  · rw [W0, WQ, ← <span data-d="808">Real.div_rpow</span> (by positivity) (by positivity), hω]
+    congr 1
+    field_simp
+  · rw [hω]
+    refine <span data-d="788">Real.one_lt_rpow</span> ?_ hρ
+    rw [<span data-d="527">one_lt_div</span> hPNi]; linarith
+  · rw [W0, LQ, eB, <span data-d="294">Real.inv_rpow</span> (by positivity), <span data-d="809">div_inv_eq_mul</span>, <span data-d="105">lamAsym</span>, hb, ha,
+      <span data-d="765">Real.mul_rpow</span> hk.le (by positivity), <span data-d="765">Real.mul_rpow</span> hk.le (by positivity)]
+    have hkk : (<span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>)) ^ (1 - <span data-d="171">p.ρ</span>) * (<span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>)) ^ <span data-d="171">p.ρ</span> = <span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>) := by
+      rw [← <span data-d="810">Real.rpow_add</span> hk, <span data-d="424">sub_add_cancel</span>, <span data-d="781">Real.rpow_one</span>]
+    calc _ = ((<span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>)) ^ (1 - <span data-d="171">p.ρ</span>) * (<span data-d="171">p.ρ</span> / (1 - <span data-d="171">p.ρ</span>)) ^ <span data-d="171">p.ρ</span>) *
+          (N <span data-d="76">i.rev</span> / (P i + P <span data-d="76">i.rev</span> - N <span data-d="76">i.rev</span>)) ^ (1 - <span data-d="171">p.ρ</span>) * (N i / (P i - N i)) ^ <span data-d="171">p.ρ</span> := by ring
+      _ = _ := by rw [hkk]
+  · have hν1 : 0 &lt; 1 - N i / P i := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hPi]; exact hNP i
+    have hν1&#x27; : 0 &lt; 1 - N <span data-d="76">i.rev</span> / P <span data-d="76">i.rev</span> := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hPj]; exact hNP <span data-d="76">i.rev</span>
+    rw [<span data-d="105">lamAsym</span>]; positivity
+  · rw [<span data-d="201">oligFullStrength</span>, <span data-d="494">p.barrierStrength_eq</span> ⟨hδ.1.le, hδ.2⟩ (hN i) (hNP i), <span data-d="803">κδ</span>, <span data-d="805">strengthProfile</span>]
+    ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.deterred_asym_iff</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L120-L179" title="The source, lines 120–179">DemOlig/Contest/OligOligCompStat.lean:120</a></div><pre class="lean"><code>theorem <span data-d="796">deterred_asym_iff</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) {a : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} (ha : ∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ)
+    (i : <span data-d="72">Fin</span> 2) :
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a ↔
+      <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) ≤
+        <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) * <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) *
+          (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i)) ∧
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a → <span data-d="105">p.lamAsym</span> N P i &lt; <span data-d="203">p.π</span> (a i)) ∧
+    (<span data-d="105">p.lamAsym</span> N P i &lt; <span data-d="203">p.π</span> (a i) → ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a ↔
+      <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * <span data-d="94">p.σstar</span> (<span data-d="104">p.ωAsym</span> N P i) (<span data-d="105">p.lamAsym</span> N P i) (a i) ≤
+        <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) * <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>)))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="796">deterred_asym_iff</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) {a : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} (ha : ∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ)
+    (i : <span data-d="72">Fin</span> 2) :
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a ↔
+      <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) ≤
+        <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) * <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) *
+          (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i)) ∧
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a → <span data-d="105">p.lamAsym</span> N P i &lt; <span data-d="203">p.π</span> (a i)) ∧
+    (<span data-d="105">p.lamAsym</span> N P i &lt; <span data-d="203">p.π</span> (a i) → ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a ↔
+      <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * <span data-d="94">p.σstar</span> (<span data-d="104">p.ωAsym</span> N P i) (<span data-d="105">p.lamAsym</span> N P i) (a i) ≤
+        <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) * <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>))) := by
+  have hPi : 0 &lt; P i := (hN i).trans (hNP i)
+  have hmem : ∀ k, a k ∈ <span data-d="224">Ico</span> 0 1 := fun k ↦ ⟨(ha k).1, (ha k).2.trans_lt hδ.2⟩
+  obtain ⟨hW, hω1, hL, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ i
+  have hsi : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN i) (hNP i)
+  have hsj : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) :=
+    <span data-d="546">p.barrierStrength_pos</span> hδ (hN <span data-d="76">i.rev</span>) (hNP <span data-d="76">i.rev</span>)
+  have hσ := <span data-d="92">p.barrierStrength_div_eq_σ</span> hδ (hmem <span data-d="76">i.rev</span>) (hN <span data-d="76">i.rev</span>) (hNP <span data-d="76">i.rev</span>)
+  have hσ0 := <span data-d="797">p.σ_nonneg</span> hδ (ha <span data-d="76">i.rev</span>)
+  have hPi0 := <span data-d="270">p.barrierProfit_pos</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ (hN i) (hNP i)
+  have hI := <span data-d="721">p.barrierProfit_div_eq_π</span> (hmem i) (hN i) (hNP i)
+  have hπ1 : <span data-d="203">p.π</span> (a i) ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨(ha i).1, (ha i).2.trans hδ.2.le⟩
+  -- the population after a war is `P 0 + P 1 = P i + P j`
+  have hQ : P 0 + P 1 = P i + P <span data-d="76">i.rev</span> := by fin_cases i &lt;;&gt; simp [<span data-d="709">add_comm</span>]
+  rw [<span data-d="811">div_eq_iff</span> hPi0.ne&#x27;] at hW hL hI
+  obtain ⟨s, hs⟩ : ∃ s, s = <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) * <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) :=
+    ⟨_, <span data-d="245">rfl</span>⟩
+  have hs0 : 0 ≤ s := by rw [hs]; positivity
+  have hstr : <span data-d="194">p.barrierStrength</span> (a <span data-d="76">i.rev</span>) (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) = s := by
+    rw [hs, ← hσ, <span data-d="730">div_mul_cancel₀</span> _ hsj.ne&#x27;]
+  -- the condition: `q W + (1−q) L ≤ I` with `q = s̄_i/(s̄_i + s)`, divided by `Π(0,N_i;P_i)` and
+  -- multiplied by `s̄_i + s`
+  have hdet : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a ↔
+      <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) ≤
+        s * (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i) := by
+    change <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) / (<span data-d="201">p.oligFullStrength</span> δ (N i) (P i) +
+        <span data-d="194">p.barrierStrength</span> (a <span data-d="76">i.rev</span>) (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>)) * <span data-d="38">p.barrierProfit</span> 0 (N i) (P 0 + P 1) +
+      (1 - <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) / (<span data-d="201">p.oligFullStrength</span> δ (N i) (P i) +
+        <span data-d="194">p.barrierStrength</span> (a <span data-d="76">i.rev</span>) (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>))) * <span data-d="193">p.wage</span> 0 (N <span data-d="76">i.rev</span>) (P 0 + P 1) ≤
+      <span data-d="38">p.barrierProfit</span> (a i) (N i) (P i) ↔ _
+    rw [hstr, hQ, hW, hL, hI]
+    have hd : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) + s := by linarith
+    have e : <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) / (<span data-d="201">p.oligFullStrength</span> δ (N i) (P i) + s) *
+          (<span data-d="104">p.ωAsym</span> N P i * <span data-d="38">p.barrierProfit</span> 0 (N i) (P i)) +
+        (1 - <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) / (<span data-d="201">p.oligFullStrength</span> δ (N i) (P i) + s)) *
+          (<span data-d="105">p.lamAsym</span> N P i * <span data-d="38">p.barrierProfit</span> 0 (N i) (P i)) =
+        (<span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * <span data-d="104">p.ωAsym</span> N P i + s * <span data-d="105">p.lamAsym</span> N P i) /
+          (<span data-d="201">p.oligFullStrength</span> δ (N i) (P i) + s) * <span data-d="38">p.barrierProfit</span> 0 (N i) (P i) := by
+      field_simp; ring
+    rw [e, <span data-d="812">mul_le_mul_iff_of_pos_right</span> hPi0, <span data-d="299">div_le_iff₀</span> hd]
+    constructor &lt;;&gt; intro h &lt;;&gt; linarith
+  rw [← hs, hdet]
+  have hpos : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) :=
+    <span data-d="230">mul_pos</span> hsi (by linarith)
+  refine ⟨<span data-d="813">Iff.rfl</span>, fun h ↦ ?_, fun hl ↦ ?_⟩
+  · by_contra! hle
+    have : s * (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i) ≤ 0 :=
+      <span data-d="814">mul_nonpos_of_nonneg_of_nonpos</span> hs0 (by linarith)
+    linarith
+  · rw [<span data-d="94">σstar</span>, ← <span data-d="815">mul_div_assoc</span>, <span data-d="299">div_le_iff₀</span> (<span data-d="237">sub_pos</span>.2 hl)]</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="dep_graph.html#RES-14" title="War payoffs at a zero tax">RES-14 <span>post-war Pi, w</span></a><a class="chip" href="dep_graph.html#RES-06" title="Strength in the elite share and the tax">RES-06 <span>strength scale</span></a><a class="chip" href="trust.html#DEF-20" title="Deterrence, peace and the equilibrium armament">DEF-20 <span>deterrence</span></a><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-oo_asym.html#lem:asym_brackets" title="Brackets">RES-55 <span>lem:asym_brackets</span></a><a class="chip" href="appendix-oo_asym.html#step:prop:symmetric_peace:broader" title="The broader elite breaks the peace">STEP-12 <span>symmetric_peace, part 3</span></a><a class="chip" href="appendix-oo_asym.html#step:lem:size:bound" title="Size bounds the peace">STEP-13 <span>lem:size</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:peace" title="Entry does not pay in peace">STEP-39 <span>no_entry, second part</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-31">RES-31 in the dependency graph</a></div></div></div></details>
+<div class="result lemma" id="lem:asym_brackets"><p><a class="head" href="#lem:asym_brackets">Lemma B.9</a> (Brackets). Where there is peace between two oligarchies, the equilibrium armament exists. Peace requires, for each <span class="math inline">i\text{,}</span> <span class="target" id="eq:asym-necessary"></span><span class="math display">\begin{equation*}
+        \frac{\omega_i-1}{1-\lambda_i} \;\leq\; \frac{\bar s_j}{\bar s_i}
+        \quad\text{and}\quad \lambda_i&lt;1,
+        \tag{B.18}
+\end{equation*}</span> and it is guaranteed if, for each <span class="math inline">i\text{,}</span> <span class="target" id="eq:asym-sufficient"></span><span class="math display">\begin{equation*}
+        \frac{\omega_i-\pi(\delta)}{\pi(\delta)-\lambda_i} \;\leq\; \frac{\bar s_j}{\bar s_i}
+        \quad\text{and}\quad \lambda_i&lt;\pi(\delta).
+        \tag{B.19}
+\end{equation*}</span> The two bounds coincide as <span class="math inline">\delta\to0\text{.}</span></p>
+</div><details class="lean" id="lean-RES-55"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_asym_brackets_part1, lem_asym_brackets_part2, lem_asym_brackets_part3, lem_asym_brackets_part4</span><span class="sum-status">RES-55 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_asym_brackets_part1</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L236-L286" title="The source, lines 236–286">DemOlig/Contest/OligOligCompStat.lean:236</a></div><pre class="lean"><code>theorem <span data-d="791">lem_asym_brackets_part1</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span>) :
+    ∃ a, (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="589">IsEquilibriumArmament</span> a</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="791">lem_asym_brackets_part1</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span>) :
+    ∃ a, (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="589">IsEquilibriumArmament</span> a := by
+  -- the set `S` of mutually deterring pairs is a closed subset of the box `K = [0, δ]²`
+  set K : <span data-d="470">Set</span> (<span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) := <span data-d="691">Set.pi</span> <span data-d="692">univ</span> fun _ ↦ <span data-d="257">Icc</span> 0 δ with hK
+  have hKc : <span data-d="693">IsCompact</span> K := <span data-d="694">isCompact_univ_pi</span> fun _ ↦ isCompact_Icc
+  have hKcl : <span data-d="653">IsClosed</span> K := <span data-d="792">isClosed_set_pi</span> fun _ _ ↦ <span data-d="793">isClosed_Icc</span>
+  have hmemK : ∀ a : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>, a ∈ K ↔ ∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ := fun a ↦
+    ⟨fun h k ↦ h k (<span data-d="342">mem_univ</span> k), fun h k _ ↦ h k⟩
+  have hprops := fun i ↦ <span data-d="107">p.asymMargin_props</span> hN hNP hδ i
+  have hS : {a | (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="595">MutuallyDeterring</span> a} =
+      (K ∩ <span data-d="794">p.asymMargin</span> N P δ 0 ⁻¹&#x27; <span data-d="698">Ici</span> 0) ∩ (K ∩ <span data-d="794">p.asymMargin</span> N P δ 1 ⁻¹&#x27; <span data-d="698">Ici</span> 0) := by
+    ext a
+    simp only [<span data-d="699">mem_ofPred_eq</span>, <span data-d="700">mem_inter_iff</span>, <span data-d="701">mem_preimage</span>, <span data-d="702">mem_Ici</span>]
+    constructor
+    · rintro ⟨harms, hdet⟩
+      have ha : ∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ := harms
+      exact ⟨⟨(hmemK a).2 ha, ((hprops 0).1 a ha).1 (hdet 0)⟩,
+        ⟨(hmemK a).2 ha, ((hprops 1).1 a ha).1 (hdet 1)⟩⟩
+    · rintro ⟨⟨hK0, h0⟩, -, h1⟩
+      have ha := (hmemK a).1 hK0
+      refine ⟨ha, fun i ↦ ?_⟩
+      fin_cases i
+      exacts [((hprops 0).1 a ha).2 h0, ((hprops 1).1 a ha).2 h1]
+  have hScpt : <span data-d="693">IsCompact</span> {a | (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="595">MutuallyDeterring</span> a} := by
+    rw [hS]
+    exact hKc.of_isClosed_subset
+      (((hprops 0).2.1.preimage_isClosed_of_isClosed hKcl <span data-d="703">isClosed_Ici</span>).<span data-d="704">inter</span>
+        ((hprops 1).2.1.preimage_isClosed_of_isClosed hKcl <span data-d="703">isClosed_Ici</span>))
+      fun a ha ↦ ha.1.1
+  -- minimisers of each coordinate (ML-04)
+  obtain ⟨a, haS, hamin⟩ := hScpt.exists_isMinOn hpeace (<span data-d="697">continuous_apply</span> 0).continuousOn
+  obtain ⟨b, hbS, hbmin⟩ := hScpt.exists_isMinOn hpeace (<span data-d="697">continuous_apply</span> 1).continuousOn
+  -- their componentwise minimum is mutually deterring
+  have ha : ∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ := haS.1
+  have hb : ∀ k, b k ∈ <span data-d="257">Icc</span> 0 δ := hbS.1
+  set c : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span> := fun k ↦ min (a k) (b k) with hc
+  have hcK : ∀ k, c k ∈ <span data-d="257">Icc</span> 0 δ := fun k ↦
+    ⟨<span data-d="473">le_min</span> (ha k).1 (hb k).1, (<span data-d="394">min_le_left</span> _ _).trans (ha k).2⟩
+  have hcS : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="595">MutuallyDeterring</span> c := by
+    refine ⟨hcK, fun i ↦ ((hprops i).1 c hcK).2 ?_⟩
+    rcases <span data-d="371">le_total</span> (a <span data-d="76">i.rev</span>) (b <span data-d="76">i.rev</span>) with h | h
+    · exact (hprops i).2.2 a c ha hcK (<span data-d="394">min_le_left</span> _ _) (<span data-d="707">min_eq_left</span> h)
+        (((hprops i).1 a ha).1 (haS.2 i))
+    · exact (hprops i).2.2 b c hb hcK (<span data-d="389">min_le_right</span> _ _) (<span data-d="396">min_eq_right</span> h)
+        (((hprops i).1 b hb).1 (hbS.2 i))
+  refine ⟨c, hcS, fun e he i ↦ ?_⟩
+  fin_cases i
+  · exact (<span data-d="394">min_le_left</span> _ _).trans (hamin he)
+  · exact (<span data-d="389">min_le_right</span> _ _).trans (hbmin he)</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_asym_brackets_part2</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L290-L332" title="The source, lines 290–332">DemOlig/Contest/OligOligCompStat.lean:290</a></div><pre class="lean"><code>theorem <span data-d="795">lem_asym_brackets_part2</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span>) (i : <span data-d="72">Fin</span> 2) :
+    <span data-d="105">p.lamAsym</span> N P i &lt; 1 ∧
+      (<span data-d="104">p.ωAsym</span> N P i - 1) / (1 - <span data-d="105">p.lamAsym</span> N P i) ≤
+        <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ (N i) (P i)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="795">lem_asym_brackets_part2</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span>) (i : <span data-d="72">Fin</span> 2) :
+    <span data-d="105">p.lamAsym</span> N P i &lt; 1 ∧
+      (<span data-d="104">p.ωAsym</span> N P i - 1) / (1 - <span data-d="105">p.lamAsym</span> N P i) ≤
+        <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) := by
+  obtain ⟨a, harms, hdet⟩ := hpeace
+  have ha : ∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ := harms
+  obtain ⟨hiff, hl, -⟩ := <span data-d="796">p.deterred_asym_iff</span> hN hNP hδ ha i
+  obtain ⟨-, hω1, -, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ i
+  have hsi : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN i) (hNP i)
+  have hsj : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) :=
+    <span data-d="546">p.barrierStrength_pos</span> hδ (hN <span data-d="76">i.rev</span>) (hNP <span data-d="76">i.rev</span>)
+  have hπl := hl (hdet i)
+  have hπ1 : <span data-d="203">p.π</span> (a i) ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨(ha i).1, (ha i).2.trans hδ.2.le⟩
+  have hl1 : <span data-d="105">p.lamAsym</span> N P i &lt; 1 := hπl.trans_le hπ1
+  -- `σ(a_j) ≤ 1` under A3 (RES-22)
+  obtain ⟨-, hσm, -, hσ1, -⟩ := <span data-d="93">p.σ_props</span> hδ hδs
+  have hσle : <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) ≤ 1 := by
+    rw [← hσ1]; exact hσm.monotoneOn (ha <span data-d="76">i.rev</span>) ⟨hδ.1.le, <span data-d="254">le_rfl</span>⟩ (ha <span data-d="76">i.rev</span>).2
+  have hσ0 := <span data-d="797">p.σ_nonneg</span> hδ (ha <span data-d="76">i.rev</span>)
+  have h := hiff.1 (hdet i)
+  -- `s̄_i(ω_i − π) ≤ s̄_j(π − λ_i)`, and `(ω_i − 1)(π − λ_i) ≤ (ω_i − π)(1 − λ_i)`
+  have h&#x27; : <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) ≤
+      <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) * (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i) := by
+    have := <span data-d="333">mul_le_mul_of_nonneg_right</span> (<span data-d="311">mul_le_of_le_one_left</span> hsj.le hσle)
+      (<span data-d="237">sub_pos</span>.2 hπl).le
+    linarith
+  have hcross : (<span data-d="104">p.ωAsym</span> N P i - 1) * (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i) ≤
+      (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) * (1 - <span data-d="105">p.lamAsym</span> N P i) := by
+    have : 0 ≤ (<span data-d="104">p.ωAsym</span> N P i - <span data-d="105">p.lamAsym</span> N P i) * (1 - <span data-d="203">p.π</span> (a i)) :=
+      <span data-d="303">mul_nonneg</span> (by linarith) (by linarith)
+    linarith [show (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) * (1 - <span data-d="105">p.lamAsym</span> N P i) -
+      (<span data-d="104">p.ωAsym</span> N P i - 1) * (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i) =
+      (<span data-d="104">p.ωAsym</span> N P i - <span data-d="105">p.lamAsym</span> N P i) * (1 - <span data-d="203">p.π</span> (a i)) by ring]
+  refine ⟨hl1, ?_⟩
+  rw [<span data-d="520">div_le_div_iff₀</span> (<span data-d="237">sub_pos</span>.2 hl1) hsi]
+  -- multiply by `π − λ_i &gt; 0` and compare
+  have hpl : 0 &lt; <span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i := <span data-d="237">sub_pos</span>.2 hπl
+  refine <span data-d="798">le_of_mul_le_mul_right</span> ?_ hpl
+  have e1 := <span data-d="221">mul_le_mul_of_nonneg_left</span> hcross hsi.le
+  have e2 := <span data-d="333">mul_le_mul_of_nonneg_right</span> h&#x27; (<span data-d="237">sub_pos</span>.2 hl1).le
+  linarith [e1, e2]</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_asym_brackets_part3</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L337-L350" title="The source, lines 337–350">DemOlig/Contest/OligOligCompStat.lean:337</a></div><pre class="lean"><code>theorem <span data-d="799">lem_asym_brackets_part3</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (h : ∀ i, <span data-d="105">p.lamAsym</span> N P i &lt; <span data-d="203">p.π</span> δ ∧
+      (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> δ) / (<span data-d="203">p.π</span> δ - <span data-d="105">p.lamAsym</span> N P i) ≤
+        <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ (N i) (P i)) :
+    (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span></code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="799">lem_asym_brackets_part3</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (h : ∀ i, <span data-d="105">p.lamAsym</span> N P i &lt; <span data-d="203">p.π</span> δ ∧
+      (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> δ) / (<span data-d="203">p.π</span> δ - <span data-d="105">p.lamAsym</span> N P i) ≤
+        <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ (N i) (P i)) :
+    (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> := by
+  -- the conditions are deterrence of both nations at `(δ, δ)`, where `σ(δ) = 1`
+  have hc : ∀ k, (fun _ : <span data-d="72">Fin</span> 2 ↦ δ) k ∈ <span data-d="257">Icc</span> 0 δ := fun _ ↦ ⟨hδ.1.le, <span data-d="254">le_rfl</span>⟩
+  refine ⟨fun _ ↦ δ, hc, fun i ↦ ?_⟩
+  obtain ⟨hl, hle⟩ := h i
+  have hsi : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN i) (hNP i)
+  rw [(<span data-d="796">p.deterred_asym_iff</span> hN hNP hδ hc i).2.2 hl, <span data-d="800">p.σ_self</span> hδ, <span data-d="598">one_mul</span>, <span data-d="314">mul_comm</span>, <span data-d="94">σstar</span>,
+    ← <span data-d="313">le_div_iff₀</span> hsi]
+  exact hle</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_asym_brackets_part4</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L355-L376" title="The source, lines 355–376">DemOlig/Contest/OligOligCompStat.lean:355</a></div><pre class="lean"><code>theorem <span data-d="801">lem_asym_brackets_part4</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (i : <span data-d="72">Fin</span> 2) :
+    (<span data-d="105">p.lamAsym</span> N P i &lt; 1 →
+      <span data-d="18">Tendsto</span> (fun d ↦ (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> d) / (<span data-d="203">p.π</span> d - <span data-d="105">p.lamAsym</span> N P i)) (<span data-d="19">𝓝</span>[&gt;] 0)
+        (<span data-d="19">𝓝</span> ((<span data-d="104">p.ωAsym</span> N P i - 1) / (1 - <span data-d="105">p.lamAsym</span> N P i)))) ∧
+    ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ δ&#x27; ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1,
+      <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) =
+        <span data-d="201">p.oligFullStrength</span> δ&#x27; (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ&#x27; (N i) (P i)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="801">lem_asym_brackets_part4</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (i : <span data-d="72">Fin</span> 2) :
+    (<span data-d="105">p.lamAsym</span> N P i &lt; 1 →
+      <span data-d="18">Tendsto</span> (fun d ↦ (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> d) / (<span data-d="203">p.π</span> d - <span data-d="105">p.lamAsym</span> N P i)) (<span data-d="19">𝓝</span>[&gt;] 0)
+        (<span data-d="19">𝓝</span> ((<span data-d="104">p.ωAsym</span> N P i - 1) / (1 - <span data-d="105">p.lamAsym</span> N P i)))) ∧
+    ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ δ&#x27; ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1,
+      <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) =
+        <span data-d="201">p.oligFullStrength</span> δ&#x27; (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ&#x27; (N i) (P i) := by
+  refine ⟨fun hl ↦ ?_, fun δ hδ δ&#x27; hδ&#x27; ↦ ?_⟩
+  · -- `π(δ) → π(0) = 1` (RES-20, RES-27)
+    have hc : <span data-d="430">ContinuousAt</span> <span data-d="203">p.π</span> 0 := (<span data-d="773">p.hasDerivAt_π</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩).continuousAt
+    have ht : <span data-d="18">Tendsto</span> <span data-d="203">p.π</span> (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 1) := by
+      rw [← <span data-d="324">p.π_props</span>.2.2.1]
+      exact hc.tendsto.mono_left <span data-d="445">nhdsWithin_le_nhds</span>
+    exact (tendsto_const_nhds.sub ht).<span data-d="401">div</span> (<span data-d="404">ht.sub</span> <span data-d="802">tendsto_const_nhds</span>) (<span data-d="237">sub_pos</span>.2 hl).ne&#x27;
+  · -- `s̄_k = κ_δ P_k ν_k^(ν^s) (1−ν_k)^(1−ν^s)`: the common factor `κ_δ` cancels (RES-31)
+    obtain ⟨-, -, -, -, hi, hκ⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ i
+    obtain ⟨-, -, -, -, hj, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ <span data-d="76">i.rev</span>
+    obtain ⟨-, -, -, -, hi&#x27;, hκ&#x27;⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ&#x27; i
+    obtain ⟨-, -, -, -, hj&#x27;, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ&#x27; <span data-d="76">i.rev</span>
+    rw [hi, hj, hi&#x27;, hj&#x27;, <span data-d="292">mul_assoc</span>, <span data-d="292">mul_assoc</span> (<span data-d="803">p.κδ</span> δ), <span data-d="804">mul_div_mul_left</span> _ _ hκ.ne&#x27;,
+      <span data-d="292">mul_assoc</span>, <span data-d="292">mul_assoc</span> (<span data-d="803">p.κδ</span> δ&#x27;), <span data-d="804">mul_div_mul_left</span> _ _ hκ&#x27;.ne&#x27;]</code></pre></details></div><div class="remark"><div class="remark-text"><p>The four parts of the lemma. Part 1: at peace the equilibrium armament exists, an equilibrium of the limit game by Lemma <a class="xref" href="appendix-prize.html#lem:equilibrium">B.5</a>. The paper takes the smallest pair from part 1 of Lemma <a class="xref" href="appendix-prize.html#lem:equilibrium">B.5</a>, for the contests of the paper, with A3 and free exit; the Lean proof is direct and needs neither, which makes part 1 stronger than the citation gives. It takes a mutually deterring pair minimising each coordinate on the compact set of mutually deterring pairs (Mathlib’s extreme value theorem, ML-04) and their componentwise minimum, which is still mutually deterring, since each nation’s condition improves when its own tax falls (<code class="lean-inline"><span data-d="107">asymMargin_props</span></code>). Part 2 is the necessary bracket (<a class="xref" href="appendix-oo_asym.html#eq:asym-necessary" data-eq="eq:asym-necessary">B.18</a>), part 3 the sufficient bracket (<a class="xref" href="appendix-oo_asym.html#eq:asym-sufficient" data-eq="eq:asym-sufficient">B.19</a>), part 4 that they coincide as <span class="math inline">\delta\to0\text{,}</span> with the ratio of full strengths independent of <span class="math inline">\delta\text{.}</span> Free exit is not used, as in the paper’s proof; parts 1 and 3 hold without A3 as well. Parts 2 to 4 follow the paper directly.</p></div><div class="aud" id="AUD-05"><div class="aud-head"><b>AUD-05</b> <span class="aud-class">representation</span></div><dl><dt>The paper</dt><dd>the contest is analysed in the limit game, in which the equilibrium armament is an equilibrium (<a class="xref" href="appendix-prize.html#lem:equilibrium">Lemma B.5</a>); the discounted game is not analysed</dd><dt>The formalisation</dt><dd>deterrence is the limit condition by definition; the limit game and <a class="xref" href="appendix-prize.html#lem:equilibrium">Lemma B.5</a> are formalised, the discounted game is not; the bracket lemma proves that the equilibrium armament exists, an equilibrium of the limit game by <a class="xref" href="appendix-prize.html#lem:equilibrium">Lemma B.5</a>, part 1</dd></dl></div><div class="aud" id="AUD-15"><div class="aud-head"><b>AUD-15</b> <span class="aud-class">alternative proof</span></div><dl><dt>The paper</dt><dd>the proof uses no free exit: the smallest pair comes from part 1 of <a class="xref" href="appendix-prize.html#lem:equilibrium">Lemma B.5</a></dd><dt>The formalisation</dt><dd>no free-exit hypothesis: ω_i &gt; 1 ≥ π gives π &gt; λ_i at every deterring tax; part 1 is proved directly, without <a class="xref" href="appendix-prize.html#lem:equilibrium">Lemma B.5</a></dd></dl></div></div><details class="support"><summary>Supporting declarations (2)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.asymMargin</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L185-L187" title="The source, lines 185–187">DemOlig/Contest/OligOligCompStat.lean:185</a></div><pre class="lean"><code>noncomputable def <span data-d="794">asymMargin</span> (N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) (δ : <span data-d="41">ℝ</span>) (i : <span data-d="72">Fin</span> 2) (a : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> :=
+  <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) * <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) * (<span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i) -
+    <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) * (<span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i))</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.asymMargin_props</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L190-L229" title="The source, lines 190–229">DemOlig/Contest/OligOligCompStat.lean:190</a></div><pre class="lean"><code>theorem <span data-d="107">asymMargin_props</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (i : <span data-d="72">Fin</span> 2) :
+    (∀ a : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>, (∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ) →
+      ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a ↔ 0 ≤ <span data-d="794">p.asymMargin</span> N P δ i a)) ∧
+    <span data-d="258">ContinuousOn</span> (<span data-d="794">p.asymMargin</span> N P δ i) (<span data-d="691">Set.pi</span> <span data-d="692">univ</span> fun _ ↦ <span data-d="257">Icc</span> 0 δ) ∧
+    ∀ a b : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>, (∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ) → (∀ k, b k ∈ <span data-d="257">Icc</span> 0 δ) → b i ≤ a i →
+      b <span data-d="76">i.rev</span> = a <span data-d="76">i.rev</span> → 0 ≤ <span data-d="794">p.asymMargin</span> N P δ i a → 0 ≤ <span data-d="794">p.asymMargin</span> N P δ i b</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="107">asymMargin_props</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (i : <span data-d="72">Fin</span> 2) :
+    (∀ a : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>, (∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ) →
+      ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="86">Deterred</span> i a ↔ 0 ≤ <span data-d="794">p.asymMargin</span> N P δ i a)) ∧
+    <span data-d="258">ContinuousOn</span> (<span data-d="794">p.asymMargin</span> N P δ i) (<span data-d="691">Set.pi</span> <span data-d="692">univ</span> fun _ ↦ <span data-d="257">Icc</span> 0 δ) ∧
+    ∀ a b : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>, (∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ) → (∀ k, b k ∈ <span data-d="257">Icc</span> 0 δ) → b i ≤ a i →
+      b <span data-d="76">i.rev</span> = a <span data-d="76">i.rev</span> → 0 ≤ <span data-d="794">p.asymMargin</span> N P δ i a → 0 ≤ <span data-d="794">p.asymMargin</span> N P δ i b := by
+  have hsj : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) :=
+    <span data-d="546">p.barrierStrength_pos</span> hδ (hN <span data-d="76">i.rev</span>) (hNP <span data-d="76">i.rev</span>)
+  refine ⟨fun a ha ↦ ?_, ?_, fun a b ha hb hba hrev h ↦ ?_⟩
+  · rw [(<span data-d="796">p.deterred_asym_iff</span> hN hNP hδ ha i).1, <span data-d="794">asymMargin</span>, <span data-d="690">sub_nonneg</span>]
+  · -- `π` on `[0,1]` and `σ` on `[0, δ]` (RES-20, RES-22), composed with the projections
+    have hsub : <span data-d="257">Icc</span> 0 δ ⊆ <span data-d="257">Icc</span> (0 : <span data-d="41">ℝ</span>) 1 := <span data-d="437">Icc_subset_Icc</span> <span data-d="254">le_rfl</span> hδ.2.le
+    have hπc : <span data-d="258">ContinuousOn</span> <span data-d="203">p.π</span> (<span data-d="257">Icc</span> 0 δ) := <span data-d="324">p.π_props</span>.1.mono hsub
+    have hσc : <span data-d="258">ContinuousOn</span> (<span data-d="91">p.σ</span> δ) (<span data-d="257">Icc</span> 0 δ) := by
+      -- from the closed form: `σ = s(·,1;2)/s̄^O(1)` on `[0, δ] ⊆ [0,1)`
+      have hs := <span data-d="546">p.barrierStrength_pos</span> hδ <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>
+      have hc := (<span data-d="22">p.barrierStrength_peak</span> <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>).1.mono
+        (fun t (ht : t ∈ <span data-d="257">Icc</span> 0 δ) ↦ (⟨ht.1, ht.2.trans_lt hδ.2⟩ : t ∈ <span data-d="224">Ico</span> (0 : <span data-d="41">ℝ</span>) 1))
+      refine (hc.div_const (<span data-d="201">p.oligFullStrength</span> δ 1 2)).congr fun t ht ↦ ?_
+      exact (<span data-d="92">p.barrierStrength_div_eq_σ</span> hδ ⟨ht.1, ht.2.trans_lt hδ.2⟩ <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>).symm
+    have hproj : ∀ k, <span data-d="695">MapsTo</span> (fun a : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span> ↦ a k) (<span data-d="691">Set.pi</span> <span data-d="692">univ</span> fun _ ↦ <span data-d="257">Icc</span> 0 δ) (<span data-d="257">Icc</span> 0 δ) :=
+      fun k a ha ↦ ha k (<span data-d="342">mem_univ</span> k)
+    have hπi := hπc.comp (<span data-d="697">continuous_apply</span> i).continuousOn (hproj i)
+    have hσj := hσc.comp (<span data-d="697">continuous_apply</span> <span data-d="76">i.rev</span>).continuousOn (hproj <span data-d="76">i.rev</span>)
+    exact ((<span data-d="259">hσj.mul</span> <span data-d="422">continuousOn_const</span>).<span data-d="259">mul</span> (<span data-d="404">hπi.sub</span> <span data-d="422">continuousOn_const</span>)).<span data-d="404">sub</span>
+      (continuousOn_const.mul (continuousOn_const.sub hπi))
+  · -- `π(b_i) ≥ π(a_i)` raises the first term and lowers the second
+    have hπ : <span data-d="203">p.π</span> (a i) ≤ <span data-d="203">p.π</span> (b i) := <span data-d="324">p.π_props</span>.2.1.antitoneOn
+      ⟨(hb i).1, (hb i).2.trans hδ.2.le⟩ ⟨(ha i).1, (ha i).2.trans hδ.2.le⟩ hba
+    have hsi : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N i) (P i) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN i) (hNP i)
+    have hσ0 := <span data-d="797">p.σ_nonneg</span> hδ (ha <span data-d="76">i.rev</span>)
+    have hc : 0 ≤ <span data-d="91">p.σ</span> δ (a <span data-d="76">i.rev</span>) * <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) := by positivity
+    rw [<span data-d="794">asymMargin</span>] at h ⊢
+    rw [hrev]
+    have h1 := <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith : <span data-d="203">p.π</span> (a i) - <span data-d="105">p.lamAsym</span> N P i ≤
+      <span data-d="203">p.π</span> (b i) - <span data-d="105">p.lamAsym</span> N P i) hc
+    have h2 := <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith : <span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (b i) ≤
+      <span data-d="104">p.ωAsym</span> N P i - <span data-d="203">p.π</span> (a i)) hsi.le
+    linarith</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-oo_asym.html#eq:asym-deterrence" title="Oligarchies of different size and breadth">RES-31 <span>asymmetric setup</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="trust.html#DEF-20" title="Deterrence, peace and the equilibrium armament">DEF-20 <span>deterrence</span></a><a class="chip" href="dep_graph.html#ML-04" title="Extreme value theorem">ML-04 <span>Extreme value theorem</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A3">A3 <span>Capacity below the strength-maximising tax</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-55">RES-55 in the dependency graph</a></div></div></div></details>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(2)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-15"><span class="math inline">\pi(\tau)</span></a></td><td>elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-17"><span class="math inline">\sigma(\tau)</span></a></td><td>peacetime share of full strength, <span class="math inline">s(\tau,N)/\bar s^O(N)</span></td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> Each nation’s condition improves as its own tax falls and as its rival’s rises. A peace income of at most one and armies of at most full strength therefore bound every deterring pair from one side; full armies at the tax <span class="math inline">\delta</span> deter from the other.</p>
+</div>
+<div class="argument">
+<p><em>The smallest pair.</em> Where some pair of taxes is mutually deterring, part 1 of Lemma <a class="xref" href="appendix-prize.html#lem:equilibrium">B.5</a> gives a smallest one, the equilibrium armament, and an equilibrium of the limit game at peace there.</p>
+<p><em>The bounds.</em> The fraction in (<a class="xref" href="appendix-oo_asym.html#eq:asym-deterrence" data-eq="eq:asym-deterrence">B.17</a>) decreases in <span class="math inline">\pi(\tau_i)</span> wherever <span class="math inline">\pi(\tau_i)&gt;\lambda_i\text{.}</span> With <span class="math inline">\pi(\tau_i)\leq1</span> and <span class="math inline">\sigma(\tau_j)\leq1\text{,}</span> mutual deterrence therefore implies (<a class="xref" href="appendix-oo_asym.html#eq:asym-necessary" data-eq="eq:asym-necessary">B.18</a>). At <span class="math inline">(\delta,\delta)</span> both armies are full, <span class="math inline">\sigma=1\text{,}</span> and (<a class="xref" href="appendix-oo_asym.html#eq:asym-deterrence" data-eq="eq:asym-deterrence">B.17</a>) is (<a class="xref" href="appendix-oo_asym.html#eq:asym-sufficient" data-eq="eq:asym-sufficient">B.19</a>). The two bounds coincide as <span class="math inline">\delta\to0\text{,}</span> since <span class="math inline">\pi(\delta)\to1\text{.}</span></p>
+</div>
+<p> ◻</p>
+</div>
+</div>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(8)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-5"><span class="math inline">\tau\text{,}</span> <span class="math inline">\tau^R\text{,}</span> <span class="math inline">\tau^s</span></a></td><td>tax, revenue-maximising and strength-maximising tax</td></tr><tr><td><a href="appendix-notation.html#notation-6"><span class="math inline">\psi(\tau)</span></a></td><td>total labour share of output, <span class="math inline">(1-\alpha)\eta(1-\tau)+(1-\gamma)\tau</span></td></tr><tr><td><a href="appendix-notation.html#notation-8"><span class="math inline">s(\tau,N)\text{,}</span> <span class="math inline">\nu^s</span></a></td><td>military strength; strength-maximising share <span class="math inline">\gamma(1-\rho)</span></td></tr><tr><td><a href="appendix-notation.html#notation-15"><span class="math inline">\pi(\tau)</span></a></td><td>elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-16"><span class="math inline">\omega\text{,}</span> <span class="math inline">\lambda</span></a></td><td>prize <span class="math inline">\Pi(0,N;2P)/\Pi(0,N;P)</span> and payoff from defeat <span class="math inline">w(0,N;2P)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-17"><span class="math inline">\sigma(\tau)</span></a></td><td>peacetime share of full strength, <span class="math inline">s(\tau,N)/\bar s^O(N)</span></td></tr><tr><td><a href="appendix-notation.html#notation-18"><span class="math inline">\sigma^*(\tau)</span></a></td><td>critical mobilisation share, <span class="math inline">(\omega-\pi(\tau))/(\pi(\tau)-\lambda)</span></td></tr><tr><td><a href="appendix-notation.html#notation-19"><span class="math inline">\underline\tau</span></a></td><td>equilibrium peacetime tax of an oligarchy next to an oligarchy</td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof of Proposition <a class="xref" href="appendix-symmetric_peace.html#prop:symmetric_peace">3</a>, part 2.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> Relative to its peace income a broader elite has more to win and less to lose; capacity lowers the fully mobilised peace income, and capital-intensive war raises it, as an army that absorbs less labour leaves the wage lower; larger returns to scale do both. A broader elite raises what deterrence requires, a larger capacity lowers the share of full strength that a given tax buys, so in both cases the smallest deterring tax rises.</p>
+</div>
+<div class="step">
+<div class="claim" id="step:prop:symmetric_peace:statics"><p><a class="head" href="#step:prop:symmetric_peace:statics">Step 1</a> (the slack). <em>The slack <span class="math inline">\pi(\delta)-\frac{\omega+\lambda}{2}</span> falls strictly in <span class="math inline">\nu\text{,}</span> <span class="math inline">\delta</span> and <span class="math inline">\eta</span> and rises strictly in <span class="math inline">\gamma\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-11"><summary><span class="tag ok">Lean</span><span class="sum-names">prop_symmetric_peace_step2_1</span><span class="sum-status">STEP-11 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.prop_symmetric_peace_step2_1</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L538-L556" title="The source, lines 538–556">DemOlig/Contest/OligOligCompStat.lean:538</a></div><pre class="lean"><code>theorem <span data-d="109">prop_symmetric_peace_step2_1</span> :
+    (∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="223">StrictAntiOn</span> (fun ν ↦ <span data-d="108">p.symMargin</span> ν δ) (<span data-d="217">Ioo</span> 0 1)) ∧
+    (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="223">StrictAntiOn</span> (fun δ ↦ <span data-d="108">p.symMargin</span> ν δ) (<span data-d="217">Ioo</span> 0 1)) ∧
+    (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ (e₁ e₂ : <span data-d="41">ℝ</span>) (h₁ : e₁ ∈ <span data-d="217">Ioo</span> 0 1)
+      (h₂ : e₂ ∈ <span data-d="217">Ioo</span> 0 1), e₁ &lt; e₂ →
+        (<span data-d="110">p.withη</span> e₂ h₂).<span data-d="108">symMargin</span> ν δ &lt; (<span data-d="110">p.withη</span> e₁ h₁).<span data-d="108">symMargin</span> ν δ) ∧
+    ∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ (g₁ g₂ : <span data-d="41">ℝ</span>) (h₁ : g₁ ∈ <span data-d="217">Ioo</span> 0 1)
+      (h₂ : g₂ ∈ <span data-d="217">Ioo</span> 0 1), g₁ &lt; g₂ →
+        (<span data-d="62">p.withγ</span> g₁ h₁).<span data-d="108">symMargin</span> ν δ &lt; (<span data-d="62">p.withγ</span> g₂ h₂).<span data-d="108">symMargin</span> ν δ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="109">prop_symmetric_peace_step2_1</span> :
+    (∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="223">StrictAntiOn</span> (fun ν ↦ <span data-d="108">p.symMargin</span> ν δ) (<span data-d="217">Ioo</span> 0 1)) ∧
+    (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="223">StrictAntiOn</span> (fun δ ↦ <span data-d="108">p.symMargin</span> ν δ) (<span data-d="217">Ioo</span> 0 1)) ∧
+    (∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ (e₁ e₂ : <span data-d="41">ℝ</span>) (h₁ : e₁ ∈ <span data-d="217">Ioo</span> 0 1)
+      (h₂ : e₂ ∈ <span data-d="217">Ioo</span> 0 1), e₁ &lt; e₂ →
+        (<span data-d="110">p.withη</span> e₂ h₂).<span data-d="108">symMargin</span> ν δ &lt; (<span data-d="110">p.withη</span> e₁ h₁).<span data-d="108">symMargin</span> ν δ) ∧
+    ∀ ν ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ δ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, ∀ (g₁ g₂ : <span data-d="41">ℝ</span>) (h₁ : g₁ ∈ <span data-d="217">Ioo</span> 0 1)
+      (h₂ : g₂ ∈ <span data-d="217">Ioo</span> 0 1), g₁ &lt; g₂ →
+        (<span data-d="62">p.withγ</span> g₁ h₁).<span data-d="108">symMargin</span> ν δ &lt; (<span data-d="62">p.withγ</span> g₂ h₂).<span data-d="108">symMargin</span> ν δ := by
+  obtain ⟨hω, hl, -⟩ := <span data-d="279">p.ω_lam_props</span>
+  refine ⟨fun δ _ x hx y hy hxy ↦ ?_, fun ν _ x hx y hy hxy ↦ ?_,
+    fun ν hν δ hδ e₁ e₂ h₁ h₂ he ↦ <span data-d="835">symMargin_lt_of_η_lt</span> (q₁ := <span data-d="110">p.withη</span> e₁ h₁)
+      (q₂ := <span data-d="110">p.withη</span> e₂ h₂) <span data-d="245">rfl</span> <span data-d="245">rfl</span> he hν hδ,
+    fun ν _ δ hδ g₁ g₂ h₁ h₂ hg ↦ <span data-d="836">symMargin_lt_of_γ_lt</span> (q₁ := <span data-d="62">p.withγ</span> g₁ h₁)
+      (q₂ := <span data-d="62">p.withγ</span> g₂ h₂) <span data-d="245">rfl</span> <span data-d="245">rfl</span> hg hδ⟩
+  · simp only [<span data-d="108">symMargin</span>]
+    linarith [hω hx hy hxy, hl hx hy hxy]
+  · simp only [<span data-d="108">symMargin</span>]
+    linarith [<span data-d="324">p.π_props</span>.2.1 ⟨hx.1.le, hx.2.le⟩ ⟨hy.1.le, hy.2.le⟩ hxy]</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step “the slack” of the proof of part 2. The slack <span class="math inline">M=\pi(\delta)-(\omega+\lambda)/2</span> is <code class="lean-inline"><span data-d="108">p.symMargin</span> ν δ</code>; it falls strictly in <span class="math inline">\nu\text{,}</span> <span class="math inline">\delta</span> and <span class="math inline">\eta</span> and rises strictly in <span class="math inline">\gamma</span> (<code class="lean-inline"><span data-d="109">prop_symmetric_peace_step2_1</span></code>; <span class="math inline">\eta</span> and <span class="math inline">\gamma</span> vary through <code class="lean-inline"><span data-d="110">p.withη</span></code>, <code class="lean-inline"><span data-d="62">p.withγ</span></code>), with no assumption beyond A1. Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (5)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.symMargin</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L384-L384" title="The source, lines 384–384">DemOlig/Contest/OligOligCompStat.lean:384</a></div><pre class="lean"><code>noncomputable def <span data-d="108">symMargin</span> (ν δ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := <span data-d="203">p.π</span> δ - (<span data-d="89">p.ω</span> ν + <span data-d="90">p.lam</span> ν) / 2</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.mul_log_one_add_div_monotoneOn</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L388-L418" title="The source, lines 388–418">DemOlig/Contest/OligOligCompStat.lean:388</a></div><pre class="lean"><code>theorem <span data-d="837">mul_log_one_add_div_monotoneOn</span> {c : <span data-d="41">ℝ</span>} (hc : 0 &lt; c) :
+    <span data-d="838">MonotoneOn</span> (fun x : <span data-d="41">ℝ</span> ↦ x * <span data-d="37">Real.log</span> (1 + c / x)) (<span data-d="88">Ioi</span> 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="837">mul_log_one_add_div_monotoneOn</span> {c : <span data-d="41">ℝ</span>} (hc : 0 &lt; c) :
+    <span data-d="838">MonotoneOn</span> (fun x : <span data-d="41">ℝ</span> ↦ x * <span data-d="37">Real.log</span> (1 + c / x)) (<span data-d="88">Ioi</span> 0) := by
+  have heq : ∀ x ∈ <span data-d="88">Ioi</span> (0 : <span data-d="41">ℝ</span>), x * (<span data-d="37">Real.log</span> (x + c) - <span data-d="37">Real.log</span> x) =
+      x * <span data-d="37">Real.log</span> (1 + c / x) := by
+    intro x hx
+    have hx0 : (0 : <span data-d="41">ℝ</span>) &lt; x := hx
+    rw [← <span data-d="336">Real.log_div</span> (by linarith) hx0.ne&#x27;]
+    congr 2
+    field_simp
+  have hderiv : ∀ x ∈ <span data-d="88">Ioi</span> (0 : <span data-d="41">ℝ</span>), <span data-d="17">HasDerivAt</span> (fun x : <span data-d="41">ℝ</span> ↦ x * (<span data-d="37">Real.log</span> (x + c) - <span data-d="37">Real.log</span> x))
+      (<span data-d="37">Real.log</span> (x + c) - <span data-d="37">Real.log</span> x - c / (x + c)) x := by
+    intro x hx
+    have hx0 : (0 : <span data-d="41">ℝ</span>) &lt; x := hx
+    have h1 : <span data-d="17">HasDerivAt</span> (fun x : <span data-d="41">ℝ</span> ↦ <span data-d="37">Real.log</span> (x + c)) (1 / (x + c)) x := by
+      simpa using ((<span data-d="238">hasDerivAt_id</span> x).add_const c).log (by simp; linarith)
+    have h2 := <span data-d="540">Real.hasDerivAt_log</span> hx0.ne&#x27;
+    refine ((<span data-d="497">hasDerivAt_id&#x27;</span> x).<span data-d="259">mul</span> (<span data-d="404">h1.sub</span> h2)).congr_deriv ?_
+    simp only [<span data-d="839">Pi.sub_apply</span>]
+    field_simp
+    ring
+  refine <span data-d="840">MonotoneOn.congr</span> ?_ heq
+  refine <span data-d="841">monotoneOn_of_deriv_nonneg</span> (<span data-d="842">convex_Ioi</span> 0) ?_ ?_ ?_
+  · exact fun x hx ↦ (hderiv x hx).continuousAt.continuousWithinAt
+  · exact fun x hx ↦ (hderiv x (<span data-d="843">interior_subset</span> hx)).differentiableAt.differentiableWithinAt
+  · intro x hx
+    rw [<span data-d="844">interior_Ioi</span>] at hx
+    have hx0 : (0 : <span data-d="41">ℝ</span>) &lt; x := hx
+    rw [(hderiv x hx).deriv, ← <span data-d="336">Real.log_div</span> (by linarith) hx0.ne&#x27;, <span data-d="690">sub_nonneg</span>]
+    have := <span data-d="845">Real.one_sub_inv_le_log_of_pos</span> (x := (x + c) / x) (by positivity)
+    have e : 1 - ((x + c) / x)⁻¹ = c / (x + c) := by field_simp; ring
+    linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.neg_log_π_eq_sep</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L422-L444" title="The source, lines 422–444">DemOlig/Contest/OligOligCompStat.lean:422</a></div><pre class="lean"><code>theorem <span data-d="846">neg_log_π_eq_sep</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> δ) = <span data-d="37">Real.log</span> (1 / (1 - δ)) / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) +
+      (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * <span data-d="37">Real.log</span> (1 + (1 - <span data-d="189">p.γ</span>) * δ / (1 - δ) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) /
+        (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="846">neg_log_π_eq_sep</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    -<span data-d="37">Real.log</span> (<span data-d="203">p.π</span> δ) = <span data-d="37">Real.log</span> (1 / (1 - δ)) / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) +
+      (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * <span data-d="37">Real.log</span> (1 + (1 - <span data-d="189">p.γ</span>) * δ / (1 - δ) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) /
+        (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+  have ha : 0 &lt; (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="297">p.α_lt_one</span>) <span data-d="232">p.η_pos</span>
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have hg : 0 &lt; 1 - <span data-d="189">p.γ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="287">p.γ_lt_one</span>
+  have hy : 0 &lt; 1 + (1 - <span data-d="189">p.γ</span>) * δ / (1 - δ) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) := by
+    have := hδ.1; positivity
+  rw [<span data-d="327">p.neg_log_π_eq</span> ⟨hδ.1.le, hδ.2⟩]
+  have hψ : <span data-d="192">p.ψ</span> δ / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) =
+      (1 - δ) * (1 + (1 - <span data-d="189">p.γ</span>) * δ / (1 - δ) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) := by
+    have key : ∀ x : <span data-d="41">ℝ</span>, x ≠ 0 → (x * (1 - δ) + (1 - <span data-d="189">p.γ</span>) * δ) / x =
+        (1 - δ) * (1 + (1 - <span data-d="189">p.γ</span>) * δ / (1 - δ) / x) := by
+      intro x hx; field_simp
+    rw [ψ]; exact key _ ha.ne&#x27;
+  rw [hψ, <span data-d="242">Real.log_mul</span> h1δ.ne&#x27; hy.ne&#x27;, <span data-d="329">one_div</span>, <span data-d="330">Real.log_inv</span>, <span data-d="291">c1</span>,
+    show <span data-d="171">p.ρ</span> = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) from <span data-d="245">rfl</span>]
+  generalize <span data-d="37">Real.log</span> (1 - δ) = L
+  generalize <span data-d="37">Real.log</span> (1 + (1 - <span data-d="189">p.γ</span>) * δ / (1 - δ) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) = Y
+  field_simp
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.symMargin_lt_of_η_lt</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L448-L507" title="The source, lines 448–507">DemOlig/Contest/OligOligCompStat.lean:448</a></div><pre class="lean"><code>theorem <span data-d="835">symMargin_lt_of_η_lt</span> {q₁ q₂ : <span data-d="0">Params</span>} (hα : <span data-d="9">q₁.α</span> = <span data-d="9">q₂.α</span>) (hγ : <span data-d="189">q₁.γ</span> = <span data-d="189">q₂.γ</span>)
+    (hη : <span data-d="188">q₁.η</span> &lt; <span data-d="188">q₂.η</span>) {ν δ : <span data-d="41">ℝ</span>} (hν : ν ∈ <span data-d="217">Ioo</span> 0 1) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="108">q₂.symMargin</span> ν δ &lt; <span data-d="108">q₁.symMargin</span> ν δ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="835">symMargin_lt_of_η_lt</span> {q₁ q₂ : <span data-d="0">Params</span>} (hα : <span data-d="9">q₁.α</span> = <span data-d="9">q₂.α</span>) (hγ : <span data-d="189">q₁.γ</span> = <span data-d="189">q₂.γ</span>)
+    (hη : <span data-d="188">q₁.η</span> &lt; <span data-d="188">q₂.η</span>) {ν δ : <span data-d="41">ℝ</span>} (hν : ν ∈ <span data-d="217">Ioo</span> 0 1) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="108">q₂.symMargin</span> ν δ &lt; <span data-d="108">q₁.symMargin</span> ν δ := by
+  have ha0 := <span data-d="231">q₂.α_pos</span>
+  have ha1 := <span data-d="297">q₂.α_lt_one</span>
+  have he1 := <span data-d="232">q₁.η_pos</span>
+  have hd₁ := <span data-d="226">q₁.one_sub_αη_pos</span>
+  have hd₂ := <span data-d="226">q₂.one_sub_αη_pos</span>
+  rw [hα] at hd₁
+  -- `ρ` rises with `η`
+  have hρ : <span data-d="171">q₁.ρ</span> &lt; <span data-d="171">q₂.ρ</span> := by
+    rw [ρ, ρ, hα, <span data-d="509">div_lt_div_iff₀</span> hd₁ hd₂]
+    nlinarith [<span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 ha1) (<span data-d="237">sub_pos</span>.2 hη)]
+  have hρ1 := <span data-d="1">q₁.ρ_pos</span>
+  have hρ2 := <span data-d="2">q₂.ρ_lt_one</span>
+  have hρ1&#x27; := <span data-d="2">q₁.ρ_lt_one</span>
+  -- `ω` and `λ` rise with `ρ`
+  have hν1 : 0 &lt; 1 - ν := <span data-d="237">sub_pos</span>.2 hν.2
+  have hν2 : 0 &lt; 2 - ν := by linarith [hν.2]
+  have hbase : 1 &lt; (2 - ν) / (1 - ν) := by rw [<span data-d="527">one_lt_div</span> hν1]; linarith
+  have hω : <span data-d="89">q₁.ω</span> ν &lt; <span data-d="89">q₂.ω</span> ν := <span data-d="830">Real.rpow_lt_rpow_of_exponent_lt</span> hbase hρ
+  have hk : <span data-d="171">q₁.ρ</span> / (1 - <span data-d="171">q₁.ρ</span>) &lt; <span data-d="171">q₂.ρ</span> / (1 - <span data-d="171">q₂.ρ</span>) := by
+    rw [<span data-d="509">div_lt_div_iff₀</span> (by linarith) (by linarith)]; nlinarith
+  have hω0 : 0 &lt; <span data-d="89">q₁.ω</span> ν := by rw [ω]; positivity
+  have hlam : <span data-d="90">q₁.lam</span> ν &lt; <span data-d="90">q₂.lam</span> ν := by
+    rw [<span data-d="90">lam</span>, <span data-d="90">lam</span>]
+    have hf : 0 &lt; ν / (2 - ν) := <span data-d="233">div_pos</span> hν.1 hν2
+    have h0 : 0 &lt; <span data-d="171">q₁.ρ</span> / (1 - <span data-d="171">q₁.ρ</span>) := <span data-d="233">div_pos</span> hρ1 (by linarith)
+    exact <span data-d="310">mul_lt_mul&#x27;&#x27;</span> (<span data-d="504">mul_lt_mul_of_pos_right</span> hk hf) hω (by positivity) hω0.le
+  -- `π(δ)` falls with `η`: `−ln π = (L + g(x))/(1−αη)` with `g(x) = x ln(1 + c/x)`
+  have hπ : <span data-d="203">q₂.π</span> δ &lt; <span data-d="203">q₁.π</span> δ := by
+    have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+    have hL : 0 &lt; <span data-d="37">Real.log</span> (1 / (1 - δ)) :=
+      <span data-d="322">Real.log_pos</span> (by rw [<span data-d="329">one_div</span>]; exact <span data-d="847">one_lt_inv_iff₀</span>.2 ⟨h1δ, by linarith [hδ.1]⟩)
+    have hc : 0 &lt; (1 - <span data-d="189">q₂.γ</span>) * δ / (1 - δ) := by
+      have := <span data-d="237">sub_pos</span>.2 <span data-d="287">q₂.γ_lt_one</span>; have := hδ.1; positivity
+    have e1 := <span data-d="846">q₁.neg_log_π_eq_sep</span> hδ
+    have e2 := <span data-d="846">q₂.neg_log_π_eq_sep</span> hδ
+    rw [hα, hγ] at e1
+    have hx₁ : 0 &lt; (1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₁.η</span> := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 ha1) he1
+    have hx : (1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₁.η</span> ≤ (1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₂.η</span> :=
+      <span data-d="221">mul_le_mul_of_nonneg_left</span> hη.le (<span data-d="237">sub_pos</span>.2 ha1).le
+    have hg := <span data-d="837">mul_log_one_add_div_monotoneOn</span> hc hx₁ (hx₁.trans_le hx) hx
+    simp only at hg
+    have hcx : 0 ≤ (1 - <span data-d="189">q₂.γ</span>) * δ / (1 - δ) / ((1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₁.η</span>) := by positivity
+    have hg0 : 0 ≤ (1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₁.η</span> * <span data-d="37">Real.log</span> (1 + (1 - <span data-d="189">q₂.γ</span>) * δ / (1 - δ) /
+        ((1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₁.η</span>)) :=
+      <span data-d="303">mul_nonneg</span> hx₁.le (<span data-d="848">Real.log_nonneg</span> (by linarith))
+    have hD : 1 - <span data-d="9">q₂.α</span> * <span data-d="188">q₂.η</span> &lt; 1 - <span data-d="9">q₂.α</span> * <span data-d="188">q₁.η</span> := by nlinarith
+    have t1 : <span data-d="37">Real.log</span> (1 / (1 - δ)) / (1 - <span data-d="9">q₂.α</span> * <span data-d="188">q₁.η</span>) &lt;
+        <span data-d="37">Real.log</span> (1 / (1 - δ)) / (1 - <span data-d="9">q₂.α</span> * <span data-d="188">q₂.η</span>) := <span data-d="475">div_lt_div_of_pos_left</span> hL hd₂ hD
+    have t2 := <span data-d="819">div_le_div_of_nonneg_left</span> (hg0.trans hg) hd₂ hD.le
+    have t3 := <span data-d="282">div_le_div_of_nonneg_right</span> hg hd₁.le
+    have hlog : -<span data-d="37">Real.log</span> (<span data-d="203">q₁.π</span> δ) &lt; -<span data-d="37">Real.log</span> (<span data-d="203">q₂.π</span> δ) := by
+      rw [e1, e2]; linarith
+    have hp1 := <span data-d="323">q₁.π_pos</span> ⟨hδ.1.le, hδ.2⟩
+    have hp2 := <span data-d="323">q₂.π_pos</span> ⟨hδ.1.le, hδ.2⟩
+    exact (<span data-d="252">Real.log_lt_log_iff</span> hp2 hp1).1 (by linarith)
+  simp only [<span data-d="108">symMargin</span>]
+  linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.symMargin_lt_of_γ_lt</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L511-L533" title="The source, lines 511–533">DemOlig/Contest/OligOligCompStat.lean:511</a></div><pre class="lean"><code>theorem <span data-d="836">symMargin_lt_of_γ_lt</span> {q₁ q₂ : <span data-d="0">Params</span>} (hα : <span data-d="9">q₁.α</span> = <span data-d="9">q₂.α</span>) (hη : <span data-d="188">q₁.η</span> = <span data-d="188">q₂.η</span>)
+    (hγ : <span data-d="189">q₁.γ</span> &lt; <span data-d="189">q₂.γ</span>) {ν δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="108">q₁.symMargin</span> ν δ &lt; <span data-d="108">q₂.symMargin</span> ν δ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="836">symMargin_lt_of_γ_lt</span> {q₁ q₂ : <span data-d="0">Params</span>} (hα : <span data-d="9">q₁.α</span> = <span data-d="9">q₂.α</span>) (hη : <span data-d="188">q₁.η</span> = <span data-d="188">q₂.η</span>)
+    (hγ : <span data-d="189">q₁.γ</span> &lt; <span data-d="189">q₂.γ</span>) {ν δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="108">q₁.symMargin</span> ν δ &lt; <span data-d="108">q₂.symMargin</span> ν δ := by
+  have hρ : <span data-d="171">q₁.ρ</span> = <span data-d="171">q₂.ρ</span> := by rw [ρ, ρ, hα, hη]
+  have hω : <span data-d="89">q₁.ω</span> ν = <span data-d="89">q₂.ω</span> ν := by rw [ω, ω, hρ]
+  have hlam : <span data-d="90">q₁.lam</span> ν = <span data-d="90">q₂.lam</span> ν := by rw [<span data-d="90">lam</span>, <span data-d="90">lam</span>, hω, hρ]
+  have hπ : <span data-d="203">q₁.π</span> δ &lt; <span data-d="203">q₂.π</span> δ := by
+    have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+    have hψ1 := (<span data-d="288">q₁.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+    have hψ2 := (<span data-d="288">q₂.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+    have hψ : <span data-d="192">q₂.ψ</span> δ &lt; <span data-d="192">q₁.ψ</span> δ := by
+      rw [ψ, ψ, hα, hη]; nlinarith [hδ.1]
+    have ha : 0 &lt; (1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₂.η</span> := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="297">q₂.α_lt_one</span>) <span data-d="232">q₂.η_pos</span>
+    rw [π, π, hα, hη, hρ]
+    have hb : (1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₂.η</span> * (1 - δ) / <span data-d="192">q₁.ψ</span> δ &lt; (1 - <span data-d="9">q₂.α</span>) * <span data-d="188">q₂.η</span> * (1 - δ) / <span data-d="192">q₂.ψ</span> δ :=
+      <span data-d="475">div_lt_div_of_pos_left</span> (by positivity) hψ2 hψ
+    have := <span data-d="1">q₂.ρ_pos</span>
+    refine <span data-d="513">mul_lt_mul_of_pos_left</span> (<span data-d="228">Real.rpow_lt_rpow</span> (by positivity) hb this) ?_
+    have := <span data-d="226">q₂.one_sub_αη_pos</span>
+    positivity
+  simp only [<span data-d="108">symMargin</span>]
+  rw [hω, hlam]
+  linarith</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="dep_graph.html#RES-19" title="Prize and defeat payoff">RES-19 <span>omega, lambda</span></a><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="dep_graph.html#ML-05" title="Elementary inequalities for exp and log">ML-05 <span>Elementary inequalities for exp and log</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-symmetric_peace.html#prop:symmetric_peace" title="Armed peace between oligarchies">RES-29 <span>prop:symmetric_peace</span></a><a class="chip" href="appendix-oo_asym.html#step:prop:symmetric_peace:armament" title="The armament falls with breadth and capacity">STEP-48 <span>symmetric_peace, part 2, step 2</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-11">STEP-11 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p><em><span class="math inline">\nu\text{.}</span></em> By (<span class="xref ext" data-eq="eq:omega-lambda">8</span>), <span class="math inline">\omega</span> and <span class="math inline">\lambda</span> increase strictly in <span class="math inline">\nu\text{,}</span> while <span class="math inline">\pi(\delta)</span> does not depend on <span class="math inline">\nu</span> by (<a class="xref" href="appendix-preliminaries.html#eq:normalised-income" data-eq="eq:normalised-income">B.1</a>).</p>
+<p><em><span class="math inline">\delta</span> and <span class="math inline">\gamma\text{.}</span></em> Neither <span class="math inline">\omega</span> nor <span class="math inline">\lambda</span> depends on <span class="math inline">\delta</span> or <span class="math inline">\gamma\text{.}</span> <span class="math inline">\pi(\delta)</span> falls strictly in <span class="math inline">\delta</span> by (<a class="xref" href="appendix-preliminaries.html#eq:normalised-income" data-eq="eq:normalised-income">B.1</a>), and <span class="math inline">\partial_\gamma\ln\pi(\delta)=\frac{\rho\delta}{\psi(\delta)}&gt;0\text{,}</span> since <span class="math inline">\partial_\gamma\psi(\delta)=-\delta\text{.}</span></p>
+<p><em><span class="math inline">\eta\text{.}</span></em> <span class="math inline">\omega</span> and <span class="math inline">\lambda</span> depend on <span class="math inline">\eta</span> only through <span class="math inline">\rho\text{,}</span> which rises strictly in <span class="math inline">\eta\text{,}</span> and they increase strictly in <span class="math inline">\rho\text{.}</span> It remains to show that <span class="math inline">\pi(\delta)</span> falls strictly in <span class="math inline">\eta\text{.}</span> With <span class="math inline">u:=\frac{(1-\gamma)\delta}{(1-\alpha)\eta(1-\delta)}\text{,}</span> <span class="math inline">\frac{\psi(\delta)}{(1-\alpha)\eta}=(1-\delta)(1+u)\text{,}</span> and (<a class="xref" href="appendix-preliminaries.html#eq:normalised-income" data-eq="eq:normalised-income">B.1</a>) becomes <span class="math display">-\ln\pi(\delta)=\frac{1}{1-\alpha\eta}\ln\frac{1}{1-\delta}+\rho\ln(1+u).</span> With <span class="math inline">\frac{d\rho}{d\eta}=\frac{1-\alpha}{(1-\alpha\eta)^2}\text{,}</span> <span class="math inline">\frac{\rho}{\eta}=\frac{1-\alpha}{1-\alpha\eta}</span> and <span class="math inline">\frac{dy}{d\eta}=-\frac{u}{\eta}\text{,}</span> <span class="math display">-\frac{d}{d\eta}\ln\pi(\delta)
+        =\frac{\alpha}{(1-\alpha\eta)^2}\ln\frac{1}{1-\delta}
+        +\frac{1-\alpha}{1-\alpha\eta}\Big[\frac{\ln(1+u)}{1-\alpha\eta}-\frac{u}{1+u}\Big]&gt;0,</span> because <span class="math inline">\ln(1+u)\geq\frac{u}{1+u}</span> and <span class="math inline">1-\alpha\eta&lt;1\text{.}</span></p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:prop:symmetric_peace:armament"><p><a class="head" href="#step:prop:symmetric_peace:armament">Step 2</a> (the armament). <em>Where the broader elite or the larger capacity is at peace, so is the narrower elite or the smaller capacity, with a strictly smaller <span class="math inline">\underline\tau\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-48"><summary><span class="tag ok">Lean</span><span class="sum-names">prop_symmetric_peace_step2_2</span><span class="sum-status">STEP-48 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.prop_symmetric_peace_step2_2</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L592-L670" title="The source, lines 592–670">DemOlig/Contest/OligOligCompStat.lean:592</a></div><pre class="lean"><code>theorem <span data-d="111">prop_symmetric_peace_step2_2</span> (hPOP : <span data-d="218">p.POP</span>) :
+    (∀ {N₁ P₁ N₂ P₂ δ τ₁ τ₂ : <span data-d="41">ℝ</span>}, 0 &lt; N₁ → N₁ &lt; P₁ → 0 &lt; N₂ → N₂ &lt; P₂ → N₁ / P₁ &lt; N₂ / P₂ →
+      δ ∈ <span data-d="217">Ioo</span> 0 1 → δ ≤ <span data-d="23">p.τs</span> → τ₁ ∈ <span data-d="224">Ico</span> 0 1 → <span data-d="193">p.wage</span> τ₁ N₁ P₁ ≤ <span data-d="38">p.barrierProfit</span> τ₁ N₁ P₁ →
+      τ₂ ∈ <span data-d="224">Ico</span> 0 1 → <span data-d="193">p.wage</span> τ₂ N₂ P₂ ≤ <span data-d="38">p.barrierProfit</span> τ₂ N₂ P₂ →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N₂ P₂ δ)).<span data-d="588">Peace</span> →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N₁ P₁ δ)).<span data-d="588">Peace</span> ∧ <span data-d="100">p.τlow</span> N₁ P₁ δ &lt; <span data-d="100">p.τlow</span> N₂ P₂ δ) ∧
+    ∀ {N P δ₁ δ₂ τ₀ : <span data-d="41">ℝ</span>}, 0 &lt; N → N &lt; P → 0 &lt; δ₁ → δ₁ &lt; δ₂ → δ₂ ≤ <span data-d="23">p.τs</span> →
+      τ₀ ∈ <span data-d="224">Ico</span> 0 1 → <span data-d="193">p.wage</span> τ₀ N P ≤ <span data-d="38">p.barrierProfit</span> τ₀ N P →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ₂)).<span data-d="588">Peace</span> →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ₁)).<span data-d="588">Peace</span> ∧ <span data-d="100">p.τlow</span> N P δ₁ &lt; <span data-d="100">p.τlow</span> N P δ₂</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="111">prop_symmetric_peace_step2_2</span> (hPOP : <span data-d="218">p.POP</span>) :
+    (∀ {N₁ P₁ N₂ P₂ δ τ₁ τ₂ : <span data-d="41">ℝ</span>}, 0 &lt; N₁ → N₁ &lt; P₁ → 0 &lt; N₂ → N₂ &lt; P₂ → N₁ / P₁ &lt; N₂ / P₂ →
+      δ ∈ <span data-d="217">Ioo</span> 0 1 → δ ≤ <span data-d="23">p.τs</span> → τ₁ ∈ <span data-d="224">Ico</span> 0 1 → <span data-d="193">p.wage</span> τ₁ N₁ P₁ ≤ <span data-d="38">p.barrierProfit</span> τ₁ N₁ P₁ →
+      τ₂ ∈ <span data-d="224">Ico</span> 0 1 → <span data-d="193">p.wage</span> τ₂ N₂ P₂ ≤ <span data-d="38">p.barrierProfit</span> τ₂ N₂ P₂ →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N₂ P₂ δ)).<span data-d="588">Peace</span> →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N₁ P₁ δ)).<span data-d="588">Peace</span> ∧ <span data-d="100">p.τlow</span> N₁ P₁ δ &lt; <span data-d="100">p.τlow</span> N₂ P₂ δ) ∧
+    ∀ {N P δ₁ δ₂ τ₀ : <span data-d="41">ℝ</span>}, 0 &lt; N → N &lt; P → 0 &lt; δ₁ → δ₁ &lt; δ₂ → δ₂ ≤ <span data-d="23">p.τs</span> →
+      τ₀ ∈ <span data-d="224">Ico</span> 0 1 → <span data-d="193">p.wage</span> τ₀ N P ≤ <span data-d="38">p.barrierProfit</span> τ₀ N P →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ₂)).<span data-d="588">Peace</span> →
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ₁)).<span data-d="588">Peace</span> ∧ <span data-d="100">p.τlow</span> N P δ₁ &lt; <span data-d="100">p.τlow</span> N P δ₂ := by
+  obtain ⟨hωm, hlm, -, -, h1, hωl⟩ := <span data-d="279">p.ω_lam_props</span>
+  refine ⟨fun {N₁ P₁ N₂ P₂ δ τ₁ τ₂} hN₁ hNP₁ hN₂ hNP₂ hν hδ hδs hτ₁ hA₁ hτ₂ hA₂ hp₂ ↦ ?_,
+    fun {N P δ₁ δ₂ τ₀} hN hNP hδ₁ hδ₁₂ hδs hτ₀ hA hp₂ ↦ ?_⟩
+  · have hP₁ : 0 &lt; P₁ := hN₁.trans hNP₁
+    have hP₂ : 0 &lt; P₂ := hN₂.trans hNP₂
+    have hν₁ : N₁ / P₁ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨<span data-d="233">div_pos</span> hN₁ hP₁, (<span data-d="247">div_lt_one</span> hP₁).2 hNP₁⟩
+    have hν₂ : N₂ / P₂ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨<span data-d="233">div_pos</span> hN₂ hP₂, (<span data-d="247">div_lt_one</span> hP₂).2 hNP₂⟩
+    have hω := hωm hν₁ hν₂ hν
+    have hl := hlm hν₁ hν₂ hν
+    have spc₁ := <span data-d="735">p.symmetric_peace_condition</span> hPOP hN₁ hNP₁ hδ hδs hτ₁ hA₁
+    have spc₂ := <span data-d="735">p.symmetric_peace_condition</span> hPOP hN₂ hNP₂ hδ hδs hτ₂ hA₂
+    have hp₁ : (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N₁ P₁ δ)).<span data-d="588">Peace</span> :=
+      spc₁.1.2 (by linarith [spc₂.1.1 hp₂])
+    refine ⟨hp₁, ?_⟩
+    obtain ⟨hτl₁, hS₁, hσl₁⟩ := <span data-d="832">p.τlow_eq_of</span> hPOP hN₁ hNP₁ hδ hδs hτ₁ hA₁ hp₁
+    obtain ⟨hτl₂, hS₂, hσl₂⟩ := <span data-d="832">p.τlow_eq_of</span> hPOP hN₂ hNP₂ hδ hδs hτ₂ hA₂ hp₂
+    set t := <span data-d="100">p.τlow</span> N₂ P₂ δ with ht
+    have htS : t ∈ {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧
+        (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N₂ P₂ δ)).<span data-d="595">MutuallyDeterring</span> fun _ ↦ τ} := by
+      rw [hS₂]; exact ⟨<span data-d="254">le_rfl</span>, hτl₂.2⟩
+    have hc : ∀ k, (fun _ : <span data-d="72">Fin</span> 2 ↦ t) k ∈ <span data-d="257">Icc</span> 0 δ := fun _ ↦ htS.1
+    obtain ⟨hπt, -⟩ := (<span data-d="757">p.deterred_identical_iff_σstar</span> hN₂ hNP₂ hδ hc 0).1 (htS.2.2 0)
+    have ht01 : t ∈ <span data-d="257">Icc</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨htS.1.1, htS.1.2.trans hδ.2.le⟩
+    -- `σ^*` is strictly larger at the broader elite
+    have hω2 : 1 &lt; <span data-d="89">p.ω</span> (N₂ / P₂) := h1.trans (hωl _ hν₂).1
+    obtain ⟨-, -, hso, hsl⟩ := <span data-d="756">p.σstar_props</span> (l := <span data-d="90">p.lam</span> (N₁ / P₁)) hω2
+    have hlt : <span data-d="94">p.σstar</span> (<span data-d="89">p.ω</span> (N₁ / P₁)) (<span data-d="90">p.lam</span> (N₁ / P₁)) t &lt;
+        <span data-d="94">p.σstar</span> (<span data-d="89">p.ω</span> (N₂ / P₂)) (<span data-d="90">p.lam</span> (N₂ / P₂)) t :=
+      (hso t ht01 (hl.trans hπt) hω).trans (hsl t ht01 (hl.trans hπt) hπt hl)
+    have ht1 := <span data-d="833">p.common_deterring_of</span> hN₁ hNP₁ hδ htS.1 (hl.trans hπt) (by linarith)
+    rw [hS₁] at ht1
+    refine <span data-d="375">lt_of_le_of_ne</span> ht1.1 fun heq ↦ ?_
+    rw [heq] at hσl₁
+    linarith
+  · have hδ₂ : δ₂ ∈ <span data-d="217">Ioo</span> 0 1 := ⟨hδ₁.trans hδ₁₂, hδs.trans_lt <span data-d="305">p.τs_spec</span>.1.2⟩
+    have hδ₁&#x27; : δ₁ ∈ <span data-d="217">Ioo</span> 0 1 := ⟨hδ₁, hδ₁₂.trans hδ₂.2⟩
+    have hδs₁ : δ₁ ≤ <span data-d="23">p.τs</span> := hδ₁₂.le.trans hδs
+    have spc₁ := <span data-d="735">p.symmetric_peace_condition</span> hPOP hN hNP hδ₁&#x27; hδs₁ hτ₀ hA
+    have spc₂ := <span data-d="735">p.symmetric_peace_condition</span> hPOP hN hNP hδ₂ hδs hτ₀ hA
+    have hπ := <span data-d="324">p.π_props</span>.2.1 ⟨hδ₁.le, hδ₁&#x27;.2.le⟩ ⟨hδ₂.1.le, hδ₂.2.le⟩ hδ₁₂
+    have hp₁ : (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ₁)).<span data-d="588">Peace</span> :=
+      spc₁.1.2 (by linarith [spc₂.1.1 hp₂])
+    refine ⟨hp₁, ?_⟩
+    obtain ⟨hτl₁, hS₁, hσl₁⟩ := <span data-d="832">p.τlow_eq_of</span> hPOP hN hNP hδ₁&#x27; hδs₁ hτ₀ hA hp₁
+    obtain ⟨hτl₂, hS₂, hσl₂⟩ := <span data-d="832">p.τlow_eq_of</span> hPOP hN hNP hδ₂ hδs hτ₀ hA hp₂
+    set t := <span data-d="100">p.τlow</span> N P δ₂ with ht
+    rcases <span data-d="834">lt_or_ge</span> δ₁ t with hlt | hle
+    · exact hτl₁.2.trans_lt hlt
+    have htS : t ∈ {τ | τ ∈ <span data-d="257">Icc</span> 0 δ₂ ∧
+        (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ₂)).<span data-d="595">MutuallyDeterring</span> fun _ ↦ τ} := by
+      rw [hS₂]; exact ⟨<span data-d="254">le_rfl</span>, hτl₂.2⟩
+    have hc : ∀ k, (fun _ : <span data-d="72">Fin</span> 2 ↦ t) k ∈ <span data-d="257">Icc</span> 0 δ₂ := fun _ ↦ htS.1
+    obtain ⟨hπt, -⟩ := (<span data-d="757">p.deterred_identical_iff_σstar</span> hN hNP hδ₂ hc 0).1 (htS.2.2 0)
+    -- `σ_{δ₁}(t) &gt; σ_{δ₂}(t)`: `σ_δ(t) = s(t)/s(δ)`, and `s` rises on `[0, τ^s]`
+    have ht0 : t ∈ <span data-d="217">Ioo</span> 0 1 := ⟨hτl₂.1, hle.trans_lt hδ₁&#x27;.2⟩
+    have hs := <span data-d="546">p.barrierStrength_pos</span> ht0 <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>
+    have hs₁ := <span data-d="546">p.barrierStrength_pos</span> hδ₁&#x27; <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>
+    have hsmono := (<span data-d="22">p.barrierStrength_peak</span> <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>).2.2.1
+      ⟨hδ₁.le, hδs₁⟩ ⟨hδ₂.1.le, hδs⟩ hδ₁₂
+    have e₁ := <span data-d="92">p.barrierStrength_div_eq_σ</span> hδ₁&#x27; ⟨ht0.1.le, ht0.2⟩ <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>
+    have e₂ := <span data-d="92">p.barrierStrength_div_eq_σ</span> hδ₂ ⟨ht0.1.le, ht0.2⟩ <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>
+    have hσlt : <span data-d="91">p.σ</span> δ₂ t &lt; <span data-d="91">p.σ</span> δ₁ t := by
+      rw [← e₁, ← e₂, <span data-d="201">oligFullStrength</span>, <span data-d="201">oligFullStrength</span>]
+      exact <span data-d="475">div_lt_div_of_pos_left</span> hs hs₁ hsmono
+    have ht1 := <span data-d="833">p.common_deterring_of</span> hN hNP hδ₁&#x27; ⟨ht0.1.le, hle⟩ hπt (by linarith)
+    rw [hS₁] at ht1
+    refine <span data-d="375">lt_of_le_of_ne</span> ht1.1 fun heq ↦ ?_
+    rw [heq] at hσl₁
+    linarith</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step “the armament” of the proof of part 2 (<code class="lean-inline"><span data-d="111">prop_symmetric_peace_step2_2</span></code>): where the broader elite or the larger capacity <span class="math inline">\delta\le\tau^s</span> is at peace, so is the narrower or the smaller one, with a strictly smaller <span class="math inline">\underline\tau\text{.}</span> The two elites may have different populations, since <span class="math inline">\pi\text{,}</span> <span class="math inline">\omega\text{,}</span> <span class="math inline">\lambda</span> depend on the elite share only. Follows the paper directly.</p></div><div class="aud" id="AUD-06"><div class="aud-head"><b>AUD-06</b> <span class="aud-class">as in the paper</span></div><dl><dt>The paper</dt><dd>where there is peace, τ̲ rises strictly in ν and in δ</dd><dt>The formalisation</dt><dd>it rises strictly in δ, since full strength rises strictly on (0, τ^s]</dd></dl></div><div class="aud" id="AUD-22"><div class="aud-head"><b>AUD-22</b> <span class="aud-class">representation</span></div><dl><dt>The paper</dt><dd>free exit at the peacetime tax</dd><dt>The formalisation</dt><dd>free exit at some tax <code>τ₀ ∈ [0,1)</code>: the proofs use it only through <code>N ≤ (1−ρ)P</code> (RES-15); where the elite share varies (Proposition 4, <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a>, STEP-20) as <code>ν ≤ 1−ρ</code>, which is free exit at a zero tax</dd></dl></div></div><details class="support"><summary>Supporting declarations (2)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.τlow_eq_of</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L560-L575" title="The source, lines 560–575">DemOlig/Contest/OligOligCompStat.lean:560</a></div><pre class="lean"><code>theorem <span data-d="832">τlow_eq_of</span> (hPOP : <span data-d="218">p.POP</span>) {N P δ τ₀ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>) (hτ₀ : τ₀ ∈ <span data-d="224">Ico</span> 0 1)
+    (hA5 : <span data-d="193">p.wage</span> τ₀ N P ≤ <span data-d="38">p.barrierProfit</span> τ₀ N P)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ)).<span data-d="588">Peace</span>) :
+    <span data-d="100">p.τlow</span> N P δ ∈ <span data-d="355">Ioc</span> 0 δ ∧
+      {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧
+          (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ)).<span data-d="595">MutuallyDeterring</span> fun _ ↦ τ} =
+        <span data-d="257">Icc</span> (<span data-d="100">p.τlow</span> N P δ) δ ∧
+      <span data-d="91">p.σ</span> δ (<span data-d="100">p.τlow</span> N P δ) = <span data-d="94">p.σstar</span> (<span data-d="89">p.ω</span> (N / P)) (<span data-d="90">p.lam</span> (N / P)) (<span data-d="100">p.τlow</span> N P δ)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="832">τlow_eq_of</span> (hPOP : <span data-d="218">p.POP</span>) {N P δ τ₀ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>) (hτ₀ : τ₀ ∈ <span data-d="224">Ico</span> 0 1)
+    (hA5 : <span data-d="193">p.wage</span> τ₀ N P ≤ <span data-d="38">p.barrierProfit</span> τ₀ N P)
+    (hpeace : (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ)).<span data-d="588">Peace</span>) :
+    <span data-d="100">p.τlow</span> N P δ ∈ <span data-d="355">Ioc</span> 0 δ ∧
+      {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧
+          (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ)).<span data-d="595">MutuallyDeterring</span> fun _ ↦ τ} =
+        <span data-d="257">Icc</span> (<span data-d="100">p.τlow</span> N P δ) δ ∧
+      <span data-d="91">p.σ</span> δ (<span data-d="100">p.τlow</span> N P δ) = <span data-d="94">p.σstar</span> (<span data-d="89">p.ω</span> (N / P)) (<span data-d="90">p.lam</span> (N / P)) (<span data-d="100">p.τlow</span> N P δ) := by
+  obtain ⟨τl, hτl, hS, hσl, -⟩ :=
+    (<span data-d="735">p.symmetric_peace_condition</span> hPOP hN hNP hδ hδs hτ₀ hA5).2 hpeace
+  have hleast := (<span data-d="737">p.τlow_spec</span> hPOP hN hNP hδ hδs hτ₀ hA5 hpeace).1
+  rw [hS] at hleast
+  have h : <span data-d="100">p.τlow</span> N P δ = τl := hleast.unique (<span data-d="468">isLeast_Icc</span> hτl.2)
+  rw [h]
+  exact ⟨hτl, hS, hσl⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.common_deterring_of</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L579-L585" title="The source, lines 579–585">DemOlig/Contest/OligOligCompStat.lean:579</a></div><pre class="lean"><code>theorem <span data-d="833">common_deterring_of</span> {N P δ τ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hτ : τ ∈ <span data-d="257">Icc</span> 0 δ) (hl : <span data-d="90">p.lam</span> (N / P) &lt; <span data-d="203">p.π</span> τ)
+    (hσ : <span data-d="94">p.σstar</span> (<span data-d="89">p.ω</span> (N / P)) (<span data-d="90">p.lam</span> (N / P)) τ ≤ <span data-d="91">p.σ</span> δ τ) :
+    τ ∈ {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ)).<span data-d="595">MutuallyDeterring</span> fun _ ↦ τ}</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="833">common_deterring_of</span> {N P δ τ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hτ : τ ∈ <span data-d="257">Icc</span> 0 δ) (hl : <span data-d="90">p.lam</span> (N / P) &lt; <span data-d="203">p.π</span> τ)
+    (hσ : <span data-d="94">p.σstar</span> (<span data-d="89">p.ω</span> (N / P)) (<span data-d="90">p.lam</span> (N / P)) τ ≤ <span data-d="91">p.σ</span> δ τ) :
+    τ ∈ {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧
+      (<span data-d="84">p.contest</span> (<span data-d="734">identicalOligarchies</span> N P δ)).<span data-d="595">MutuallyDeterring</span> fun _ ↦ τ} := by
+  have hc : ∀ k, (fun _ : <span data-d="72">Fin</span> 2 ↦ τ) k ∈ <span data-d="257">Icc</span> 0 δ := fun _ ↦ hτ
+  exact ⟨hτ, hc, fun i ↦ (<span data-d="757">p.deterred_identical_iff_σstar</span> hN hNP hδ hc i).2 ⟨hl, hσ⟩⟩</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-oo_asym.html#step:prop:symmetric_peace:statics" title="The slack in breadth, capacity and technology">STEP-11 <span>symmetric_peace, part 2, step 1</span></a><a class="chip" href="appendix-symmetric_peace.html#step:prop:symmetric_peace:taxes" title="Armed peace: condition and armament">STEP-09 <span>sym. peace, parts 1-2</span></a><a class="chip" href="dep_graph.html#RES-23" title="Deterrence by the critical share">RES-23 <span>sigma &gt;= sigma*</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="appendix-strength.html#step:lem:strength_tax:peak" title="Strength is single-peaked in the tax">RES-08 <span>single peak</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-symmetric_peace.html#prop:symmetric_peace" title="Armed peace between oligarchies">RES-29 <span>prop:symmetric_peace</span></a><a class="chip" href="appendix-dyads_compared.html#step:prop:od_vs_oo:decisive" title="The decisive tax">STEP-27 <span>od_vs_oo, step 3</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a><a class="chip assumption" href="trust.html#A3">A3 <span>Capacity below the strength-maximising tax</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a><a class="chip assumption" href="trust.html#A5">A5 <span>Free exit</span></a><a class="chip assumption" href="trust.html#A8">A8 <span>Identical oligarchies</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-48">STEP-48 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>Peace carries over as the slack falls in <span class="math inline">\nu</span> and <span class="math inline">\delta</span> (Step <a class="xref" href="appendix-oo_asym.html#step:prop:symmetric_peace:statics">1</a>). At peace <span class="math inline">\underline\tau</span> is the root of <span class="math inline">\ln\sigma-\ln\sigma^*\text{,}</span> which is strictly increasing on the relevant range by Lemma <a class="xref" href="appendix-symmetric_peace.html#lem:symmetric2">B.8</a>, so it suffices that the difference falls strictly at every tax. A broader elite raises <span class="math inline">\sigma^*</span> strictly, which increases strictly in <span class="math inline">\omega</span> and <span class="math inline">\lambda\text{,}</span> and leaves <span class="math inline">\sigma</span> unchanged. A larger capacity in <span class="math inline">(0,\tau^s]</span> leaves <span class="math inline">\sigma^*</span> unchanged and lowers <span class="math inline">\sigma(\tau)=s(\tau,N)/s(\delta,N)</span> strictly, since the full strength <span class="math inline">s(\delta,N)</span> rises strictly in <span class="math inline">\delta</span> on <span class="math inline">[0,\tau^s]</span> (Lemma <a class="xref" href="appendix-strength.html#lem:strength_tax">B.4</a>).</p>
+</div>
+</div>
+<p> ◻</p>
+</div>
+</div>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(2)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-8"><span class="math inline">s(\tau,N)\text{,}</span> <span class="math inline">\nu^s</span></a></td><td>military strength; strength-maximising share <span class="math inline">\gamma(1-\rho)</span></td></tr><tr><td><a href="appendix-notation.html#notation-15"><span class="math inline">\pi(\tau)</span></a></td><td>elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof of Proposition <a class="xref" href="appendix-symmetric_peace.html#prop:symmetric_peace">3</a>, part 3.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> Relative to its peace income a broader elite has more to win and less to lose, and up to <span class="math inline">\nu^s</span> it is also the stronger side, which lowers the army it faces relative to its own. Its condition is therefore the harder one to meet, and it tightens as the elite broadens.</p>
+</div>
+<div class="step">
+<div class="claim" id="step:prop:symmetric_peace:broader"><p><a class="head" href="#step:prop:symmetric_peace:broader">Step 1</a> (the broader elite). <em>At every common peace income, if the broader elite is deterred by the narrower one’s full army, the narrower elite is deterred by the broader one’s. As the broader elite’s share rises, the left-hand side of its condition rises strictly and the ratio of full strengths on its right-hand side falls strictly.</em></p>
+</div><details class="lean" id="lean-STEP-12"><summary><span class="tag ok">Lean</span><span class="sum-names">prop_symmetric_peace_step3</span><span class="sum-status">STEP-12 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.prop_symmetric_peace_step3</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L754-L879" title="The source, lines 754–879">DemOlig/Contest/OligOligCompStat.lean:754</a></div><pre class="lean"><code>theorem <span data-d="742">prop_symmetric_peace_step3</span> (hPOP : <span data-d="218">p.POP</span>) {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ x : <span data-d="41">ℝ</span>} (hP : 0 &lt; P 0)
+    (hPP : P 0 = P 1) (hN₀ : 0 &lt; N 0) (hν : N 0 / P 0 &lt; N 1 / P 1) (hν₂ : N 1 / P 1 ≤ <span data-d="195">p.νbar</span>)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hx : x ∈ <span data-d="355">Ioc</span> 0 1) :
+    (<span data-d="112">p.BracketCond</span> δ N P 1 x → <span data-d="112">p.BracketCond</span> δ N P 0 x) ∧
+    <span data-d="248">StrictMonoOn</span> (fun M ↦ (<span data-d="104">p.ωAsym</span> ![N 0, M] P 1 - x) / (x - <span data-d="105">p.lamAsym</span> ![N 0, M] P 1))
+      {M | M / P 1 ∈ <span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span> ∧ <span data-d="105">p.lamAsym</span> ![N 0, M] P 1 &lt; x} ∧
+    <span data-d="223">StrictAntiOn</span> (fun M ↦ <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) / <span data-d="201">p.oligFullStrength</span> δ M (P 1))
+      (<span data-d="355">Ioc</span> 0 (<span data-d="195">p.νbar</span> * P 1))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="742">prop_symmetric_peace_step3</span> (hPOP : <span data-d="218">p.POP</span>) {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ x : <span data-d="41">ℝ</span>} (hP : 0 &lt; P 0)
+    (hPP : P 0 = P 1) (hN₀ : 0 &lt; N 0) (hν : N 0 / P 0 &lt; N 1 / P 1) (hν₂ : N 1 / P 1 ≤ <span data-d="195">p.νbar</span>)
+    (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hx : x ∈ <span data-d="355">Ioc</span> 0 1) :
+    (<span data-d="112">p.BracketCond</span> δ N P 1 x → <span data-d="112">p.BracketCond</span> δ N P 0 x) ∧
+    <span data-d="248">StrictMonoOn</span> (fun M ↦ (<span data-d="104">p.ωAsym</span> ![N 0, M] P 1 - x) / (x - <span data-d="105">p.lamAsym</span> ![N 0, M] P 1))
+      {M | M / P 1 ∈ <span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span> ∧ <span data-d="105">p.lamAsym</span> ![N 0, M] P 1 &lt; x} ∧
+    <span data-d="223">StrictAntiOn</span> (fun M ↦ <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) / <span data-d="201">p.oligFullStrength</span> δ M (P 1))
+      (<span data-d="355">Ioc</span> 0 (<span data-d="195">p.νbar</span> * P 1)) := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hρ1 : 0 &lt; 1 - <span data-d="171">p.ρ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>
+  obtain ⟨hb0, hb1⟩ := <span data-d="308">p.νbar_mem</span>
+  have hb1&#x27; : <span data-d="195">p.νbar</span> &lt; 1 := by linarith
+  have hP1 : 0 &lt; P 1 := hPP ▸ hP
+  have hν₀ : 0 &lt; N 0 / P 0 := <span data-d="233">div_pos</span> hN₀ hP
+  have hν₁1 : N 1 / P 1 &lt; 1 := hν₂.trans_lt hb1&#x27;
+  have hν₀1 : N 0 / P 0 &lt; 1 := hν.trans hν₁1
+  have hN₁ : 0 &lt; N 1 := by
+    have := hν₀.trans hν; rwa [<span data-d="575">div_pos_iff_of_pos_right</span> hP1] at this
+  have hNP : ∀ k, N k &lt; P k := by
+    intro k; fin_cases k
+    · exact (<span data-d="247">div_lt_one</span> hP).1 hν₀1
+    · exact (<span data-d="247">div_lt_one</span> hP1).1 hν₁1
+  have hNk : ∀ k, 0 &lt; N k := by intro k; fin_cases k; exacts [hN₀, hN₁]
+  have hr0 : (0 : <span data-d="72">Fin</span> 2).<span data-d="76">rev</span> = 1 := <span data-d="245">rfl</span>
+  have hr1 : (1 : <span data-d="72">Fin</span> 2).<span data-d="76">rev</span> = 0 := <span data-d="245">rfl</span>
+  have hspos : ∀ y ∈ <span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span>, 0 &lt; <span data-d="805">p.strengthProfile</span> y := fun y hy ↦ by
+    have : 0 &lt; 1 - y := by linarith [hy.2]
+    have := hy.1
+    rw [<span data-d="805">strengthProfile</span>]; positivity
+  have hx1 := hx.2
+  refine ⟨fun ⟨hl1, hC1⟩ ↦ ?_, ?_, ?_⟩
+  · obtain ⟨-, hω0, -, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hNk hNP hδ 0
+    obtain ⟨hs0, hκ⟩ := <span data-d="823">p.oligFullStrength_eq_profile</span> hδ hN₀ (hNP 0)
+    obtain ⟨hs1, -⟩ := <span data-d="823">p.oligFullStrength_eq_profile</span> hδ hN₁ (hNP 1)
+    -- `ω₀ &lt; ω₁`
+    have hωlt : <span data-d="104">p.ωAsym</span> N P 0 &lt; <span data-d="104">p.ωAsym</span> N P 1 := by
+      simp only [<span data-d="104">ωAsym</span>, hr0, hr1]
+      have h0 : 0 &lt; 1 - N 0 / P 0 := by linarith
+      have h1 : 0 &lt; 1 - N 1 / P 1 := by linarith
+      refine <span data-d="228">Real.rpow_lt_rpow</span> (by positivity) ?_ hρ
+      have e0 : P 1 / (P 0 * (1 - N 0 / P 0)) = 1 / (1 - N 0 / P 0) := by
+        rw [← hPP]; field_simp
+      have e1 : P 0 / (P 1 * (1 - N 1 / P 1)) = 1 / (1 - N 1 / P 1) := by
+        rw [hPP]; field_simp
+      rw [e0, e1]
+      have : 1 - N 1 / P 1 &lt; 1 - N 0 / P 0 := by linarith
+      gcongr
+    -- `λ₀ &lt; λ₁` (POP: `ρ &gt; 1/2`)
+    have hllt : <span data-d="105">p.lamAsym</span> N P 0 &lt; <span data-d="105">p.lamAsym</span> N P 1 := by
+      simp only [<span data-d="105">lamAsym</span>, hr0, hr1]
+      rw [<span data-d="824">rival_share_eq</span> hP1 hPP, <span data-d="824">rival_share_eq</span> hP hPP.symm, <span data-d="292">mul_assoc</span>, <span data-d="292">mul_assoc</span>]
+      exact <span data-d="513">mul_lt_mul_of_pos_left</span> (<span data-d="825">lam_cross_aux</span> (by unfold <span data-d="218">POP</span> at hPOP; linarith) hν₀ hν hν₁1)
+        (<span data-d="233">div_pos</span> hρ hρ1)
+    -- `s̄₀ &lt; s̄₁`
+    have hslt : <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) &lt; <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) := by
+      have hP01 : <span data-d="803">p.κδ</span> δ * P 1 = <span data-d="803">p.κδ</span> δ * P 0 := by rw [hPP]
+      rw [hs0, hs1, hP01]
+      exact <span data-d="513">mul_lt_mul_of_pos_left</span> (<span data-d="826">p.strengthProfile_strictMonoOn</span> ⟨hν₀, (hν.trans_le hν₂).le⟩
+        ⟨hν₀.trans hν, hν₂⟩ hν) (by positivity)
+    have hs0pos : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) := <span data-d="546">p.barrierStrength_pos</span> hδ hN₀ (hNP 0)
+    simp only [<span data-d="112">BracketCond</span>, hr0, hr1] at hC1 ⊢
+    refine ⟨hllt.trans hl1, ?_⟩
+    have hd0 : 0 &lt; x - <span data-d="105">p.lamAsym</span> N P 0 := by linarith
+    have hd1 : 0 &lt; x - <span data-d="105">p.lamAsym</span> N P 1 := by linarith
+    have hf : (<span data-d="104">p.ωAsym</span> N P 0 - x) / (x - <span data-d="105">p.lamAsym</span> N P 0) ≤
+        (<span data-d="104">p.ωAsym</span> N P 1 - x) / (x - <span data-d="105">p.lamAsym</span> N P 1) := by
+      rw [<span data-d="520">div_le_div_iff₀</span> hd0 hd1]
+      have e1 := <span data-d="333">mul_le_mul_of_nonneg_right</span> (by linarith : <span data-d="104">p.ωAsym</span> N P 0 - x ≤
+        <span data-d="104">p.ωAsym</span> N P 1 - x) hd1.le
+      have e2 := <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith : x - <span data-d="105">p.lamAsym</span> N P 1 ≤
+        x - <span data-d="105">p.lamAsym</span> N P 0) (by linarith : (0 : <span data-d="41">ℝ</span>) ≤ <span data-d="104">p.ωAsym</span> N P 1 - x)
+      linarith
+    have hss : <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) / <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) ≤
+        <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) / <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) := by
+      rw [<span data-d="520">div_le_div_iff₀</span> (hs0pos.trans hslt) hs0pos]
+      exact <span data-d="827">mul_self_le_mul_self</span> hs0pos.le hslt.le
+    linarith
+  · rintro a ⟨ha, hal⟩ b ⟨hb, hbl⟩ hab
+    have hpa : 0 &lt; a := by have := ha.1; rwa [<span data-d="575">div_pos_iff_of_pos_right</span> hP1] at this
+    have ha1 : a / P 1 &lt; 1 := ha.2.trans_lt hb1&#x27;
+    have hb1 : b / P 1 &lt; 1 := hb.2.trans_lt hb1&#x27;
+    have hNa : ∀ k, 0 &lt; (![N 0, a] : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) k := by
+      intro k; fin_cases k; exacts [hN₀, hpa]
+    have hNPa : ∀ k, (![N 0, a] : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) k &lt; P k := by
+      intro k; fin_cases k
+      · exact hNP 0
+      · exact (<span data-d="247">div_lt_one</span> hP1).1 ha1
+    obtain ⟨-, hωa, -, -, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hNa hNPa hδ 1
+    have hab&#x27; : a / P 1 &lt; b / P 1 := <span data-d="277">div_lt_div_of_pos_right</span> hab hP1
+    have h1a : 0 &lt; 1 - a / P 1 := by linarith
+    have h1b : 0 &lt; 1 - b / P 1 := by linarith
+    have hωlt : <span data-d="104">p.ωAsym</span> ![N 0, a] P 1 &lt; <span data-d="104">p.ωAsym</span> ![N 0, b] P 1 := by
+      simp only [<span data-d="104">ωAsym</span>, hr1, <span data-d="828">Matrix.cons_val_one</span>, <span data-d="829">Matrix.cons_val_zero</span>]
+      refine <span data-d="228">Real.rpow_lt_rpow</span> (by positivity) ?_ hρ
+      gcongr
+    have hlle : <span data-d="105">p.lamAsym</span> ![N 0, a] P 1 ≤ <span data-d="105">p.lamAsym</span> ![N 0, b] P 1 := by
+      simp only [<span data-d="105">lamAsym</span>, hr1, <span data-d="828">Matrix.cons_val_one</span>, <span data-d="829">Matrix.cons_val_zero</span>]
+      have hν0&#x27; : 0 &lt; 1 - N 0 / P 0 := by linarith
+      refine <span data-d="221">mul_le_mul_of_nonneg_left</span> (<span data-d="281">Real.rpow_le_rpow</span> (by positivity) ?_ hρ.le)
+        (by positivity)
+      rw [<span data-d="520">div_le_div_iff₀</span> h1a h1b]
+      nlinarith
+    simp only
+    have hda : 0 &lt; x - <span data-d="105">p.lamAsym</span> ![N 0, a] P 1 := by linarith
+    have hdb : 0 &lt; x - <span data-d="105">p.lamAsym</span> ![N 0, b] P 1 := by linarith
+    rw [<span data-d="509">div_lt_div_iff₀</span> hda hdb]
+    have e1 := <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith : x - <span data-d="105">p.lamAsym</span> ![N 0, b] P 1 ≤
+      x - <span data-d="105">p.lamAsym</span> ![N 0, a] P 1) (by linarith : (0 : <span data-d="41">ℝ</span>) ≤ <span data-d="104">p.ωAsym</span> ![N 0, a] P 1 - x)
+    have e2 := <span data-d="504">mul_lt_mul_of_pos_right</span> (by linarith : <span data-d="104">p.ωAsym</span> ![N 0, a] P 1 - x &lt;
+      <span data-d="104">p.ωAsym</span> ![N 0, b] P 1 - x) hda
+    linarith
+  · intro a ha b hb hab
+    have hs0pos : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) := <span data-d="546">p.barrierStrength_pos</span> hδ hN₀ (hNP 0)
+    have hbP : b &lt; P 1 := hb.2.trans_lt (by nlinarith)
+    have haP : a &lt; P 1 := hab.trans hbP
+    obtain ⟨ea, hκ⟩ := <span data-d="823">p.oligFullStrength_eq_profile</span> hδ ha.1 haP
+    obtain ⟨eb, -⟩ := <span data-d="823">p.oligFullStrength_eq_profile</span> hδ hb.1 hbP
+    have hmem : ∀ y ∈ <span data-d="355">Ioc</span> 0 (<span data-d="195">p.νbar</span> * P 1), y / P 1 ∈ <span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span> := fun y hy ↦
+      ⟨<span data-d="233">div_pos</span> hy.1 hP1, (<span data-d="299">div_le_iff₀</span> hP1).2 hy.2⟩
+    have hsa : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ a (P 1) := by
+      rw [ea]; have := hspos _ (hmem a ha); positivity
+    simp only
+    refine <span data-d="475">div_lt_div_of_pos_left</span> hs0pos hsa ?_
+    rw [ea, eb]
+    exact <span data-d="513">mul_lt_mul_of_pos_left</span> (<span data-d="826">p.strengthProfile_strictMonoOn</span> (hmem a ha) (hmem b hb)
+      (<span data-d="277">div_lt_div_of_pos_right</span> hab hP1)) (by positivity)</code></pre></details></div><div class="remark"><div class="remark-text"><p>The proof of part 3. <code class="lean-inline"><span data-d="112">p.BracketCond</span> δ N P i x</code> is the condition of nation <span class="math inline">i</span> “facing the other’s full army at the peace income <span class="math inline">x</span>”: <span class="math inline">\lambda_i&lt;x</span> and <span class="math inline">(\omega_i-x)/(x-\lambda_i)\le\bar s_j/\bar s_i\text{.}</span> In the statement the broader elite is nation <code class="lean-inline">1</code>; <code class="lean-inline">![N 0, M]</code> is the pair of firm numbers with that of nation <code class="lean-inline">1</code> replaced by <span class="math inline">M\text{.}</span> The three conjuncts: the broader elite’s condition implies the narrower one’s; as its firm number rises, the left side of its condition rises strictly; and the ratio of full strengths on its right side falls strictly. Equal populations and (POP) enter only the first conjunct. Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (5)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.BracketCond</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L675-L678" title="The source, lines 675–678">DemOlig/Contest/OligOligCompStat.lean:675</a></div><pre class="lean"><code>def <span data-d="112">BracketCond</span> (δ : <span data-d="41">ℝ</span>) (N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>) (i : <span data-d="72">Fin</span> 2) (x : <span data-d="41">ℝ</span>) : Prop :=
+  <span data-d="105">p.lamAsym</span> N P i &lt; x ∧
+    (<span data-d="104">p.ωAsym</span> N P i - x) / (x - <span data-d="105">p.lamAsym</span> N P i) ≤
+      <span data-d="201">p.oligFullStrength</span> δ (N <span data-d="76">i.rev</span>) (P <span data-d="76">i.rev</span>) / <span data-d="201">p.oligFullStrength</span> δ (N i) (P i)</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.strengthProfile_strictMonoOn</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L682-L699" title="The source, lines 682–699">DemOlig/Contest/OligOligCompStat.lean:682</a></div><pre class="lean"><code>theorem <span data-d="826">strengthProfile_strictMonoOn</span> : <span data-d="248">StrictMonoOn</span> <span data-d="805">p.strengthProfile</span> (<span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span>)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="826">strengthProfile_strictMonoOn</span> : <span data-d="248">StrictMonoOn</span> <span data-d="805">p.strengthProfile</span> (<span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span>) := by
+  obtain ⟨hb0, hb1⟩ := <span data-d="308">p.νbar_mem</span>
+  have hb1&#x27; : <span data-d="195">p.νbar</span> &lt; 1 := by linarith [<span data-d="1">p.ρ_pos</span>]
+  have hpos : ∀ y ∈ <span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span>, 0 &lt; <span data-d="805">p.strengthProfile</span> y := fun y hy ↦ by
+    have : 0 &lt; 1 - y := by linarith [hy.2]
+    have := hy.1
+    rw [<span data-d="805">strengthProfile</span>]; positivity
+  -- `ln(ν^(ν^s) (1−ν)^(1−ν^s)) = ν^s ln ν^s + (1−ν^s) ln(1−ν^s) − Λ(ν)`
+  have e : ∀ y ∈ <span data-d="355">Ioc</span> 0 <span data-d="195">p.νbar</span>, <span data-d="37">Real.log</span> (<span data-d="805">p.strengthProfile</span> y) =
+      <span data-d="195">p.νbar</span> * <span data-d="37">Real.log</span> <span data-d="195">p.νbar</span> + (1 - <span data-d="195">p.νbar</span>) * <span data-d="37">Real.log</span> (1 - <span data-d="195">p.νbar</span>) - <span data-d="59">p.Λ</span> y := fun y hy ↦ by
+    have hy1 : 0 &lt; 1 - y := by linarith [hy.2]
+    rw [<span data-d="805">strengthProfile</span>, Λ, <span data-d="242">Real.log_mul</span> (<span data-d="243">Real.rpow_pos_of_pos</span> hy.1 _).ne&#x27;
+      (<span data-d="243">Real.rpow_pos_of_pos</span> hy1 _).ne&#x27;, <span data-d="244">Real.log_rpow</span> hy.1, <span data-d="244">Real.log_rpow</span> hy1,
+      <span data-d="336">Real.log_div</span> (by linarith) hy1.ne&#x27;, <span data-d="336">Real.log_div</span> hb0.ne&#x27; hy.1.ne&#x27;]
+    ring
+  intro a ha b hb hab
+  rw [← <span data-d="252">Real.log_lt_log_iff</span> (hpos a ha) (hpos b hb), e a ha, e b hb]
+  linarith [<span data-d="507">p.prop_strength_part2</span>.1 ha hb hab]</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.oligFullStrength_eq_profile</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L703-L707" title="The source, lines 703–707">DemOlig/Contest/OligOligCompStat.lean:703</a></div><pre class="lean"><code>theorem <span data-d="823">oligFullStrength_eq_profile</span> {δ N P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="201">p.oligFullStrength</span> δ N P = <span data-d="803">p.κδ</span> δ * P * <span data-d="805">p.strengthProfile</span> (N / P) ∧ 0 &lt; <span data-d="803">p.κδ</span> δ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="823">oligFullStrength_eq_profile</span> {δ N P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="201">p.oligFullStrength</span> δ N P = <span data-d="803">p.κδ</span> δ * P * <span data-d="805">p.strengthProfile</span> (N / P) ∧ 0 &lt; <span data-d="803">p.κδ</span> δ := by
+  obtain ⟨-, -, -, -, h, hκ⟩ := <span data-d="106">p.asym_payoffs_eq</span> (N := fun _ ↦ N) (P := fun _ ↦ P)
+    (fun _ ↦ hN) (fun _ ↦ hNP) hδ 0
+  exact ⟨h, hκ⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lam_cross_aux</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L712-L741" title="The source, lines 712–741">DemOlig/Contest/OligOligCompStat.lean:712</a></div><pre class="lean"><code>theorem <span data-d="825">lam_cross_aux</span> {ρ u v : <span data-d="41">ℝ</span>} (hρ : 1 / 2 &lt; ρ) (hu : 0 &lt; u) (huv : u &lt; v) (hv : v &lt; 1) :
+    (v / (2 - v)) ^ (1 - ρ) * (u / (1 - u)) ^ ρ &lt; (u / (2 - u)) ^ (1 - ρ) * (v / (1 - v)) ^ ρ</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="825">lam_cross_aux</span> {ρ u v : <span data-d="41">ℝ</span>} (hρ : 1 / 2 &lt; ρ) (hu : 0 &lt; u) (huv : u &lt; v) (hv : v &lt; 1) :
+    (v / (2 - v)) ^ (1 - ρ) * (u / (1 - u)) ^ ρ &lt; (u / (2 - u)) ^ (1 - ρ) * (v / (1 - v)) ^ ρ := by
+  have h2u : 0 &lt; 2 - u := by linarith
+  have h2v : 0 &lt; 2 - v := by linarith
+  have h1u : 0 &lt; 1 - u := by linarith
+  have h1v : 0 &lt; 1 - v := by linarith
+  have hA0 : 0 &lt; u / (2 - u) := <span data-d="233">div_pos</span> hu h2u
+  have hB0 : 0 &lt; u / (1 - u) := <span data-d="233">div_pos</span> hu h1u
+  obtain ⟨r, hr⟩ : ∃ r, r = v / (2 - v) / (u / (2 - u)) := ⟨_, <span data-d="245">rfl</span>⟩
+  have hr1 : 1 &lt; r := by
+    rw [hr, <span data-d="527">one_lt_div</span> hA0, <span data-d="509">div_lt_div_iff₀</span> h2u h2v]; nlinarith
+  have hra : v / (2 - v) = r * (u / (2 - u)) := by rw [hr, <span data-d="730">div_mul_cancel₀</span> _ hA0.ne&#x27;]
+  have hrb : r * (u / (1 - u)) ≤ v / (1 - v) := by
+    have e : v / (2 - v) / (u / (2 - u)) * (u / (1 - u)) =
+        v * (2 - u) / ((2 - v) * (1 - u)) := by
+      field_simp
+    rw [hr, e, <span data-d="520">div_le_div_iff₀</span> (<span data-d="230">mul_pos</span> h2v h1u) h1v]
+    nlinarith [<span data-d="230">mul_pos</span> (hu.trans huv) (<span data-d="237">sub_pos</span>.2 huv)]
+  have hrρ : r ^ (1 - ρ) &lt; r ^ ρ := <span data-d="830">Real.rpow_lt_rpow_of_exponent_lt</span> hr1 (by linarith)
+  have hb : r ^ ρ * (u / (1 - u)) ^ ρ ≤ (v / (1 - v)) ^ ρ := by
+    rw [← <span data-d="765">Real.mul_rpow</span> (by linarith) hB0.le]
+    exact <span data-d="281">Real.rpow_le_rpow</span> (by positivity) hrb (by linarith)
+  rw [hra, <span data-d="765">Real.mul_rpow</span> (by linarith) hA0.le]
+  have hA : 0 &lt; (u / (2 - u)) ^ (1 - ρ) := <span data-d="243">Real.rpow_pos_of_pos</span> hA0 _
+  have hB : 0 &lt; (u / (1 - u)) ^ ρ := <span data-d="243">Real.rpow_pos_of_pos</span> hB0 _
+  calc r ^ (1 - ρ) * (u / (2 - u)) ^ (1 - ρ) * (u / (1 - u)) ^ ρ
+      &lt; r ^ ρ * (u / (2 - u)) ^ (1 - ρ) * (u / (1 - u)) ^ ρ :=
+        <span data-d="504">mul_lt_mul_of_pos_right</span> (<span data-d="504">mul_lt_mul_of_pos_right</span> hrρ hA) hB
+    _ = (u / (2 - u)) ^ (1 - ρ) * (r ^ ρ * (u / (1 - u)) ^ ρ) := by ring
+    _ ≤ (u / (2 - u)) ^ (1 - ρ) * (v / (1 - v)) ^ ρ := <span data-d="221">mul_le_mul_of_nonneg_left</span> hb hA.le</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.rival_share_eq</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L745-L748" title="The source, lines 745–748">DemOlig/Contest/OligOligCompStat.lean:745</a></div><pre class="lean"><code>theorem <span data-d="824">rival_share_eq</span> {M Q Q&#x27; : <span data-d="41">ℝ</span>} (hQ : 0 &lt; Q) (hQQ : Q&#x27; = Q) :
+    M / Q * Q / (Q&#x27; + Q * (1 - M / Q)) = M / Q / (2 - M / Q)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="824">rival_share_eq</span> {M Q Q&#x27; : <span data-d="41">ℝ</span>} (hQ : 0 &lt; Q) (hQQ : Q&#x27; = Q) :
+    M / Q * Q / (Q&#x27; + Q * (1 - M / Q)) = M / Q / (2 - M / Q) := by
+  rw [hQQ, <span data-d="730">div_mul_cancel₀</span> _ hQ.ne&#x27;, show Q + Q * (1 - M / Q) = Q * (2 - M / Q) by ring,
+    <span data-d="831">div_mul_eq_div_div</span>]</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-oo_asym.html#eq:asym-deterrence" title="Oligarchies of different size and breadth">RES-31 <span>asymmetric setup</span></a><a class="chip" href="dep_graph.html#RES-06" title="Strength in the elite share and the tax">RES-06 <span>strength scale</span></a><a class="chip" href="appendix-strength.html#prop:strength" title="Strength">RES-17 <span>prop:strength</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-symmetric_peace.html#prop:symmetric_peace" title="Armed peace between oligarchies">RES-29 <span>prop:symmetric_peace</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A2">A2 <span>(POP)</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-12">STEP-12 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>Fix a common peace income <span class="math inline">\pi\in(0,1]\text{.}</span> Facing its rival’s full army, nation <span class="math inline">i</span> is deterred if and only if <span class="math inline">\lambda_i&lt;\pi</span> and <span class="math inline">\frac{\omega_i-\pi}{\pi-\lambda_i}\leq\frac{\bar s_j}{\bar s_i}\text{;}</span> this is (<a class="xref" href="appendix-oo_asym.html#eq:asym-necessary" data-eq="eq:asym-necessary">B.18</a>) for <span class="math inline">\pi=1</span> and (<a class="xref" href="appendix-oo_asym.html#eq:asym-sufficient" data-eq="eq:asym-sufficient">B.19</a>) for <span class="math inline">\pi=\pi(\delta)\text{.}</span> The left-hand side increases in <span class="math inline">\omega_i</span> and <span class="math inline">\lambda_i</span> wherever <span class="math inline">\lambda_i&lt;\pi\text{.}</span></p>
+<p><em>The two conditions compared.</em> With equal populations, <span class="math inline">P_1=P_2=1\text{,}</span> the war payoffs and the full strength are all larger for the broader elite. First, <span class="math inline">\omega_i=\big[\frac{2-\nu_i}{1-\nu_i}\big]^{\rho}</span> increases in <span class="math inline">\nu_i\text{,}</span> so <span class="math inline">\omega_2&gt;\omega_1\text{.}</span> Second, <span class="math display">\begin{equation*}
+        \frac{\lambda_2}{\lambda_1}
+        =\Big(\frac{\nu_2}{\nu_1}\Big)^{2\rho-1}
+         \Big[\frac{1-\nu_1}{1-\nu_2}\Big]^{\rho}\Big[\frac{2-\nu_2}{2-\nu_1}\Big]^{1-\rho}
+        \;\geq\;\Big(\frac{\nu_2}{\nu_1}\cdot\frac{2-\nu_1}{2-\nu_2}\Big)^{2\rho-1}&gt;1
+\end{equation*}</span> by <span class="math inline">\frac{1-\nu_1}{1-\nu_2}&gt;\frac{2-\nu_1}{2-\nu_2}&gt;1</span> and <span class="math inline">\rho&gt;\frac12\text{.}</span> Third, <span class="math inline">\bar s_i</span> increases in <span class="math inline">\nu_i</span> on <span class="math inline">(0,\nu^s]</span> by (<span class="xref ext" data-eq="eq:strength-scale">4</span>), so <span class="math inline">\bar s_2&gt;\bar s_1\text{.}</span> Now let nation <span class="math inline">2</span>’s condition hold. Then <span class="math inline">\lambda_1&lt;\lambda_2&lt;\pi\text{,}</span> and nation <span class="math inline">1</span>’s left-hand side is below nation <span class="math inline">2</span>’s, which is at most <span class="math inline">\frac{\bar s_1}{\bar s_2}&lt;1&lt;\frac{\bar s_2}{\bar s_1}\text{;}</span> this is nation <span class="math inline">1</span>’s condition.</p>
+<p><em>A broader elite <span class="math inline">2\text{.}</span></em> <span class="math inline">\omega_2</span> and <span class="math inline">\lambda_2\propto[\nu_2/(1-\nu_2)]^{\rho}</span> increase strictly in <span class="math inline">\nu_2\text{,}</span> and so does <span class="math inline">\bar s_2</span> on <span class="math inline">(0,\nu^s]\text{.}</span> This raises the left-hand side of nation <span class="math inline">2</span>’s condition and lowers its right-hand side.</p>
+</div>
+</div>
+<p> ◻</p>
+</div>
+</div>
+<div class="result lemma" id="lem:size"><p><a class="head" href="#lem:size">Lemma B.10</a> (Size between oligarchies). Let nation <span class="math inline">2</span> be the larger one, with any elite shares. Peace between the two oligarchies requires a state capacity of at most the order <span class="math inline">(P_2/P_1)^{-\rho}\text{,}</span> so that at every capacity <span class="math inline">\delta&gt;0</span> there is war once <span class="math inline">P_2/P_1</span> is large enough.</p>
+</div><details class="lean" id="lean-RES-32"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_size</span><span class="sum-status">RES-32 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_size</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L1159-L1185" title="The source, lines 1159–1185">DemOlig/Contest/OligOligCompStat.lean:1159</a></div><pre class="lean"><code>theorem <span data-d="786">lem_size</span> :
+    (∀ {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>}, (∀ k, 0 &lt; N k) → (∀ k, N k &lt; P k) → δ ∈ <span data-d="217">Ioo</span> 0 1 →
+      δ ≤ <span data-d="23">p.τs</span> → (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> →
+        δ ≤ <span data-d="114">p.sizeConstBar</span> / ((1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1)) ∧
+    ∀ δ ∈ <span data-d="355">Ioc</span> 0 <span data-d="23">p.τs</span>, ∃ r₀ : <span data-d="41">ℝ</span>, ∀ {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>}, (∀ k, 0 &lt; N k) → (∀ k, N k &lt; P k) →
+      r₀ &lt; P 1 / P 0 → ¬ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span></code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="786">lem_size</span> :
+    (∀ {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>}, (∀ k, 0 &lt; N k) → (∀ k, N k &lt; P k) → δ ∈ <span data-d="217">Ioo</span> 0 1 →
+      δ ≤ <span data-d="23">p.τs</span> → (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> →
+        δ ≤ <span data-d="114">p.sizeConstBar</span> / ((1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1)) ∧
+    ∀ δ ∈ <span data-d="355">Ioc</span> 0 <span data-d="23">p.τs</span>, ∃ r₀ : <span data-d="41">ℝ</span>, ∀ {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>}, (∀ k, 0 &lt; N k) → (∀ k, N k &lt; P k) →
+      r₀ &lt; P 1 / P 0 → ¬ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  refine ⟨fun {N P δ} hN hNP hδ hδs hp ↦ ?_, fun δ hδ ↦ ?_⟩
+  · obtain ⟨h1, h2, -⟩ := <span data-d="787">p.lem_size_step1</span> hN hNP hδ hδs
+    have hP0 : 0 &lt; P 0 := (hN 0).trans (hNP 0)
+    have hP1 : 0 &lt; P 1 := (hN 1).trans (hNP 1)
+    have hden : 0 &lt; (1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1 :=
+      <span data-d="237">sub_pos</span>.2 (<span data-d="788">Real.one_lt_rpow</span> (by have := <span data-d="233">div_pos</span> hP1 hP0; linarith) hρ)
+    exact (h1 hp).trans (<span data-d="282">div_le_div_of_nonneg_right</span> h2 hden.le)
+  · have hδ&#x27; : δ ∈ <span data-d="217">Ioo</span> 0 1 := ⟨hδ.1, hδ.2.trans_lt <span data-d="305">p.τs_spec</span>.1.2⟩
+    have hCb : 0 ≤ <span data-d="114">p.sizeConstBar</span> :=
+      (<span data-d="789">p.sizeConst_le</span> hδ&#x27; hδ.2).trans&#x27; (by
+        have := <span data-d="243">Real.rpow_pos_of_pos</span> (<span data-d="237">sub_pos</span>.2 hδ&#x27;.2) (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)))
+        have := <span data-d="226">p.one_sub_αη_pos</span>
+        rw [<span data-d="113">sizeConst</span>]
+        exact <span data-d="303">mul_nonneg</span> (by positivity) ((<span data-d="325">zero_le_one</span>).trans (<span data-d="368">le_max_left</span> _ _)))
+    have hK : 0 &lt; 1 + <span data-d="114">p.sizeConstBar</span> / δ := by have := <span data-d="317">div_nonneg</span> hCb hδ.1.le; linarith
+    refine ⟨(1 + <span data-d="114">p.sizeConstBar</span> / δ) ^ <span data-d="171">p.ρ</span>⁻¹ - 1, fun {N P} hN hNP hr ↦ ?_⟩
+    refine (<span data-d="787">p.lem_size_step1</span> hN hNP hδ&#x27; hδ.2).2.2 ?_
+    have hbase : (1 + <span data-d="114">p.sizeConstBar</span> / δ) ^ <span data-d="171">p.ρ</span>⁻¹ &lt; 1 + P 1 / P 0 := by linarith
+    have := <span data-d="228">Real.rpow_lt_rpow</span> (by positivity) hbase hρ
+    rwa [<span data-d="790">Real.rpow_inv_rpow</span> hK.le hρ.ne&#x27;] at this</code></pre></details></div><div class="remark"><div class="remark-text"><p>The two parts of the lemma; the order of the quantifiers in part 2, which makes the size ratio <span class="math inline">r_0</span> uniform in the firm numbers and populations, is discussed in <a class="reading-ref" href="reading.html#g:quantifiers">“Quantifier order”</a>. The ratio is <span class="math inline">r_0=(1+\bar C/\delta)^{1/\rho}-1\text{.}</span> Follows the paper directly.</p></div></div><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-oo_asym.html#step:lem:size:bound" title="Size bounds the peace">STEP-13 <span>lem:size</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A3">A3 <span>Capacity below the strength-maximising tax</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-32">RES-32 in the dependency graph</a></div></div></div></details>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(4)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-5"><span class="math inline">\tau\text{,}</span> <span class="math inline">\tau^R\text{,}</span> <span class="math inline">\tau^s</span></a></td><td>tax, revenue-maximising and strength-maximising tax</td></tr><tr><td><a href="appendix-notation.html#notation-6"><span class="math inline">\psi(\tau)</span></a></td><td>total labour share of output, <span class="math inline">(1-\alpha)\eta(1-\tau)+(1-\gamma)\tau</span></td></tr><tr><td><a href="appendix-notation.html#notation-15"><span class="math inline">\pi(\tau)</span></a></td><td>elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-17"><span class="math inline">\sigma(\tau)</span></a></td><td>peacetime share of full strength, <span class="math inline">s(\tau,N)/\bar s^O(N)</span></td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> The larger nation accepts only a small tax, since the army it meets is small next to its own, while the smaller nation needs a large army against it to protect a prize that grows with the larger population. A small tax can buy a large share of full strength only where capacity is low.</p>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:size:bound"><p><a class="head" href="#step:lem:size:bound">Step 1</a> (the capacity bound). <em>Peace requires <span class="math inline">\delta\leq C/\big((1+P_2)^{\rho}-1\big)\text{,}</span> with the factor <span class="math inline">C</span> below, which is bounded on <span class="math inline">[0,\tau^s]\text{;}</span> as <span class="math inline">(1+P_2)^{\rho}-1</span> grows like <span class="math inline">P_2^{\rho}\text{,}</span> this is the claim.</em></p>
+</div><details class="lean" id="lean-STEP-13"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_size_step1</span><span class="sum-status">STEP-13 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_size_step1</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L1046-L1152" title="The source, lines 1046–1152">DemOlig/Contest/OligOligCompStat.lean:1046</a></div><pre class="lean"><code>theorem <span data-d="787">lem_size_step1</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>) :
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> →
+      δ ≤ <span data-d="113">p.sizeConst</span> δ / ((1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1)) ∧
+    <span data-d="113">p.sizeConst</span> δ ≤ <span data-d="114">p.sizeConstBar</span> ∧
+    (1 + <span data-d="114">p.sizeConstBar</span> / δ &lt; (1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> → ¬ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span>)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="787">lem_size_step1</span> {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>} (hN : ∀ k, 0 &lt; N k)
+    (hNP : ∀ k, N k &lt; P k) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>) :
+    ((<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> →
+      δ ≤ <span data-d="113">p.sizeConst</span> δ / ((1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1)) ∧
+    <span data-d="113">p.sizeConst</span> δ ≤ <span data-d="114">p.sizeConstBar</span> ∧
+    (1 + <span data-d="114">p.sizeConstBar</span> / δ &lt; (1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> → ¬ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span>) := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have hP0 : 0 &lt; P 0 := (hN 0).trans (hNP 0)
+  have hP1 : 0 &lt; P 1 := (hN 1).trans (hNP 1)
+  have hr : 0 &lt; P 1 / P 0 := <span data-d="233">div_pos</span> hP1 hP0
+  have hden : 0 &lt; (1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1 :=
+    <span data-d="237">sub_pos</span>.2 (<span data-d="788">Real.one_lt_rpow</span> (by linarith) hρ)
+  have hr0 : (0 : <span data-d="72">Fin</span> 2).<span data-d="76">rev</span> = 1 := <span data-d="245">rfl</span>
+  have hr1 : (1 : <span data-d="72">Fin</span> 2).<span data-d="76">rev</span> = 0 := <span data-d="245">rfl</span>
+  -- the main bound: `(1+r)^ρ − 1 ≤ C/δ`
+  have hmain : (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> →
+      (1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1 ≤ <span data-d="113">p.sizeConst</span> δ / δ := by
+    rintro ⟨a, harms, hdet⟩
+    have ha : ∀ k, a k ∈ <span data-d="257">Icc</span> 0 δ := harms
+    obtain ⟨hiff0, hl0, -⟩ := <span data-d="796">p.deterred_asym_iff</span> hN hNP hδ ha 0
+    obtain ⟨hiff1, hl1, -⟩ := <span data-d="796">p.deterred_asym_iff</span> hN hNP hδ ha 1
+    obtain ⟨-, hω0, -, hlp0, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ 0
+    obtain ⟨-, hω1, -, hlp1, -, -⟩ := <span data-d="106">p.asym_payoffs_eq</span> hN hNP hδ 1
+    have D0 := hiff0.1 (hdet 0)
+    have D1 := hiff1.1 (hdet 1)
+    rw [hr0] at D0
+    rw [hr1] at D1
+    have hπl1 := hl1 (hdet 1)
+    have hs0 : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN 0) (hNP 0)
+    have hs1 : 0 &lt; <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) := <span data-d="546">p.barrierStrength_pos</span> hδ (hN 1) (hNP 1)
+    set s0 := <span data-d="201">p.oligFullStrength</span> δ (N 0) (P 0) with hs0def
+    set s1 := <span data-d="201">p.oligFullStrength</span> δ (N 1) (P 1) with hs1def
+    have ha1 : a 1 ∈ <span data-d="224">Ico</span> 0 1 := ⟨(ha 1).1, (ha 1).2.trans_lt hδ.2⟩
+    have hπ0 : <span data-d="203">p.π</span> (a 0) ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨(ha 0).1, (ha 0).2.trans hδ.2.le⟩
+    have hπ1 : <span data-d="203">p.π</span> (a 1) ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨ha1.1, ha1.2.le⟩
+    -- `σ(a₀) ∈ [0,1]` under A3
+    obtain ⟨-, hσm, -, hσδ, -⟩ := <span data-d="93">p.σ_props</span> hδ hδs
+    have hσ0le : <span data-d="91">p.σ</span> δ (a 0) ≤ 1 := by
+      rw [← hσδ]; exact hσm.monotoneOn (ha 0) ⟨hδ.1.le, <span data-d="254">le_rfl</span>⟩ (ha 0).2
+    have hσ0 := <span data-d="797">p.σ_nonneg</span> hδ (ha 0)
+    have hσ1 := <span data-d="797">p.σ_nonneg</span> hδ (ha 1)
+    -- nation 1: `π(a₁) ≥ s̄₁/(s̄₀+s̄₁)`, so `a₁/(1−αη) ≤ s̄₀/s̄₁`
+    have hP1bound : s1 &lt; (s0 + s1) * <span data-d="203">p.π</span> (a 1) := by
+      have : <span data-d="91">p.σ</span> δ (a 0) * s0 * (<span data-d="203">p.π</span> (a 1) - <span data-d="105">p.lamAsym</span> N P 1) ≤ s0 * <span data-d="203">p.π</span> (a 1) := by
+        have h := <span data-d="333">mul_le_mul_of_nonneg_right</span> hσ0le (<span data-d="237">sub_pos</span>.2 hπl1).le
+        nlinarith
+      nlinarith
+    have hexp := (<span data-d="309">p.π_decline</span> ha1).2.2.2.2.1
+    have hπw := (<span data-d="309">p.π_decline</span> ha1).2.2.2.1
+    have hu : 0 &lt; s0 / s1 := <span data-d="233">div_pos</span> hs0 hs1
+    have hexpu : <span data-d="39">Real.exp</span> (-(s0 / s1)) &lt; <span data-d="39">Real.exp</span> (-(a 1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) := by
+      have h1 : <span data-d="39">Real.exp</span> (-(s0 / s1)) ≤ s1 / (s0 + s1) := by
+        rw [<span data-d="816">Real.exp_neg</span>, <span data-d="817">inv_le_comm₀</span> (<span data-d="428">Real.exp_pos</span> _) (by positivity)]
+        have := <span data-d="778">Real.add_one_le_exp</span> (s0 / s1)
+        have e : (s1 / (s0 + s1))⁻¹ = s0 / s1 + 1 := by field_simp
+        linarith
+      have h2 : s1 / (s0 + s1) &lt; <span data-d="203">p.π</span> (a 1) := by rw [<span data-d="320">div_lt_iff₀</span> (by linarith)]; linarith
+      linarith
+    have hτbound : a 1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) &lt; s0 / s1 := by
+      have := <span data-d="436">Real.exp_lt_exp</span>.1 hexpu; linarith
+    -- nation 0: `ω₀ − 1 ≤ σ(a₁) s̄₁/s̄₀`
+    have hπl0 := hl0 (hdet 0)
+    have hω0bound : s0 * (<span data-d="104">p.ωAsym</span> N P 0 - 1) ≤ <span data-d="91">p.σ</span> δ (a 1) * s1 := by
+      have h1 : s0 * (<span data-d="104">p.ωAsym</span> N P 0 - 1) ≤ s0 * (<span data-d="104">p.ωAsym</span> N P 0 - <span data-d="203">p.π</span> (a 0)) :=
+        <span data-d="221">mul_le_mul_of_nonneg_left</span> (by linarith) hs0.le
+      have h2 : <span data-d="91">p.σ</span> δ (a 1) * s1 * (<span data-d="203">p.π</span> (a 0) - <span data-d="105">p.lamAsym</span> N P 0) ≤ <span data-d="91">p.σ</span> δ (a 1) * s1 :=
+        <span data-d="729">mul_le_of_le_one_right</span> (by positivity) (by linarith)
+      linarith
+    -- `σ(a₁) ≤ (a₁/δ)·C/(1−αη) ≤ (C/δ)(s̄₀/s̄₁)`
+    have hσb := <span data-d="818">p.σ_le_sizeConst</span> hδ (ha 1)
+    have hC0 : 0 ≤ <span data-d="113">p.sizeConst</span> δ := by
+      have := <span data-d="243">Real.rpow_pos_of_pos</span> (<span data-d="237">sub_pos</span>.2 hδ.2) (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)))
+      rw [<span data-d="113">sizeConst</span>]
+      exact <span data-d="303">mul_nonneg</span> (by positivity) ((<span data-d="325">zero_le_one</span>).trans (<span data-d="368">le_max_left</span> _ _))
+    have hσ&#x27; : <span data-d="91">p.σ</span> δ (a 1) ≤ <span data-d="113">p.sizeConst</span> δ / δ * (s0 / s1) := by
+      refine hσb.trans ?_
+      have e : a 1 / δ * (<span data-d="113">p.sizeConst</span> δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) =
+          <span data-d="113">p.sizeConst</span> δ / δ * (a 1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) := by ring
+      rw [e]
+      exact <span data-d="221">mul_le_mul_of_nonneg_left</span> hτbound.le (<span data-d="317">div_nonneg</span> hC0 hδ.1.le)
+    -- `ω₀ ≥ (1+r)^ρ`
+    have hωr : (1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> ≤ <span data-d="104">p.ωAsym</span> N P 0 := by
+      simp only [<span data-d="104">ωAsym</span>, hr0]
+      have hν1 : 0 &lt; 1 - N 0 / P 0 := by rw [<span data-d="237">sub_pos</span>, <span data-d="247">div_lt_one</span> hP0]; exact hNP 0
+      have hν1&#x27; : 1 - N 0 / P 0 ≤ 1 := by linarith [<span data-d="233">div_pos</span> (hN 0) hP0]
+      refine <span data-d="281">Real.rpow_le_rpow</span> (by positivity) ?_ hρ.le
+      have : P 1 / P 0 ≤ P 1 / (P 0 * (1 - N 0 / P 0)) :=
+        <span data-d="819">div_le_div_of_nonneg_left</span> hP1.le (by positivity)
+          (<span data-d="729">mul_le_of_le_one_right</span> hP0.le hν1&#x27;)
+      linarith
+    have : <span data-d="104">p.ωAsym</span> N P 0 - 1 ≤ <span data-d="113">p.sizeConst</span> δ / δ := by
+      have h := hω0bound.trans (<span data-d="333">mul_le_mul_of_nonneg_right</span> hσ&#x27; hs1.le)
+      have e : <span data-d="113">p.sizeConst</span> δ / δ * (s0 / s1) * s1 = s0 * (<span data-d="113">p.sizeConst</span> δ / δ) := by
+        field_simp
+      rw [e] at h
+      exact <span data-d="820">le_of_mul_le_mul_left</span> h hs0
+    linarith
+  have hCC := <span data-d="789">p.sizeConst_le</span> hδ hδs
+  refine ⟨fun hp ↦ ?_, hCC, fun hlt hp ↦ ?_⟩
+  · rw [<span data-d="313">le_div_iff₀</span> hden]
+    have := hmain hp
+    rw [<span data-d="313">le_div_iff₀</span> hδ.1] at this
+    linarith
+  · have h := hmain hp
+    have : <span data-d="113">p.sizeConst</span> δ / δ ≤ <span data-d="114">p.sizeConstBar</span> / δ := <span data-d="282">div_le_div_of_nonneg_right</span> hCC hδ.1.le
+    linarith</code></pre></details></div><div class="remark"><div class="remark-text"><p>Peace requires <span class="math inline">\delta\le C/((1+r)^\rho-1)</span> with <span class="math inline">r=P_2/P_1</span> the size ratio (in Lean <code class="lean-inline">P 1 / P 0</code>) and <span class="math inline">C</span> <code class="lean-inline"><span data-d="113">sizeConst</span></code>, and <span class="math inline">C\le\bar C</span> (<code class="lean-inline"><span data-d="114">sizeConstBar</span></code>), a constant of the parameters; hence war once <span class="math inline">(1+r)^\rho&gt;1+\bar C/\delta\text{.}</span> The elite shares do not enter the threshold. A3 is used; (POP) and free exit are not. Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (4)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.sizeConst</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L955-L956" title="The source, lines 955–956">DemOlig/Contest/OligOligCompStat.lean:955</a></div><pre class="lean"><code>noncomputable def <span data-d="113">sizeConst</span> (δ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> :=
+  (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) ^ (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) * max 1 (<span data-d="192">p.ψ</span> δ / <span data-d="192">p.ψ</span> 0)</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.sizeConstBar</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L959-L961" title="The source, lines 959–961">DemOlig/Contest/OligOligCompStat.lean:959</a></div><pre class="lean"><code>noncomputable def <span data-d="114">sizeConstBar</span> : <span data-d="41">ℝ</span> :=
+  (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - <span data-d="23">p.τs</span>) ^ (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) *
+    max 1 ((1 - <span data-d="189">p.γ</span>) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>))</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.σ_le_sizeConst</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L966-L1006" title="The source, lines 966–1006">DemOlig/Contest/OligOligCompStat.lean:966</a></div><pre class="lean"><code>theorem <span data-d="818">σ_le_sizeConst</span> {δ τ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hτ : τ ∈ <span data-d="257">Icc</span> 0 δ) :
+    <span data-d="91">p.σ</span> δ τ ≤ τ / δ * (<span data-d="113">p.sizeConst</span> δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="818">σ_le_sizeConst</span> {δ τ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hτ : τ ∈ <span data-d="257">Icc</span> 0 δ) :
+    <span data-d="91">p.σ</span> δ τ ≤ τ / δ * (<span data-d="113">p.sizeConst</span> δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+  have h1τ : 0 &lt; 1 - τ := by linarith [hτ.2, hδ.2]
+  have he : 0 ≤ <span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by
+    have := <span data-d="300">p.γ_pos</span>; have := <span data-d="232">p.η_pos</span>; positivity
+  obtain ⟨hb0, hb1⟩ := <span data-d="308">p.νbar_mem</span>
+  have hb1&#x27; : 0 ≤ 1 - <span data-d="195">p.νbar</span> := by linarith [<span data-d="1">p.ρ_pos</span>]
+  have hb2 : 1 - <span data-d="195">p.νbar</span> ≤ 1 := by linarith
+  have hψτ := (<span data-d="288">p.ψ_bounds</span> ⟨hτ.1, by linarith [hτ.2, hδ.2]⟩).1
+  have hψδ := (<span data-d="288">p.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+  have hψ0 := (<span data-d="288">p.ψ_bounds</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="325">zero_le_one</span>⟩).1
+  -- the second factor: `((1−τ)/(1−δ))^e ≤ (1−δ)^(−e)`
+  have h1 : ((1 - τ) / (1 - δ)) ^ (<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) ≤
+      (1 - δ) ^ (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) := by
+    rw [<span data-d="808">Real.div_rpow</span> h1τ.le h1δ.le, <span data-d="293">Real.rpow_neg</span> h1δ.le, <span data-d="476">div_eq_mul_inv</span>]
+    exact <span data-d="311">mul_le_of_le_one_left</span> (by positivity)
+      (<span data-d="821">Real.rpow_le_one</span> h1τ.le (by linarith [hτ.1]) he)
+  -- the third factor: `ψ(τ) ≥ min{ψ(0), ψ(δ)}`, as `ψ` is affine
+  set m := max 1 (<span data-d="192">p.ψ</span> δ / <span data-d="192">p.ψ</span> 0) with hm
+  have hm1 : 1 ≤ m := <span data-d="368">le_max_left</span> _ _
+  have hratio : <span data-d="192">p.ψ</span> δ / <span data-d="192">p.ψ</span> τ ≤ m := by
+    have haff : <span data-d="192">p.ψ</span> τ = <span data-d="192">p.ψ</span> 0 + τ * <span data-d="290">p.ψ&#x27;</span> := by simp only [ψ, <span data-d="290">ψ&#x27;</span>]; ring
+    have haffδ : <span data-d="192">p.ψ</span> δ = <span data-d="192">p.ψ</span> 0 + δ * <span data-d="290">p.ψ&#x27;</span> := by simp only [ψ, <span data-d="290">ψ&#x27;</span>]; ring
+    rcases <span data-d="371">le_total</span> 0 <span data-d="290">p.ψ&#x27;</span> with h | h
+    · refine (<span data-d="819">div_le_div_of_nonneg_left</span> hψδ.le hψ0 ?_).trans (<span data-d="369">le_max_right</span> _ _)
+      rw [haff]; nlinarith [hτ.1]
+    · refine <span data-d="758">le_trans</span> ?_ hm1
+      rw [<span data-d="343">div_le_one</span> hψτ, haff, haffδ]; nlinarith [hτ.2]
+  have h2 : (<span data-d="192">p.ψ</span> δ / <span data-d="192">p.ψ</span> τ) ^ (1 - <span data-d="195">p.νbar</span>) ≤ m := by
+    calc (<span data-d="192">p.ψ</span> δ / <span data-d="192">p.ψ</span> τ) ^ (1 - <span data-d="195">p.νbar</span>) ≤ m ^ (1 - <span data-d="195">p.νbar</span>) :=
+          <span data-d="281">Real.rpow_le_rpow</span> (by positivity) hratio hb1&#x27;
+      _ ≤ m ^ (1 : <span data-d="41">ℝ</span>) := <span data-d="770">Real.rpow_le_rpow_of_exponent_le</span> hm1 hb2
+      _ = m := <span data-d="781">Real.rpow_one</span> m
+  have hC : <span data-d="113">p.sizeConst</span> δ / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) =
+      (1 - δ) ^ (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) * m := by
+    rw [<span data-d="113">sizeConst</span>, ← hm]; field_simp
+  rw [σ, hC, <span data-d="292">mul_assoc</span>]
+  have hτδ : 0 ≤ τ / δ := <span data-d="317">div_nonneg</span> hτ.1 hδ.1.le
+  exact <span data-d="221">mul_le_mul_of_nonneg_left</span> (<span data-d="349">mul_le_mul</span> h1 h2 (by positivity) (by positivity)) hτδ</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.sizeConst_le</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L1010-L1041" title="The source, lines 1010–1041">DemOlig/Contest/OligOligCompStat.lean:1010</a></div><pre class="lean"><code>theorem <span data-d="789">sizeConst_le</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>) :
+    <span data-d="113">p.sizeConst</span> δ ≤ <span data-d="114">p.sizeConstBar</span></code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="789">sizeConst_le</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hδs : δ ≤ <span data-d="23">p.τs</span>) :
+    <span data-d="113">p.sizeConst</span> δ ≤ <span data-d="114">p.sizeConstBar</span> := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have hs1 := <span data-d="305">p.τs_spec</span>.1
+  have h1s : 0 &lt; 1 - <span data-d="23">p.τs</span> := <span data-d="237">sub_pos</span>.2 hs1.2
+  have he : 0 ≤ <span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by
+    have := <span data-d="300">p.γ_pos</span>; have := <span data-d="232">p.η_pos</span>; positivity
+  have ha : 0 &lt; (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="297">p.α_lt_one</span>) <span data-d="232">p.η_pos</span>
+  have hg : 0 &lt; 1 - <span data-d="189">p.γ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="287">p.γ_lt_one</span>
+  have h1 : (1 - δ) ^ (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) ≤
+      (1 - <span data-d="23">p.τs</span>) ^ (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>))) :=
+    <span data-d="822">Real.rpow_le_rpow_of_nonpos</span> h1s (by linarith) (by linarith)
+  -- `ψ(δ) ≤ max{ψ(0), ψ(1)}`, `ψ(1) = 1−γ`
+  have hψ0 : <span data-d="192">p.ψ</span> 0 = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> := (<span data-d="321">p.ψ_identities</span> 0).1
+  have h2 : max 1 (<span data-d="192">p.ψ</span> δ / <span data-d="192">p.ψ</span> 0) ≤ max 1 ((1 - <span data-d="189">p.γ</span>) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) := by
+    rw [hψ0]
+    refine <span data-d="361">max_le</span> (<span data-d="368">le_max_left</span> _ _) ?_
+    · rw [<span data-d="299">div_le_iff₀</span> ha]
+      have hψ : <span data-d="192">p.ψ</span> δ = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - δ) + (1 - <span data-d="189">p.γ</span>) * δ := <span data-d="245">rfl</span>
+      rcases <span data-d="371">le_total</span> ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) (1 - <span data-d="189">p.γ</span>) with h | h
+      · have : <span data-d="192">p.ψ</span> δ ≤ 1 - <span data-d="189">p.γ</span> := by rw [hψ]; nlinarith [hδ.1, hδ.2]
+        calc <span data-d="192">p.ψ</span> δ ≤ 1 - <span data-d="189">p.γ</span> := this
+          _ = (1 - <span data-d="189">p.γ</span>) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) * ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) := (<span data-d="730">div_mul_cancel₀</span> _ ha.ne&#x27;).symm
+          _ ≤ max 1 ((1 - <span data-d="189">p.γ</span>) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) * ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) :=
+            <span data-d="333">mul_le_mul_of_nonneg_right</span> (<span data-d="369">le_max_right</span> _ _) ha.le
+      · have : <span data-d="192">p.ψ</span> δ ≤ (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> := by rw [hψ]; nlinarith [hδ.1, hδ.2]
+        calc <span data-d="192">p.ψ</span> δ ≤ 1 * ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) := by linarith
+          _ ≤ max 1 ((1 - <span data-d="189">p.γ</span>) / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>)) * ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) :=
+            <span data-d="333">mul_le_mul_of_nonneg_right</span> (<span data-d="368">le_max_left</span> _ _) ha.le
+  rw [<span data-d="113">sizeConst</span>, <span data-d="114">sizeConstBar</span>]
+  have := <span data-d="243">Real.rpow_pos_of_pos</span> (<span data-d="237">sub_pos</span>.2 hδ.2) (-(<span data-d="189">p.γ</span> * <span data-d="188">p.η</span> / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)))
+  exact <span data-d="349">mul_le_mul</span> (<span data-d="221">mul_le_mul_of_nonneg_left</span> h1 hd.le) h2 (by positivity) (by positivity)</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="appendix-oo_asym.html#eq:asym-deterrence" title="Oligarchies of different size and breadth">RES-31 <span>asymmetric setup</span></a><a class="chip" href="appendix-preliminaries.html#eq:dlogincome" title="Decline of the peace income">RES-27 <span>d ln pi bounds</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="dep_graph.html#ML-05" title="Elementary inequalities for exp and log">ML-05 <span>Elementary inequalities for exp and log</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="appendix-oo_asym.html#lem:size" title="Size between oligarchies">RES-32 <span>lem:size</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A3">A3 <span>Capacity below the strength-maximising tax</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-13">STEP-13 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>Let <span class="math inline">(\tau_1,\tau_2)</span> be mutually deterring. We bound nation <span class="math inline">2</span>’s tax from above, the army <span class="math inline">\sigma(\tau_2)</span> that nation <span class="math inline">1</span> needs from below, and the army that a tax buys from above.</p>
+<p>Nation <span class="math inline">2</span> wins an attack with probability <span class="math inline">p_2=\bar s_2/(\bar s_2+\sigma(\tau_1)\bar s_1)\geq\bar s_2/(\bar s_1+\bar s_2)\text{,}</span> and <span class="math inline">\omega_2&gt;1\text{,}</span> <span class="math inline">\lambda_2\geq0</span> give <span class="math inline">\pi(\tau_2)\geq p_2\text{.}</span> By (<a class="xref" href="appendix-preliminaries.html#eq:dlogincome_bound" data-eq="eq:dlogincome_bound">B.5</a>), <span class="math inline">-\ln\pi(\tau)\geq\frac{\tau}{1-\alpha\eta}\text{,}</span> so <span class="math display">\begin{equation*}
+        \frac{\tau_2}{1-\alpha\eta}\;\leq\;-\ln\pi(\tau_2)\;\leq\;\ln\Big(1+\frac{\bar s_1}{\bar s_2}\Big)\;\leq\;\frac{\bar s_1}{\bar s_2}:
+\end{equation*}</span> nation <span class="math inline">2</span> accepts only a tax of the order of <span class="math inline">\bar s_1/\bar s_2\text{.}</span></p>
+<p>Nation <span class="math inline">1</span> wins with probability <span class="math inline">p_1=\bar s_1/(\bar s_1+\sigma(\tau_2)\bar s_2)\text{,}</span> and its deterrence requires <span class="math inline">1\geq\pi(\tau_1)\geq p_1\omega_1\text{,}</span> i.e. <span class="math display">\begin{equation*}
+        \frac{\bar s_2}{\bar s_1}\,\sigma(\tau_2)\;\geq\;\omega_1-1\;\geq\;(1+P_2)^{\rho}-1,
+\end{equation*}</span> since <span class="math inline">\omega_1=\big[1+\frac{P_2}{1-\nu_1}\big]^{\rho}\text{.}</span></p>
+<p>In (<a class="xref" href="appendix-preliminaries.html#eq:strength-ratio" data-eq="eq:strength-ratio">B.2</a>), for <span class="math inline">\tau\leq\delta</span> the second factor is at most <span class="math inline">(1-\delta)^{-\frac{\gamma\eta}{1-\alpha\eta}}\text{,}</span> and as <span class="math inline">\psi</span> is affine, <span class="math inline">\psi(\tau)\geq\min\{\psi(0),\psi(\delta)\}\text{;}</span> hence <span class="math display">\begin{equation*}
+        \sigma(\tau)\;\leq\;\frac{\tau}{\delta}\,\frac{C}{1-\alpha\eta},
+        \qquad
+        C:=(1-\alpha\eta)\,(1-\delta)^{-\frac{\gamma\eta}{1-\alpha\eta}}\max\Big\{1,\frac{\psi(\delta)}{\psi(0)}\Big\}.
+\end{equation*}</span> With <span class="math inline">\tau_2\leq\delta\text{,}</span> the three displays combine to <span class="math display">\begin{equation*}
+        (1+P_2)^{\rho}-1\;\leq\;\frac{\bar s_2}{\bar s_1}\,\sigma(\tau_2)
+        \;\leq\;\frac{C}{\delta}\,\frac{\bar s_2}{\bar s_1}\,\frac{\tau_2}{1-\alpha\eta}
+        \;\leq\;\frac{C}{\delta},
+\end{equation*}</span> in which the ratio of full strengths cancels.</p>
+</div>
+</div>
+<p> ◻</p>
+</div>
+</div>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

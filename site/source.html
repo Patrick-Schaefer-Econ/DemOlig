@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lean sources</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1>The Lean sources</h1>
+<p>The formalisation as this site shows it: the library <code>DemOlig</code>, <code>Axioms.lean</code> and the files that pin Lean and Mathlib, version 1.0.</p>
+<p class="download"><a href="DemOlig-1.0.zip" download>Download DemOlig-1.0.zip</a> <span class="note">22 files, 264 kB</span></p>
+<p>To check it, with Lean installed through <code>elan</code>, from the folder of the zip (as its README says):</p>
+<pre class="lean"><code>lake exe cache get          # download the pre-built Mathlib (do not compile Mathlib yourself)
+lake build                  # checks every proof of the library
+lake env lean Axioms.lean   # the axioms of every goal theorem</code></pre>
+<h2>The files</h2>
+<table class="files"><thead><tr><th>File</th><th class="num">Lines</th><th>Contents</th></tr></thead><tbody><tr><td><a href="src-DemOlig.html"><code>DemOlig.lean</code></a></td><td class="num">17</td><td></td></tr><tr><td><a href="src-DemOlig.Basic.html"><code>DemOlig/Basic.lean</code></a></td><td class="num">177</td><td>Parameters, assumptions and conventions</td></tr><tr><td><a href="src-DemOlig.Contest.DemDem.html"><code>DemOlig/Contest/DemDem.lean</code></a></td><td class="num">127</td><td>Democracy versus democracy</td></tr><tr><td><a href="src-DemOlig.Contest.Equilibrium.html"><code>DemOlig/Contest/Equilibrium.lean</code></a></td><td class="num">795</td><td>The contest as a game: the limit game and its equilibria</td></tr><tr><td><a href="src-DemOlig.Contest.EquilibriumPairings.html"><code>DemOlig/Contest/EquilibriumPairings.lean</code></a></td><td class="num">498</td><td>Lemma B.5 (`lem:equilibrium`) at the pairings of the paper</td></tr><tr><td><a href="src-DemOlig.Contest.NoEntry.html"><code>DemOlig/Contest/NoEntry.lean</code></a></td><td class="num">672</td><td>No entry under deterrence</td></tr><tr><td><a href="src-DemOlig.Contest.OligDem.html"><code>DemOlig/Contest/OligDem.lean</code></a></td><td class="num">3419</td><td>Oligarchy versus democracy</td></tr><tr><td><a href="src-DemOlig.Contest.OligOlig.html"><code>DemOlig/Contest/OligOlig.lean</code></a></td><td class="num">1652</td><td>Oligarchy versus oligarchy</td></tr><tr><td><a href="src-DemOlig.Contest.OligOligCompStat.html"><code>DemOlig/Contest/OligOligCompStat.lean</code></a></td><td class="num">1189</td><td>Oligarchies of different size and breadth</td></tr><tr><td><a href="src-DemOlig.Contest.Pairings.html"><code>DemOlig/Contest/Pairings.lean</code></a></td><td class="num">3267</td><td>The pairings compared</td></tr><tr><td><a href="src-DemOlig.Contest.Setup.html"><code>DemOlig/Contest/Setup.lean</code></a></td><td class="num">220</td><td>The contest</td></tr><tr><td><a href="src-DemOlig.Discussion.Capacity.html"><code>DemOlig/Discussion/Capacity.lean</code></a></td><td class="num">1830</td><td>The capacity race</td></tr><tr><td><a href="src-DemOlig.Discussion.Tribute.html"><code>DemOlig/Discussion/Tribute.lean</code></a></td><td class="num">937</td><td>Tribute</td></tr><tr><td><a href="src-DemOlig.Economy.html"><code>DemOlig/Economy.lean</code></a></td><td class="num">1120</td><td>The economy</td></tr><tr><td><a href="src-DemOlig.RealLemmas.html"><code>DemOlig/RealLemmas.lean</code></a></td><td class="num">152</td><td>General facts of real analysis</td></tr><tr><td><a href="src-DemOlig.Regimes.html"><code>DemOlig/Regimes.lean</code></a></td><td class="num">2907</td><td>The regimes</td></tr><tr><td><a href="src-Axioms.html"><code>Axioms.lean</code></a></td><td class="num">112</td><td>The axioms of the goal theorems</td></tr></tbody></table>
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

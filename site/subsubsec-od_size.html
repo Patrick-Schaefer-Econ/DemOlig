@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.13 Size of the Democracy</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1 id="subsubsec:od_size"><span class="secnum">B.13</span> Size of the Democracy</h1>
+<p>The two nations need not be of equal size. Let the oligarchy have population one and the democracy population <span class="math inline">P_D\text{.}</span> Strength is proportional to population, so <span class="math inline">R</span> becomes <span class="math inline">R/P_D\text{;}</span> the prize becomes <span class="math inline">\omega_O=\big[\frac{1+P_D-\nu}{1-\nu}\big]^{\rho}\text{;}</span> and <span class="math inline">\varphi</span> is evaluated at the wage <span class="math inline">w(0,N;1+P_D)\text{,}</span> which falls in <span class="math inline">P_D\text{.}</span> The peace income <span class="math inline">\pi(\tau)\text{,}</span> the payoff <span class="math inline">\lambda_O</span> and the share <span class="math inline">\sigma(\tau)</span> do not depend on population. A larger democracy thus fields the larger army and has more to lose in defeat, but it faces an elite with a larger prize.</p>
+<div class="result lemma" id="lem:od_size"><p><a class="head" href="#lem:od_size">Lemma B.18</a> (Size of the democracy). At a given tax of the oligarchy, the budget share that deters its elite falls strictly in the population of the democracy, and a democracy of population <span class="math display">P_D\;\geq\;(1-\nu)\left[\Big(2+\frac{(1-\alpha\eta)(1-\delta)}{\delta}\Big)^{1/\rho}-1\right]</span> prefers war to deterring the oligarchy, whatever its tax.</p>
+</div><details class="lean" id="lean-RES-61"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_od_size_part1, lem_od_size_part2</span><span class="sum-status">RES-61 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_od_size_part1</code><a class="loc" href="src-DemOlig.Contest.OligDem.html#L3306-L3331" title="The source, lines 3306–3331">DemOlig/Contest/OligDem.lean:3306</a></div><pre class="lean"><code>theorem <span data-d="1183">lem_od_size_part1</span> {N P δ τ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hτ : τ ∈ <span data-d="257">Icc</span> 0 δ) (hl : <span data-d="206">p.lamO</span> δ N P &lt; <span data-d="203">p.π</span> τ) :
+    <span data-d="223">StrictAntiOn</span> (fun PD ↦ <span data-d="204">p.relStrengthOD</span> δ N P PD * (<span data-d="205">p.ωO</span> N P PD - <span data-d="203">p.π</span> τ) /
+      (<span data-d="203">p.π</span> τ - <span data-d="206">p.lamO</span> δ N P)) (<span data-d="88">Ioi</span> 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="1183">lem_od_size_part1</span> {N P δ τ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hτ : τ ∈ <span data-d="257">Icc</span> 0 δ) (hl : <span data-d="206">p.lamO</span> δ N P &lt; <span data-d="203">p.π</span> τ) :
+    <span data-d="223">StrictAntiOn</span> (fun PD ↦ <span data-d="204">p.relStrengthOD</span> δ N P PD * (<span data-d="205">p.ωO</span> N P PD - <span data-d="203">p.π</span> τ) /
+      (<span data-d="203">p.π</span> τ - <span data-d="206">p.lamO</span> δ N P)) (<span data-d="88">Ioi</span> 0) := by
+  have hP : 0 &lt; P := hN.trans hNP
+  have hPN : 0 &lt; P - N := <span data-d="237">sub_pos</span>.2 hNP
+  have hπ1 : <span data-d="203">p.π</span> τ ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨hτ.1, hτ.2.trans hδ.2.le⟩
+  have hR1 : 0 &lt; <span data-d="506">p.relStrength</span> δ N P := <span data-d="857">p.relStrengthOD_pos</span> hδ hN hNP hP
+  have hgap : 0 &lt; <span data-d="203">p.π</span> τ - <span data-d="206">p.lamO</span> δ N P := <span data-d="237">sub_pos</span>.2 hl
+  have hf := <span data-d="1184">od_size_ratio_strictAntiOn</span> <span data-d="1">p.ρ_pos</span> <span data-d="2">p.ρ_lt_one</span> hπ1
+  -- the share is `K f(P_D/(P−N))` with `K = P R₁/((π − λ_O)(P − N))`, `R = (P/P_D) R₁`
+  have key : ∀ PD, 0 &lt; PD → <span data-d="204">p.relStrengthOD</span> δ N P PD * (<span data-d="205">p.ωO</span> N P PD - <span data-d="203">p.π</span> τ) /
+      (<span data-d="203">p.π</span> τ - <span data-d="206">p.lamO</span> δ N P) = P * <span data-d="506">p.relStrength</span> δ N P / ((<span data-d="203">p.π</span> τ - <span data-d="206">p.lamO</span> δ N P) * (P - N)) *
+        (((1 + PD / (P - N)) ^ <span data-d="171">p.ρ</span> - <span data-d="203">p.π</span> τ) / (PD / (P - N))) := by
+    intro PD hPD
+    rw [(<span data-d="115">p.oligDem_objects_eq</span> hN hNP hδ).2.2 PD hPD, (<span data-d="280">p.ωO_eq</span> hN hNP hPD).1,
+      show (P + PD - N) / (P - N) = 1 + PD / (P - N) by field_simp; ring]
+    generalize (1 + PD / (P - N)) ^ <span data-d="171">p.ρ</span> = A
+    field_simp
+  intro a ha b hb hab
+  have ha0 : (0 : <span data-d="41">ℝ</span>) &lt; a := ha
+  have hb0 : (0 : <span data-d="41">ℝ</span>) &lt; b := hb
+  simp only
+  rw [key a ha0, key b hb0]
+  refine <span data-d="513">mul_lt_mul_of_pos_left</span> (hf (<span data-d="233">div_pos</span> ha0 hPN) (<span data-d="233">div_pos</span> hb0 hPN) ?_) (by positivity)
+  exact <span data-d="277">div_lt_div_of_pos_right</span> hab hPN</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_od_size_part2</code><a class="loc" href="src-DemOlig.Contest.OligDem.html#L3338-L3415" title="The source, lines 3338–3415">DemOlig/Contest/OligDem.lean:3338</a></div><pre class="lean"><code>theorem <span data-d="1185">lem_od_size_part2</span> {N P PD δ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hsize : (P - N) * ((2 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ) ^ (1 / <span data-d="171">p.ρ</span>) - 1) ≤ PD) :
+    ¬ (<span data-d="84">p.contest</span> (<span data-d="132">oligDem</span> N P PD δ)).<span data-d="588">Peace</span></code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="1185">lem_od_size_part2</span> {N P PD δ : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1)
+    (hδs : δ ≤ <span data-d="23">p.τs</span>)
+    (hsize : (P - N) * ((2 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ) ^ (1 / <span data-d="171">p.ρ</span>) - 1) ≤ PD) :
+    ¬ (<span data-d="84">p.contest</span> (<span data-d="132">oligDem</span> N P PD δ)).<span data-d="588">Peace</span> := by
+  have hP : 0 &lt; P := hN.trans hNP
+  have hPN : 0 &lt; P - N := <span data-d="237">sub_pos</span>.2 hNP
+  have hk := <span data-d="226">p.one_sub_αη_pos</span>
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have h1δ : 0 &lt; 1 - δ := <span data-d="237">sub_pos</span>.2 hδ.2
+  have hc : 0 &lt; (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ := by have := hδ.1; positivity
+  have hroot : 1 &lt; (2 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ) ^ (1 / <span data-d="171">p.ρ</span>) :=
+    <span data-d="788">Real.one_lt_rpow</span> (by linarith) (by positivity)
+  have hPD : 0 &lt; PD := <span data-d="558">lt_of_lt_of_le</span> (<span data-d="230">mul_pos</span> hPN (by linarith)) hsize
+  -- at these sizes `ω_O ≥ 2 + (1−αη)(1−δ)/δ`
+  have hω : 2 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ ≤ <span data-d="205">p.ωO</span> N P PD := by
+    rw [(<span data-d="280">p.ωO_eq</span> hN hNP hPD).1]
+    have hbase : (2 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ) ^ (1 / <span data-d="171">p.ρ</span>) ≤ (P + PD - N) / (P - N) := by
+      rw [<span data-d="313">le_div_iff₀</span> hPN]; nlinarith
+    calc 2 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ
+        = ((2 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ) ^ (1 / <span data-d="171">p.ρ</span>)) ^ <span data-d="171">p.ρ</span> := by
+          rw [← <span data-d="351">Real.rpow_mul</span> (by linarith), <span data-d="1186">one_div_mul_cancel</span> hρ.ne&#x27;, <span data-d="781">Real.rpow_one</span>]
+      _ ≤ ((P + PD - N) / (P - N)) ^ <span data-d="171">p.ρ</span> := <span data-d="281">Real.rpow_le_rpow</span> (by positivity) hbase hρ.le
+  -- `θ &lt; 1 + (1−αη)(1−δ)/δ` (STEP-16)
+  have hθc : <span data-d="207">p.θ</span> δ N P PD &lt; 1 + (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ := by
+    have e := (<span data-d="890">p.θ_sub_one_eq</span> (N := N) (P := P) (PD := PD) hδ).2
+    have hw2 : 0 &lt; <span data-d="193">p.wage</span> 0 N (P + PD) := <span data-d="891">p.wage_zero_pos</span> hN (by linarith)
+    have hq := <span data-d="233">div_pos</span> hw2 (<span data-d="265">p.demWage_pos</span> hδ.2)
+    have : (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ * (1 - <span data-d="193">p.wage</span> 0 N (P + PD) / <span data-d="25">p.demWage</span> δ) &lt;
+        (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) * (1 - δ) / δ := by nlinarith
+    linarith
+  rintro ⟨a, ha⟩
+  have ha&#x27; : a = ![a 0, a 1] := by <span data-d="364">funext</span> i; fin_cases i &lt;;&gt; <span data-d="245">rfl</span>
+  rw [ha&#x27;] at ha
+  obtain ⟨hτ, hO, hD⟩ := <span data-d="910">p.oligDem_taxDeters_of_mutuallyDeterring</span> hN hNP hPD hδ ha
+  have hτ01 : a 0 ∈ <span data-d="224">Ico</span> 0 1 := ⟨hτ.1, hτ.2.trans_lt hδ.2⟩
+  have hπ1 : <span data-d="203">p.π</span> (a 0) ≤ 1 := <span data-d="720">p.π_le_one</span> ⟨hτ01.1, hτ01.2.le⟩
+  have hR := <span data-d="857">p.relStrengthOD_pos</span> hδ hN hNP hPD
+  have hω1 := (<span data-d="280">p.ωO_eq</span> hN hNP hPD).2
+  have hlam : 0 &lt; <span data-d="206">p.lamO</span> δ N P :=
+    <span data-d="233">div_pos</span> (<span data-d="253">p.demIncomeZero_pos</span> ⟨hδ.1.le, hδ.2⟩) (<span data-d="270">p.barrierProfit_pos</span> ⟨<span data-d="254">le_rfl</span>, <span data-d="271">one_pos</span>⟩ hN hNP)
+  -- `σ(τ) ∈ [0, 1]` (A3)
+  have hσ0 : 0 ≤ <span data-d="91">p.σ</span> δ (a 0) := by
+    have h1τ : 0 &lt; 1 - a 0 := <span data-d="237">sub_pos</span>.2 hτ01.2
+    have hψτ := (<span data-d="288">p.ψ_bounds</span> ⟨hτ01.1, hτ01.2.le⟩).1
+    have hψδ := (<span data-d="288">p.ψ_bounds</span> ⟨hδ.1.le, hδ.2.le⟩).1
+    have := hτ.1; have := hδ.1
+    rw [σ]; positivity
+  have hσ1 : <span data-d="91">p.σ</span> δ (a 0) ≤ 1 := by
+    obtain ⟨-, hm, -, h1, -⟩ := <span data-d="93">p.σ_props</span> hδ hδs
+    rw [← h1]; exact hm.monotoneOn hτ ⟨hδ.1.le, <span data-d="254">le_rfl</span>⟩ hτ.2
+  -- the two slacks: `π − λ_O ≥ R(ω_O − π) &gt; 0` and `θσ(π − λ_O) ≥ (1 + σR)(ω_O − π)`
+  rw [(<span data-d="943">p.slack_identity</span> δ N P PD (a 0)).1] at hO
+  simp only [<span data-d="211">demSlack</span>] at hD
+  have hgap : 0 &lt; <span data-d="205">p.ωO</span> N P PD - <span data-d="203">p.π</span> (a 0) := by linarith
+  have hpl : 0 &lt; <span data-d="203">p.π</span> (a 0) - <span data-d="206">p.lamO</span> δ N P := by nlinarith
+  -- `ω_O − π &lt; θ(π − λ_O)`
+  have h1 : <span data-d="205">p.ωO</span> N P PD - <span data-d="203">p.π</span> (a 0) &lt; <span data-d="207">p.θ</span> δ N P PD * (<span data-d="203">p.π</span> (a 0) - <span data-d="206">p.lamO</span> δ N P) := by
+    have hpos : 0 &lt; <span data-d="207">p.θ</span> δ N P PD * <span data-d="91">p.σ</span> δ (a 0) * (<span data-d="203">p.π</span> (a 0) - <span data-d="206">p.lamO</span> δ N P) := by
+      nlinarith [<span data-d="303">mul_nonneg</span> hσ0 hR.le]
+    have hθ : 0 &lt; <span data-d="207">p.θ</span> δ N P PD := by
+      by_contra! h
+      nlinarith [<span data-d="880">mul_nonpos_of_nonpos_of_nonneg</span> h (<span data-d="303">mul_nonneg</span> hσ0 hpl.le)]
+    have hσ : 0 &lt; <span data-d="91">p.σ</span> δ (a 0) := by
+      rcases hσ0.eq_or_lt with h | h
+      · rw [← h] at hpos; simp at hpos
+      · exact h
+    have hle : <span data-d="207">p.θ</span> δ N P PD * <span data-d="91">p.σ</span> δ (a 0) * (<span data-d="203">p.π</span> (a 0) - <span data-d="206">p.lamO</span> δ N P) ≤
+        <span data-d="207">p.θ</span> δ N P PD * (<span data-d="203">p.π</span> (a 0) - <span data-d="206">p.lamO</span> δ N P) := by
+      have := <span data-d="230">mul_pos</span> hθ hpl
+      nlinarith
+    nlinarith [<span data-d="230">mul_pos</span> (<span data-d="230">mul_pos</span> hσ hR) hgap]
+  -- hence `ω_O &lt; π(1 + θ) ≤ 1 + θ &lt; 2 + (1−αη)(1−δ)/δ`
+  have hθ0 : 0 &lt; <span data-d="207">p.θ</span> δ N P PD := by
+    by_contra! h
+    nlinarith [<span data-d="880">mul_nonpos_of_nonpos_of_nonneg</span> h hpl.le]
+  have h2 : <span data-d="205">p.ωO</span> N P PD &lt; 1 + <span data-d="207">p.θ</span> δ N P PD := by
+    nlinarith [<span data-d="230">mul_pos</span> hθ0 hlam, <span data-d="221">mul_le_mul_of_nonneg_left</span> hπ1 hθ0.le]
+  linarith</code></pre></details></div><div class="remark"><div class="aud" id="AUD-20"><div class="aud-head"><b>AUD-20</b> <span class="aud-class">presentation (fewer hypotheses)</span></div><dl><dt>The paper</dt><dd>stated under the standing hypotheses of their section, or for the cases the text needs</dd><dt>The formalisation</dt><dd>stated with the hypotheses their proofs use only: <code>M_D</code> continuous without A3 (RES-35); <a class="xref" href="appendix-od_cs.html#lem:tax_cap">Lemma B.11</a> part 2 under (POP) only, part 1 under &quot;A3 or τ = δ&quot; (RES-37; its steps STEP-49 to STEP-51); the step &quot;the floor&quot; of <a class="xref" href="appendix-capacity.html#lem:capacity_race">Lemma B.17</a> (STEP-52) without <code>λ &lt; 1</code>, (POP) and A5; STEP-14, <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a> part 1, <a class="xref" href="appendix-od_tax.html#lem:od_floor">Lemma B.13</a>, <a class="xref" href="appendix-od_tax.html#lem:od_outer">Lemma B.14</a>, <a class="xref" href="appendix-od_tax.html#eq:dem_cost" data-eq="eq:dem_cost">equation (B.25)</a>, RES-43 for every <code>P_D</code> and without (POP), A5, A7 (and A3 for <a class="xref" href="appendix-od_tax.html#lem:od_floor">Lemma B.13</a>); <a class="xref" href="appendix-od_cs.html#prop:od_peace">Proposition 4</a> part 2, first claim (STEP-19), without (POP), A3, A5; <a class="xref" href="appendix-od_cs.html#lem:od_statics">Lemma B.12</a> part 1 without A3, A5, part 2 for capacities <code>δ₂ &lt; 1</code> in place of <code>δ₂ ≤ τ^s</code>, part 3 (STEP-18) without A3, A5; <a class="xref" href="appendix-capacity.html#lem:capacity_race">Lemma B.17</a> part 1 without (POP), A5, part 3 without (POP), part 4 without either; <a class="xref" href="proof-no_entrants.html#lem:no_entrants">Lemma B.3</a> for any payoff from defeat in [0,1]; STEP-39 part 2 without A3; the case distinction of <a class="xref" href="appendix-od_cs.html#lem:od_statics">Lemma B.12</a> (RES-60) without (POP), A3, A5, part 1 for every <code>P_D</code>, part 2 for every <code>δ ∈ [δ^*, 1)</code>; the size of the democracy (RES-61), part 1 without A3; <a class="xref" href="appendix-tribute.html#lem:tribute">Lemma B.19</a> part 2, first claim, without (POP), second claim for every <code>δ ∈ (0,1)</code> in place of <code>δ ∈ (0, τ^s]</code>, part 3, first claim, without (POP), A3, A5</dd></dl></div></div><details class="support"><summary>Supporting declarations (1)</summary><div class="decl"><div class="decl-name"><code>DemOlig.od_size_ratio_strictAntiOn</code><a class="loc" href="src-DemOlig.Contest.OligDem.html#L488-L515" title="The source, lines 488–515">DemOlig/Contest/OligDem.lean:488</a></div><pre class="lean"><code>theorem <span data-d="1184">od_size_ratio_strictAntiOn</span> {ρ π : <span data-d="41">ℝ</span>} (hρ0 : 0 &lt; ρ) (hρ1 : ρ &lt; 1) (hπ : π ≤ 1) :
+    <span data-d="223">StrictAntiOn</span> (fun x : <span data-d="41">ℝ</span> ↦ ((1 + x) ^ ρ - π) / x) (<span data-d="88">Ioi</span> 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="1184">od_size_ratio_strictAntiOn</span> {ρ π : <span data-d="41">ℝ</span>} (hρ0 : 0 &lt; ρ) (hρ1 : ρ &lt; 1) (hπ : π ≤ 1) :
+    <span data-d="223">StrictAntiOn</span> (fun x : <span data-d="41">ℝ</span> ↦ ((1 + x) ^ ρ - π) / x) (<span data-d="88">Ioi</span> 0) := by
+  have hd : ∀ x ∈ <span data-d="88">Ioi</span> (0 : <span data-d="41">ℝ</span>), <span data-d="17">HasDerivAt</span> (fun x : <span data-d="41">ℝ</span> ↦ ((1 + x) ^ ρ - π) / x)
+      ((1 * ρ * (1 + x) ^ (ρ - 1) * x - ((1 + x) ^ ρ - π) * 1) / x ^ 2) x := by
+    intro x hx
+    have hx0 : (0 : <span data-d="41">ℝ</span>) &lt; x := hx
+    have h1 : <span data-d="17">HasDerivAt</span> (fun y : <span data-d="41">ℝ</span> ↦ 1 + y) 1 x := (<span data-d="497">hasDerivAt_id&#x27;</span> x).const_add 1
+    have h2 := h1.rpow_const (p := ρ) (<span data-d="261">Or.inl</span> (by positivity))
+    exact (h2.sub_const π).<span data-d="401">div</span> (<span data-d="497">hasDerivAt_id&#x27;</span> x) hx0.ne&#x27;
+  refine <span data-d="441">strictAntiOn_of_deriv_neg</span> (<span data-d="842">convex_Ioi</span> 0)
+    (fun x hx ↦ (hd x hx).continuousAt.continuousWithinAt) fun x hx ↦ ?_
+  rw [<span data-d="844">interior_Ioi</span>] at hx
+  have hx0 : (0 : <span data-d="41">ℝ</span>) &lt; x := hx
+  rw [(hd x hx).deriv]
+  apply <span data-d="318">div_neg_of_neg_of_pos</span> _ (by positivity)
+  have h1x : (0 : <span data-d="41">ℝ</span>) &lt; 1 + x := by linarith
+  obtain ⟨u, hu⟩ : ∃ u, u = (1 + x) ^ (ρ - 1) := ⟨_, <span data-d="245">rfl</span>⟩
+  have hu0 : 0 &lt; u := by rw [hu]; positivity
+  have hpow : (1 + x) ^ ρ = u * (1 + x) := by
+    rw [hu, <span data-d="264">Real.rpow_sub_one</span> h1x.ne&#x27;, <span data-d="730">div_mul_cancel₀</span> _ h1x.ne&#x27;]
+  have hinv : u * (1 + x) ^ (1 - ρ) = 1 := by
+    rw [hu, ← <span data-d="810">Real.rpow_add</span> h1x, show ρ - 1 + (1 - ρ) = 0 by ring, <span data-d="1026">Real.rpow_zero</span>]
+  have hB : (1 + x) ^ (1 - ρ) &lt; 1 + (1 - ρ) * x :=
+    <span data-d="1187">rpow_one_add_lt_one_add_mul_self</span> (by linarith) hx0.ne&#x27; (by linarith) (by linarith)
+  have hgt : 1 &lt; u * (1 + (1 - ρ) * x) := by
+    have := <span data-d="513">mul_lt_mul_of_pos_left</span> hB hu0; linarith
+  rw [hpow, ← hu]
+  nlinarith</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="trust.html#DEF-24" title="Oligarchy and democracy of equal size">DEF-24 <span>R, lambda_O, phi</span></a><a class="chip" href="dep_graph.html#RES-33" title="Range of deterring budgets">RES-33 <span>eq:od_budget</span></a><a class="chip" href="appendix-od_cs.html#step:prop:od_peace:capacity" title="Peace at capacity">STEP-14 <span>od_peace, part 1</span></a><a class="chip" href="appendix-od_tax.html#eq:slack_identity" title="Peace as nonnegative slacks">RES-35 <span>slacks &gt;= 0</span></a><a class="chip" href="appendix-od_cs.html#eq:cs_olig" title="Slacks of the two deterrence conditions">DEF-25 <span>M_O, M_D</span></a><a class="chip" href="appendix-od_cs.html#step:lem:od_statics:cases" title="Willingness to arm, rewritten">STEP-16 <span>phi - 1 identity</span></a><a class="chip" href="dep_graph.html#RES-14" title="War payoffs at a zero tax">RES-14 <span>post-war Pi, w</span></a><a class="chip" href="appendix-preliminaries.html#eq:normalised-income" title="Peace income">RES-20 <span>pi(tau)</span></a><a class="chip" href="appendix-preliminaries.html#eq:strength-ratio" title="The peacetime share">RES-22 <span>sigma formula</span></a><a class="chip" href="trust.html#DEF-21" title="Normalised payoffs of identical oligarchies">DEF-21 <span>pi, omega, lambda</span></a><a class="chip" href="trust.html#DEF-22" title="Peacetime share of full strength">DEF-22 <span>sigma(tau)</span></a><a class="chip" href="appendix-preliminaries.html#par:full_mobilisation" title="Democratic income and capacity">RES-56 <span>I^D(0) in delta</span></a><a class="chip" href="proof-optimal_number_firms.html#eq:pf_elast" title="Formulas of the marginal costs">RES-12 <span>eps formulas</span></a><a class="chip" href="dep_graph.html#RES-09" title="Democratic equilibrium">RES-09 <span>w^D, l^D, N^D</span></a><a class="chip" href="trust.html#DEF-06" title="Elite share and total labour share">DEF-06 <span>nu, psi</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a><a class="chip" href="dep_graph.html#ML-06" title="Bernoulli&#x27;s inequality, real exponent">ML-06 <span>Bernoulli&#x27;s inequality, real exponent</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a><a class="chip assumption" href="trust.html#A3">A3 <span>Capacity below the strength-maximising tax</span></a><a class="chip assumption" href="trust.html#A4">A4 <span>Patience</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-61">RES-61 in the dependency graph</a></div></div></div></details>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(5)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-5"><span class="math inline">\tau\text{,}</span> <span class="math inline">\tau^R\text{,}</span> <span class="math inline">\tau^s</span></a></td><td>tax, revenue-maximising and strength-maximising tax</td></tr><tr><td><a href="appendix-notation.html#notation-15"><span class="math inline">\pi(\tau)</span></a></td><td>elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-20"><span class="math inline">R</span></a></td><td>relative strength <span class="math inline">\bar s^O(N)/\bar s^D</span></td></tr><tr><td><a href="appendix-notation.html#notation-21"><span class="math inline">\omega_O\text{,}</span> <span class="math inline">\lambda_O</span></a></td><td>next to a democracy: elite’s prize (<span class="math inline">=\omega\text{)}</span> and payoff from defeat <span class="math inline">I^D(0)/\Pi(0,N;P)</span></td></tr><tr><td><a href="appendix-notation.html#notation-22"><span class="math inline">\varphi</span></a></td><td>democracy’s willingness to arm, <span class="math inline">\big(I^D(0)-w(0,N;2P)\big)/\big(I^D(0)-w^D\big)</span></td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> A larger democracy fields a larger army, which lowers the budget share that deters the elite, but it also enlarges the elite’s prize. Since the democracy arms only as far as the loss it averts justifies, a large enough democracy prefers war to deterrence.</p>
+</div>
+<div class="argument">
+<p>The share that deters the elite at the tax <span class="math inline">\tau</span> is the left-hand side of (<span class="xref ext" data-eq="eq:od_budget">10</span>) with <span class="math inline">R/P_D</span> in place of <span class="math inline">R\text{.}</span> Besides the factor <span class="math inline">1/P_D\text{,}</span> only <span class="math inline">\omega_O</span> depends on <span class="math inline">P_D\text{,}</span> so that with <span class="math inline">u=P_D/(1-\nu)</span> the share is proportional to <span class="math inline">(\omega_O-\pi(\tau))/u\text{,}</span> where <span class="math inline">\omega_O=(1+u)^\rho\text{.}</span> The derivative of this ratio has the sign of <span class="math inline">\pi(\tau)-(1+u)^{\rho-1}\big(1+(1-\rho)u\big)\text{,}</span> which is negative, since <span class="math inline">(1+u)^{1-\rho}&lt;1+(1-\rho)u</span> and <span class="math inline">\pi(\tau)\leq1\text{.}</span></p>
+<p>For the second claim, as in Step <a class="xref" href="appendix-od_cs.html#step:lem:tax_cap:ineq">1</a> of the proof of Lemma <a class="xref" href="appendix-od_cs.html#lem:tax_cap">B.11</a>, (<span class="xref ext" data-eq="eq:od_budget">10</span>) requires <span class="math inline">\omega_O-\pi(\tau)&lt;\varphi\big(\pi(\tau)-\lambda_O\big)</span> and hence <span class="math inline">\omega_O&lt;1+\varphi&lt;2+\frac{(1-\alpha\eta)(1-\delta)}{\delta}\text{,}</span> which fails at the sizes of the lemma.</p>
+</div>
+<p> ◻</p>
+</div>
+</div>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

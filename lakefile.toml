@@ -1,0 +1,20 @@
+name = "DemOlig"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["DemOlig"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header.license = "Released under Apache 2.0 license as described in the file LICENSE."
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "DemOlig"

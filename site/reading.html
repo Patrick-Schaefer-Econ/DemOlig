@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a Lean statement</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1>How to read a Lean statement</h1>
+<h2 id="g:first"><span class="secnum">1</span>A first statement</h2>
+<p>Equation (<span class="xref ext" data-eq="eq:olig_wage">3</span>) of the paper gives the wage behind an entry barrier. In Lean it is the theorem <code class="lean-inline"><span data-d="565">wage_eq</span></code>:</p>
+<div class="decl"><div class="decl-name"><code>wage_eq</code><a class="loc" href="src-DemOlig.Economy.html#L675-L687" title="The source, lines 675–687">DemOlig/Economy.lean:675</a></div><pre class="lean"><code>theorem <span data-d="565">wage_eq</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="224">Ico</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="193">p.wage</span> τ N P = (1 - τ) ^ (1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>)) *
+      ((N / P) / (1 - N / P) * (<span data-d="192">p.ψ</span> τ / ((1 - <span data-d="188">p.η</span>) * (1 - τ)))) ^ (1 - <span data-d="171">p.ρ</span>)</code></pre></div>
+<p>Read it as follows.</p>
+<ul>
+<li><p><code class="lean-inline">theorem <span data-d="565">wage_eq</span></code> names the result. Its proof follows in the file after <code class="lean-inline">:=</code>; here it is cut off, since Lean has checked it.</p></li>
+<li><p>Arguments in braces, <code class="lean-inline">{τ N P : <span data-d="41">ℝ</span>}</code>, are the variables the statement is about: real numbers <span class="math inline">\tau\text{,}</span> <span class="math inline">N\text{,}</span> <span class="math inline">P\text{.}</span> Braces mean that Lean infers them where the theorem is used; for the reader they are simply “for all <span class="math inline">\tau,N,P\in\mathbb R</span>”.</p></li>
+<li><p>Arguments in parentheses are the hypotheses, each with a name used in the proof: <code class="lean-inline">(hτ : τ ∈ <span data-d="224">Ico</span> 0 1)</code> is <span class="math inline">\tau\in[0,1)\text{,}</span> <code class="lean-inline">(hN : 0 &lt; N)</code> and <code class="lean-inline">(hNP : N &lt; P)</code> are <span class="math inline">0&lt;N&lt;P\text{.}</span> A theorem holds for all values of its variables that satisfy all of its hypotheses.</p></li>
+<li><p>After the last colon comes the conclusion, here an equation. <code class="lean-inline"><span data-d="193">p.wage</span> τ N P</code> is the wage <span class="math inline">w(\tau,N;P)\text{:}</span> where the paper leaves out an argument that is held fixed, Lean writes it, in the order tax (or capacity), firm number, budget, population; <code class="lean-inline">N / P</code> is the elite share <span class="math inline">\nu\text{;}</span> <code class="lean-inline">x ^ y</code> is the real power <span class="math inline">x^y\text{;}</span> <code class="lean-inline"><span data-d="9">p.α</span></code>, <code class="lean-inline"><span data-d="188">p.η</span></code>, <code class="lean-inline"><span data-d="171">p.ρ</span></code> are the parameters <span class="math inline">\alpha\text{,}</span> <span class="math inline">\eta</span> and <span class="math inline">\rho\text{.}</span></p></li>
+</ul>
+<p>Two things are not visible in the box. Each file declares <code class="lean-inline">variable (p : <span data-d="0">Params</span>)</code> once at the top, so every statement is also “for all parameters <code class="lean-inline">p</code>”; a value <code class="lean-inline">p : <span data-d="0">Params</span></code> is a choice of <span class="math inline">\alpha,\eta,\gamma</span> satisfying <a href="trust.html#A1">A1</a>. And each file opens the namespaces <code class="lean-inline"><span data-d="470">Set</span></code>, <code class="lean-inline"><span data-d="472">Filter</span></code> and <code class="lean-inline">Topology</code>, so that <code class="lean-inline"><span data-d="224">Ico</span></code> stands for <code class="lean-inline"><span data-d="224">Set.Ico</span></code>.</p>
+<h2 id="g:vocabulary"><span class="secnum">2</span>The vocabulary</h2>
+<p><strong>Logic.</strong> The symbols are the usual ones: <code class="lean-inline">∀ x, A</code> (for all), <code class="lean-inline">∃ x, A</code> (there is), <code class="lean-inline">∃! x, A</code> (there is exactly one), <code class="lean-inline">A ∧ B</code>, <code class="lean-inline">A ∨ B</code>, <code class="lean-inline">¬ A</code>, <code class="lean-inline">A → B</code> (if <span class="math inline">A</span> then <span class="math inline">B\text{;}</span> a chain <code class="lean-inline">A → B → C</code> means “if <span class="math inline">A</span> and <span class="math inline">B</span> then <span class="math inline">C</span>”), <code class="lean-inline">A ↔ B</code>. Bounded quantifiers abbreviate a membership: <code class="lean-inline">∀ δ ∈ <span data-d="355">Ioc</span> 0 1, A</code> is “for all <span class="math inline">\delta\in(0,1]\text{,}</span> <span class="math inline">A</span>”. A conclusion of several parts is a conjunction, <code class="lean-inline">A ∧ B ∧ C</code>. A statement of type <code class="lean-inline">Prop</code> is a proposition; a definition whose value is a <code class="lean-inline">Prop</code>, such as <code class="lean-inline"><span data-d="1219">IsRestrictedEq</span> τ N P w</code>, is a predicate: it says what it means for <code class="lean-inline">w</code> to be an equilibrium wage, and is true or false.</p>
+<p><strong>Functions and sets.</strong> <code class="lean-inline">fun t ↦ e</code> is the function <span class="math inline">t\mapsto e\text{,}</span> so <code class="lean-inline">(fun t ↦ <span data-d="194">p.barrierStrength</span> t N P)</code> is <span class="math inline">s(\cdot,N)\text{.}</span> Intervals are <code class="lean-inline"><span data-d="217">Ioo</span> a b</code> <span class="math inline">=(a,b)\text{,}</span> <code class="lean-inline"><span data-d="257">Icc</span> a b</code> <span class="math inline">=[a,b]\text{,}</span> <code class="lean-inline"><span data-d="224">Ico</span> a b</code> <span class="math inline">=[a,b)\text{,}</span> <code class="lean-inline"><span data-d="355">Ioc</span> a b</code> <span class="math inline">=(a,b]\text{,}</span> <code class="lean-inline"><span data-d="88">Ioi</span> a</code> <span class="math inline">=(a,\infty)\text{.}</span> <code class="lean-inline">{x | A}</code> is the set of <code class="lean-inline">x</code> with <span class="math inline">A\text{,}</span> and <code class="lean-inline">f &#x27;&#x27; S</code> is the image of the set <span class="math inline">S</span> under <span class="math inline">f\text{.}</span> A pair is an element of <code class="lean-inline"><span data-d="41">ℝ</span> × <span data-d="41">ℝ</span></code>; its components are <code class="lean-inline">x.1</code> and <code class="lean-inline">x.2</code>. <code class="lean-inline"><span data-d="72">Fin</span> 2</code> is the set <span class="math inline">\{0,1\}</span> of the two nations of a contest; for a nation <code class="lean-inline">i</code>, <code class="lean-inline"><span data-d="76">i.rev</span></code> is the other one. A function on <code class="lean-inline"><span data-d="72">Fin</span> 2</code> is a pair indexed by nations, written <code class="lean-inline">![a, b]</code>.</p>
+<p><strong>Numbers.</strong> All economic quantities are real numbers (<code class="lean-inline"><span data-d="41">ℝ</span></code>); periods of the dynamic results are natural numbers (<code class="lean-inline"><span data-d="40">ℕ</span></code>). <code class="lean-inline">x ^ (2 : <span data-d="40">ℕ</span>)</code>, written <code class="lean-inline">x ^ 2</code>, is a natural power; <code class="lean-inline">x ^ y</code> with a real <code class="lean-inline">y</code> is the real power (<code class="lean-inline"><span data-d="1257">Real.rpow</span></code>), which is the paper’s <span class="math inline">x^y</span> for <span class="math inline">x&gt;0\text{.}</span> <code class="lean-inline"><span data-d="37">Real.log</span></code>, <code class="lean-inline"><span data-d="39">Real.exp</span></code> are <span class="math inline">\ln</span> and <span class="math inline">\exp\text{.}</span></p>
+<p><strong>Analysis.</strong> The names come from Mathlib, Lean’s library of mathematics.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Lean</th>
+<th style="text-align: left;">meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="248">StrictMonoOn</span> f S</code>, <code class="lean-inline"><span data-d="223">StrictAntiOn</span> f S</code></td>
+<td style="text-align: left;"><span class="math inline">f</span> strictly increasing (decreasing) on <span class="math inline">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="838">MonotoneOn</span> f S</code>, <code class="lean-inline"><span data-d="543">AntitoneOn</span> f S</code></td>
+<td style="text-align: left;"><span class="math inline">f</span> weakly increasing (decreasing) on <span class="math inline">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="258">ContinuousOn</span> f S</code></td>
+<td style="text-align: left;"><span class="math inline">f</span> continuous on <span class="math inline">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="17">HasDerivAt</span> f d x</code></td>
+<td style="text-align: left;"><span class="math inline">f</span> is differentiable at <span class="math inline">x</span> with <span class="math inline">f&#x27;(x)=d</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="365">IsMaxOn</span> f S x</code></td>
+<td style="text-align: left;"><span class="math inline">x</span> maximises <span class="math inline">f</span> on <span class="math inline">S</span> (<span class="math inline">f(y)\le f(x)</span> for <span class="math inline">y\in S\text{)}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="450">IsGreatest</span> S v</code>, <code class="lean-inline"><span data-d="34">IsLeast</span> S v</code></td>
+<td style="text-align: left;"><span class="math inline">v</span> is the largest (smallest) element of <span class="math inline">S</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="18">Tendsto</span> f (<span data-d="19">𝓝</span>[&lt;] 1) <span data-d="20">atTop</span></code></td>
+<td style="text-align: left;"><span class="math inline">f(t)\to\infty</span> as <span class="math inline">t\to1^-</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code class="lean-inline"><span data-d="18">Tendsto</span> f (<span data-d="19">𝓝</span> a) (<span data-d="19">𝓝</span> b)</code></td>
+<td style="text-align: left;"><span class="math inline">f(t)\to b</span> as <span class="math inline">t\to a</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Definitions.</strong> A <code class="lean-inline">def</code> introduces a new name with its defining expression; a <code class="lean-inline">noncomputable def</code> is the same for an object Lean cannot compute, such as a real number defined by a property. A <code class="lean-inline">structure</code> bundles several data (and possibly proofs) into one object; <code class="lean-inline"><span data-d="0">Params</span></code> and <code class="lean-inline"><span data-d="71">Contest</span></code> are structures. In the boxes, the body of a definition is shown, since it is part of what the definition says.</p>
+<h2 id="g:quantifiers"><span class="secnum">3</span>Quantifier order</h2>
+<p>The order of the quantifiers is part of the statement: an object chosen after <code class="lean-inline">∃</code> may depend on everything quantified to its left and must work for everything quantified to its right. Lemma <a class="xref" href="appendix-oo_asym.html#lem:size">B.10</a>, part 2, says that oligarchies of sufficiently different size are at war “at every capacity”. In Lean:</p>
+<div class="decl"><div class="decl-name"><code>lem_size</code><a class="loc" href="src-DemOlig.Contest.OligOligCompStat.html#L1159-L1185" title="The source, lines 1159–1185">DemOlig/Contest/OligOligCompStat.lean:1159</a></div><pre class="lean"><code>theorem <span data-d="786">lem_size</span> :
+    (∀ {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>} {δ : <span data-d="41">ℝ</span>}, (∀ k, 0 &lt; N k) → (∀ k, N k &lt; P k) → δ ∈ <span data-d="217">Ioo</span> 0 1 →
+      δ ≤ <span data-d="23">p.τs</span> → (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span> →
+        δ ≤ <span data-d="114">p.sizeConstBar</span> / ((1 + P 1 / P 0) ^ <span data-d="171">p.ρ</span> - 1)) ∧
+    ∀ δ ∈ <span data-d="355">Ioc</span> 0 <span data-d="23">p.τs</span>, ∃ r₀ : <span data-d="41">ℝ</span>, ∀ {N P : <span data-d="72">Fin</span> 2 → <span data-d="41">ℝ</span>}, (∀ k, 0 &lt; N k) → (∀ k, N k &lt; P k) →
+      r₀ &lt; P 1 / P 0 → ¬ (<span data-d="84">p.contest</span> (<span data-d="138">oligarchies</span> N P δ)).<span data-d="588">Peace</span></code></pre></div>
+<p>The second conjunct reads: for every <span class="math inline">\delta\in(0,\tau^s]</span> there is a size ratio <span class="math inline">r_0</span> such that for all firm numbers and populations with <span class="math inline">P_2/P_1&gt;r_0</span> there is no peace. So <span class="math inline">r_0</span> may depend on <span class="math inline">\delta</span> and the parameters, but not on the firm numbers or the populations: the bound is uniform in them, which is the strong reading of the lemma. For every existential of every statement, the dependency graph says, under “Quantifiers”, what the witness may depend on.</p>
+<h2 id="g:junk"><span class="secnum">4</span>Objects defined by a property, and junk values</h2>
+<p>Lean’s functions are total: <code class="lean-inline">x / 0</code> is <span class="math inline">0\text{,}</span> <code class="lean-inline"><span data-d="37">Real.log</span> 0</code> is <span class="math inline">0\text{,}</span> and a real power of a negative number is some number that is not the paper’s power. A definition therefore always has a value, also where the paper’s object does not exist. This is harmless as long as every theorem states the paper’s domain, and every theorem here does: wherever a statement divides, takes a logarithm or raises to a real power, its hypotheses make the denominator nonzero and the argument or base positive.</p>
+<p>Objects the paper introduces as “the unique <span class="math inline">x</span> with …” (the profit of the firm’s problem, an equilibrium wage, the peak <span class="math inline">\tau^s\text{)}</span> are defined with <code class="lean-inline"><span data-d="7">theUnique</span></code>: <code class="lean-inline"><span data-d="7">theUnique</span> q</code> is the unique <code class="lean-inline">x</code> with <code class="lean-inline">q x</code> if there is exactly one, and a default value otherwise.</p>
+<div class="decl"><div class="decl-name"><code>theUnique</code><a class="loc" href="src-DemOlig.Basic.html#L45-L47" title="The source, lines 45–47">DemOlig/Basic.lean:45</a></div><pre class="lean"><code>noncomputable def <span data-d="7">theUnique</span> {X : Type*} [<span data-d="1262">Inhabited</span> X] (q : X → Prop) : X := by
+  classical
+  exact if h : ∃! x, q x then h.exists.choose else default</code></pre></div>
+<p>The wage is defined in this way, as the unique wage of the equilibrium with restricted entry, and not by its closed form:</p>
+<div class="decl"><div class="decl-name"><code>wage</code><a class="loc" href="src-DemOlig.Economy.html#L467-L467" title="The source, lines 467–467">DemOlig/Economy.lean:467</a></div><pre class="lean"><code>noncomputable def <span data-d="193">wage</span> (τ N P : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := <span data-d="7">theUnique</span> (<span data-d="1219">p.IsRestrictedEq</span> τ N P)</code></pre></div>
+<p>Its closed form <code class="lean-inline"><span data-d="565">wage_eq</span></code> (Section <a href="#g:first">1</a>) is then a theorem, proved from the firm’s problem, the army’s problem and market clearing. Had the paper’s formula been wrong, <code class="lean-inline"><span data-d="565">wage_eq</span></code> could not have been proved; a wrong closed form cannot silently change what the later statements are about. Every theorem about such an object carries hypotheses under which the defining property has exactly one solution, here <code class="lean-inline"><span data-d="1258">existsUnique_isRestrictedEq</span></code>.</p>
+<h2 id="g:checking"><span class="secnum">5</span>What “proved” means, and how to check it</h2>
+<p>Lean accepts a theorem only with a proof that its kernel has checked step by step. What a proof may assume beyond the rules of logic is listed by <code>#print axioms</code>. For every goal theorem of the library, the file <code>Axioms.lean</code> prints exactly <code class="lean-inline">[<span data-d="1259">propext</span>, <span data-d="1260">Classical.choice</span>, <span data-d="1261">Quot.sound</span>]</code>: propositional extensionality, the axiom of choice and the soundness of quotients, the standard foundations of classical mathematics in Lean. No theorem depends on <code class="lean-inline">sorry</code> (an unproved placeholder) or on an axiom of this project. To check this independently, run from the root folder of the formalisation</p>
+<pre><code>lake exe cache get          # the pre-built Mathlib
+lake build                  # checks every proof of the library
+lake env lean Axioms.lean   # the axioms of every goal theorem</code></pre>
+<p>What Lean cannot check is that a definition means what the paper means, and that a statement says what the paper says. That is what the statements under every result of the appendix, and the page <a href="trust.html">What you need to trust</a>, are for.</p>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

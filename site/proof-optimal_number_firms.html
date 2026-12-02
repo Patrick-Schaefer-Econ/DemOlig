@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.2 Optimal Number of Firms</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1 id="proof:optimal_number_firms"><span class="secnum">B.2</span> Optimal Number of Firms</h1>
+<div class="result lemma" id="lem:optimal_firms"><p><a class="head" href="#lem:optimal_firms">Lemma B.2</a> (Optimal number of firms). For every feasible budget <span class="math inline">B&gt;0\text{,}</span> <span class="math inline">I^O(\cdot,B)</span> has a unique maximiser <span class="math inline">N^O(B)\leq(1-\rho)P\text{,}</span> which increases strictly in <span class="math inline">B</span> and tends to zero as <span class="math inline">B</span> does. If the initial elite satisfies <span class="math inline">0&lt;N_{-1}\leq(1-\rho)P</span> and every budget <span class="math inline">B_t</span> is feasible, then <span class="math inline">N_t=\max\{N_{t-1},N^O(B_t)\}\text{.}</span></p>
+</div><details class="lean" id="lean-RES-13"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_optimal_firms</span><span class="sum-status">RES-13 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms</code><a class="loc" href="src-DemOlig.Regimes.html#L1980-L1993" title="The source, lines 1980–1993">DemOlig/Regimes.lean:1980</a></div><pre class="lean"><code>theorem <span data-d="354">lem_optimal_firms</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    (∀ B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P),
+      (∃! N, <span data-d="356">p.IsEliteOptimal</span> δ B P N) ∧ <span data-d="199">p.optimalFirms</span> δ B P ≤ (1 - <span data-d="171">p.ρ</span>) * P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+    <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) ∧
+    ∀ (B : <span data-d="40">ℕ</span> → <span data-d="41">ℝ</span>) (Ninit : <span data-d="41">ℝ</span>), (∀ t, B t ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) →
+      Ninit ∈ <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P) →
+      (∃! N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N) ∧
+      ∀ N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N →
+        ∀ t, N t = max (<span data-d="42">inherited</span> Ninit N t) (<span data-d="199">p.optimalFirms</span> δ (B t) P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="354">lem_optimal_firms</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    (∀ B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P),
+      (∃! N, <span data-d="356">p.IsEliteOptimal</span> δ B P N) ∧ <span data-d="199">p.optimalFirms</span> δ B P ≤ (1 - <span data-d="171">p.ρ</span>) * P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+    <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) ∧
+    ∀ (B : <span data-d="40">ℕ</span> → <span data-d="41">ℝ</span>) (Ninit : <span data-d="41">ℝ</span>), (∀ t, B t ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) →
+      Ninit ∈ <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P) →
+      (∃! N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N) ∧
+      ∀ N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N →
+        ∀ t, N t = max (<span data-d="42">inherited</span> Ninit N t) (<span data-d="199">p.optimalFirms</span> δ (B t) P) := by
+  obtain ⟨hmono, hlim⟩ := <span data-d="358">p.lem_optimal_firms_step4</span> hδ hP
+  refine ⟨fun B hB ↦ ?_, hmono, hlim, fun B Ninit hB hN ↦ <span data-d="359">p.lem_optimal_firms_step5</span> hδ hP hB hN⟩
+  obtain ⟨hE, -, -, -, -, hle⟩ := <span data-d="54">p.lem_optimal_firms_step3_3</span> hδ hP hB
+  exact ⟨hE, hle⟩</code></pre></details></div><div class="remark"><div class="remark-text"><p>A feasible budget is one that some firm number can finance at a tax of at most <span class="math inline">\delta\text{;}</span> by step 3 these are the budgets in <span class="math inline">(0,B^{\max}]\text{,}</span> where <span class="math inline">B^{\max}=</span> <code class="lean-inline"><span data-d="53">p.maxFeasibleBudget</span> δ P</code> is the largest budget that <span class="math inline">(1-\rho)P</span> firms can finance. The four conjuncts are the four claims of the lemma: the unique maximiser below <span class="math inline">(1-\rho)P\text{,}</span> its strict increase, its limit zero, and the path <span class="math inline">N_t=\max\{N_{t-1},N^O(B_t)\}</span> of the elite’s unique choice. The last takes an inherited elite of at most <span class="math inline">(1-\rho)P\text{,}</span> as the lemma does. (POP) is not used. The proof assembles the steps below. Follows the paper directly.</p></div><div class="aud" id="AUD-19"><div class="aud-head"><b>AUD-19</b> <span class="aud-class">as in the paper</span></div><dl><dt>The paper</dt><dd>if 0 &lt; N₋₁ ≤ (1−ρ)P and every budget is feasible, N_t = max{N_{t−1}, N^O(B_t)}</dd><dt>The formalisation</dt><dd>stated for 0 &lt; N₋₁ ≤ (1−ρ)P, the invariant of the proof&#x27;s induction</dd></dl></div></div><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing" title="Single crossing of the elite&#x27;s income">STEP-03 <span>optimal firms, step 4</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:statics" title="Comparative statics of the optimal firm number">STEP-36 <span>optimal firms, step 5</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:inherited" title="The inherited elite">STEP-37 <span>optimal firms, step 6</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="trust.html#DEF-15" title="Elite-optimal number of firms">DEF-15 <span>N^O(B)</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#RES-13">RES-13 in the dependency graph</a></div></div></div></details>
+<details class="symbols"><summary>Symbols used in the proof <span class="count">(4)</span></summary><table class="symbols-table"><tbody><tr><td><a href="appendix-notation.html#notation-5"><span class="math inline">\tau\text{,}</span> <span class="math inline">\tau^R\text{,}</span> <span class="math inline">\tau^s</span></a></td><td>tax, revenue-maximising and strength-maximising tax</td></tr><tr><td><a href="appendix-notation.html#notation-6"><span class="math inline">\psi(\tau)</span></a></td><td>total labour share of output, <span class="math inline">(1-\alpha)\eta(1-\tau)+(1-\gamma)\tau</span></td></tr><tr><td><a href="appendix-notation.html#notation-7"><span class="math inline">w(\tau,N;P)\text{,}</span> <span class="math inline">\Pi(\tau,N;P)</span></a></td><td>wage and profit when all revenue goes to the military</td></tr><tr><td><a href="appendix-notation.html#notation-11"><span class="math inline">N^O(B)\text{,}</span> <span class="math inline">\varepsilon_\tau\text{,}</span> <span class="math inline">\varepsilon_N</span></a></td><td>elite-optimal firm number; marginal cost of the tax and of the entry margin</td></tr></tbody></table></details>
+<div class="aligned-proof">
+<div class="proof">
+<p><em>Proof of Lemma <a class="xref" href="proof-optimal_number_firms.html#lem:optimal_firms">B.2</a>.</em></p>
+<div class="idea"><p><span class="idea-head">Idea.</span> The elite can raise its budget through two margins, a higher tax and more firms, and each margin raises revenue only while its marginal cost is below one. At a given budget, every firm admitted raises the marginal cost of entry and, by lowering the tax that the budget requires, lowers the marginal cost of the tax. The elite admits firms exactly while the tax is the dearer margin, and since the two costs move in opposite directions, they cross once.</p>
+</div>
+<details class="step-graph"><summary>How the steps use each other</summary><p class="note">Each arc leads from a step to a later or earlier step that uses it; a use implied by others is left out.</p><div class="sg"><svg class="sg-arcs" width="64" height="168" viewBox="0 0 64 168" aria-hidden="true"><defs><marker id="sg-arrow-0" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs><path data-a="0" data-b="1" d="M56 14C41.3333 14 41.3333 38 56 38" marker-end="url(#sg-arrow-0)"/><path data-a="1" data-b="2" d="M56 42C41.3333 42 41.3333 66 56 66" marker-end="url(#sg-arrow-0)"/><path data-a="2" data-b="3" d="M56 70C41.3333 70 41.3333 94 56 94" marker-end="url(#sg-arrow-0)"/><path data-a="3" data-b="4" d="M56 98C41.3333 98 41.3333 122 56 122" marker-end="url(#sg-arrow-0)"/><path data-a="4" data-b="5" d="M56 126C41.3333 126 41.3333 150 56 150" marker-end="url(#sg-arrow-0)"/><circle cx="56" cy="14" r="3"/><circle cx="56" cy="42" r="3"/><circle cx="56" cy="70" r="3"/><circle cx="56" cy="98" r="3"/><circle cx="56" cy="126" r="3"/><circle cx="56" cy="154" r="3"/></svg><ol class="sg-rows"><li data-i="0"><a href="#step:lem:optimal_firms:costs"><span class="sg-num">1</span> both costs rise</a></li><li data-i="1"><a href="#step:lem:optimal_firms:tax"><span class="sg-num">2</span> the tax</a></li><li data-i="2"><a href="#step:lem:optimal_firms:feasible"><span class="sg-num">3</span> feasible budgets</a></li><li data-i="3"><a href="#step:lem:optimal_firms:crossing"><span class="sg-num">4</span> single crossing</a></li><li data-i="4"><a href="#step:lem:optimal_firms:statics"><span class="sg-num">5</span> comparative statics</a></li><li data-i="5"><a href="#step:lem:optimal_firms:inherited"><span class="sg-num">6</span> the inherited elite</a></li></ol></div></details>
+<p>With <span class="math inline">T=0</span> the budget is <span class="target" id="eq:budget_identity"></span><span class="math display">\begin{equation*}
+        B \;=\; \frac{\tau}{1-\tau}\;\frac{N}{1-\eta}\;\Pi(\tau,N;P),
+        \tag{B.12}
+\end{equation*}</span> and by (<span class="xref ext" data-eq="eq:olig_wage">3</span>) the elite’s income is separable in the two margins, <span class="math display">\begin{equation*}
+        \ln \Pi(\tau,N;P) = \Big(\frac{1}{1-\alpha\eta}+\rho\Big)\ln(1-\tau)-\rho\ln\psi(\tau)
+        -\rho\ln\frac{\nu}{1-\nu}+\rho\ln(1-\eta).
+\end{equation*}</span> With <span class="math inline">\psi&#x27;:=(1-\gamma)-(1-\alpha)\eta</span> the slope of the affine function <span class="math inline">\psi\text{,}</span> the marginal costs of Section <span class="xref ext" title="Section 3.2 of the paper">3.2</span> are <span class="target" id="eq:pf_elast"></span><span class="math display">\begin{align*}
+        \varepsilon_\tau(\tau) &amp; = -\frac{\partial \ln \Pi}{\partial\ln\frac{\tau}{1-\tau}} = \Big(\frac{1}{1-\alpha\eta}+\rho\Big)\tau+\rho\,\frac{\tau(1-\tau)\psi&#x27;}{\psi(\tau)},
+        \tag{B.13} \\
+        \varepsilon_N(N) &amp; = -\frac{\partial\ln \Pi}{\partial\ln N} = \frac{\rho}{1-\nu}. \notag
+\end{align*}</span> The first is the profit lost to taxation net of the wage relief the tax brings, the second the profit lost to the wage bidding of entrants. By (<a class="xref" href="proof-optimal_number_firms.html#eq:budget_identity" data-eq="eq:budget_identity">B.12</a>) the budget has the elasticities <span class="math inline">1-\varepsilon_\tau</span> and <span class="math inline">1-\varepsilon_N</span> with respect to <span class="math inline">\frac{\tau}{1-\tau}</span> and <span class="math inline">N\text{,}</span> so a margin raises revenue precisely while its cost is below one.</p>
+<div class="step">
+<div class="claim" id="step:lem:optimal_firms:costs"><p><a class="head" href="#step:lem:optimal_firms:costs">Step 1</a> (both costs rise). <em><span class="math inline">\varepsilon_N</span> rises strictly in <span class="math inline">N</span> from <span class="math inline">\rho</span> to <span class="math inline">\infty</span> and equals one at <span class="math inline">N=(1-\rho)P\text{.}</span> <span class="math inline">\varepsilon_\tau</span> rises strictly from <span class="math inline">\varepsilon_\tau(0)=0</span> to <span class="math inline">\varepsilon_\tau(1)&gt;1</span> and equals one at a single tax <span class="math inline">\tau^R\text{,}</span> which depends neither on <span class="math inline">N</span> nor on <span class="math inline">P\text{.}</span> Hence <span class="math inline">\Pi</span> falls strictly in the tax, and the budget <span class="math inline">B(\cdot,N)</span> rises strictly from zero up to <span class="math inline">\tau^R</span> and falls strictly after it.</em></p>
+</div><details class="lean" id="lean-STEP-01"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_optimal_firms_step1_1, lem_optimal_firms_step1_2, lem_optimal_firms_step1_3, lem_optimal_firms_step1_4</span><span class="sum-status">STEP-01 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step1_1</code><a class="loc" href="src-DemOlig.Regimes.html#L701-L720" title="The source, lines 701–720">DemOlig/Regimes.lean:701</a></div><pre class="lean"><code>theorem <span data-d="407">lem_optimal_firms_step1_1</span> :
+    <span data-d="248">StrictMonoOn</span> <span data-d="200">p.εN</span> (<span data-d="217">Ioo</span> 0 1) ∧ <span data-d="18">Tendsto</span> <span data-d="200">p.εN</span> (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> <span data-d="171">p.ρ</span>) ∧
+      <span data-d="18">Tendsto</span> <span data-d="200">p.εN</span> (<span data-d="19">𝓝</span>[&lt;] 1) <span data-d="20">atTop</span> ∧ <span data-d="200">p.εN</span> (1 - <span data-d="171">p.ρ</span>) = 1</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="407">lem_optimal_firms_step1_1</span> :
+    <span data-d="248">StrictMonoOn</span> <span data-d="200">p.εN</span> (<span data-d="217">Ioo</span> 0 1) ∧ <span data-d="18">Tendsto</span> <span data-d="200">p.εN</span> (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> <span data-d="171">p.ρ</span>) ∧
+      <span data-d="18">Tendsto</span> <span data-d="200">p.εN</span> (<span data-d="19">𝓝</span>[&lt;] 1) <span data-d="20">atTop</span> ∧ <span data-d="200">p.εN</span> (1 - <span data-d="171">p.ρ</span>) = 1 := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  refine ⟨fun x _ y hy hxy ↦ ?_, ?_, ?_, ?_⟩
+  · exact <span data-d="475">div_lt_div_of_pos_left</span> hρ (<span data-d="237">sub_pos</span>.2 hy.2) (by linarith)
+  · have h : <span data-d="430">ContinuousAt</span> <span data-d="200">p.εN</span> 0 :=
+      continuousAt_const.div (continuousAt_const.sub <span data-d="260">continuousAt_id</span>) (by norm_num)
+    have h&#x27; := h.tendsto.mono_left (<span data-d="445">nhdsWithin_le_nhds</span> (s := <span data-d="88">Ioi</span> 0))
+    simpa [<span data-d="200">εN</span>] using h&#x27;
+  · have h1 : <span data-d="18">Tendsto</span> (fun t : <span data-d="41">ℝ</span> ↦ 1 - t) (<span data-d="19">𝓝</span>[&lt;] 1) (<span data-d="19">𝓝</span>[&gt;] 0) := by
+      refine <span data-d="392">tendsto_nhdsWithin_iff</span>.2 ⟨?_, ?_⟩
+      · exact ((continuous_const.sub <span data-d="462">continuous_id</span>).tendsto&#x27; (1 : <span data-d="41">ℝ</span>) 0 (by simp)).mono_left
+          <span data-d="445">nhdsWithin_le_nhds</span>
+      · filter_upwards [<span data-d="446">self_mem_nhdsWithin</span>] with t ht
+        exact <span data-d="237">sub_pos</span>.2 (show t &lt; 1 from ht)
+    have h := (tendsto_inv_nhdsGT_zero.comp h1).const_mul_atTop hρ
+    refine h.congr fun t ↦ ?_
+    simp [<span data-d="200">εN</span>, <span data-d="476">div_eq_mul_inv</span>]
+  · rw [<span data-d="200">εN</span>, <span data-d="477">sub_sub_cancel</span>, <span data-d="235">div_self</span> hρ.ne&#x27;]</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step1_2</code><a class="loc" href="src-DemOlig.Regimes.html#L736-L774" title="The source, lines 736–774">DemOlig/Regimes.lean:736</a></div><pre class="lean"><code>theorem <span data-d="478">lem_optimal_firms_step1_2</span> :
+    (∀ τ ∈ <span data-d="257">Icc</span> (0 : <span data-d="41">ℝ</span>) 1,
+      <span data-d="17">HasDerivAt</span> <span data-d="36">p.ετ</span> (<span data-d="171">p.ρ</span> / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) +
+        <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - <span data-d="189">p.γ</span>) / <span data-d="192">p.ψ</span> τ ^ 2) τ ∧
+      1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) &lt;
+        <span data-d="171">p.ρ</span> / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) + <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - <span data-d="189">p.γ</span>) / <span data-d="192">p.ψ</span> τ ^ 2) ∧
+    <span data-d="36">p.ετ</span> 0 = 0 ∧ <span data-d="36">p.ετ</span> 1 = <span data-d="291">p.c1</span> ∧ 1 &lt; <span data-d="291">p.c1</span></code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="478">lem_optimal_firms_step1_2</span> :
+    (∀ τ ∈ <span data-d="257">Icc</span> (0 : <span data-d="41">ℝ</span>) 1,
+      <span data-d="17">HasDerivAt</span> <span data-d="36">p.ετ</span> (<span data-d="171">p.ρ</span> / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) +
+        <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - <span data-d="189">p.γ</span>) / <span data-d="192">p.ψ</span> τ ^ 2) τ ∧
+      1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) &lt;
+        <span data-d="171">p.ρ</span> / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) + <span data-d="171">p.ρ</span> * (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> * (1 - <span data-d="189">p.γ</span>) / <span data-d="192">p.ψ</span> τ ^ 2) ∧
+    <span data-d="36">p.ετ</span> 0 = 0 ∧ <span data-d="36">p.ετ</span> 1 = <span data-d="291">p.c1</span> ∧ 1 &lt; <span data-d="291">p.c1</span> := by
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have ha : 0 &lt; <span data-d="9">p.α</span> * <span data-d="188">p.η</span> := <span data-d="230">mul_pos</span> <span data-d="231">p.α_pos</span> <span data-d="232">p.η_pos</span>
+  have h1α : 0 &lt; 1 - <span data-d="9">p.α</span> := <span data-d="237">sub_pos</span>.2 <span data-d="297">p.α_lt_one</span>
+  have hψ0 : 0 &lt; (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> := <span data-d="230">mul_pos</span> h1α <span data-d="232">p.η_pos</span>
+  have hg : 0 &lt; 1 - <span data-d="189">p.γ</span> := <span data-d="237">sub_pos</span>.2 <span data-d="287">p.γ_lt_one</span>
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  -- `ρ/((1−α)η) = 1/(1−αη)`
+  have hρψ : <span data-d="171">p.ρ</span> / ((1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span>) = 1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by
+    have := p.η_pos.ne&#x27;
+    rw [ρ]; field_simp
+  refine ⟨fun τ hτ ↦ ⟨?_, ?_⟩, by simp [<span data-d="36">ετ</span>], by simp [<span data-d="36">ετ</span>], ?_⟩
+  · have hψ := (<span data-d="288">p.ψ_bounds</span> hτ).1
+    have hq : <span data-d="17">HasDerivAt</span> (fun t ↦ t * (1 - t)) (1 * (1 - <span data-d="403">id</span> τ) + <span data-d="403">id</span> τ * (-1)) τ :=
+      (<span data-d="238">hasDerivAt_id</span> τ).<span data-d="259">mul</span> ((<span data-d="238">hasDerivAt_id</span> τ).const_sub 1)
+    have h := ((<span data-d="238">hasDerivAt_id</span> τ).const_mul <span data-d="291">p.c1</span>).<span data-d="239">add</span>
+      (((hq.mul_const <span data-d="290">p.ψ&#x27;</span>).<span data-d="401">div</span> (<span data-d="479">p.hasDerivAt_ψ</span> τ) hψ.ne&#x27;).const_mul <span data-d="171">p.ρ</span>)
+    refine (h.congr_of_eventuallyEq (<span data-d="480">Eventually.of_forall</span> fun t ↦ <span data-d="245">rfl</span>)).congr_deriv ?_
+    simp only [<span data-d="403">id</span>]
+    have hS : <span data-d="192">p.ψ</span> τ = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> + <span data-d="290">p.ψ&#x27;</span> * τ := by
+      linarith [(<span data-d="321">p.ψ_identities</span> τ).2.2.1]
+    have hg&#x27; : 1 - <span data-d="189">p.γ</span> = (1 - <span data-d="9">p.α</span>) * <span data-d="188">p.η</span> + <span data-d="290">p.ψ&#x27;</span> := by rw [<span data-d="290">ψ&#x27;</span>]; ring
+    have key := <span data-d="43">ετ_deriv_identity</span> <span data-d="171">p.ρ</span> hψ0.ne&#x27; hψ.ne&#x27; hS hg&#x27;
+    rw [<span data-d="291">c1</span>, ← hρψ]
+    linear_combination key
+  · have hψ := (<span data-d="288">p.ψ_bounds</span> hτ).1
+    rw [hρψ]
+    refine <span data-d="481">lt_add_of_pos_right</span> _ (<span data-d="233">div_pos</span> ?_ (<span data-d="482">pow_pos</span> hψ 2))
+    exact <span data-d="230">mul_pos</span> (<span data-d="230">mul_pos</span> (<span data-d="230">mul_pos</span> hρ h1α) <span data-d="232">p.η_pos</span>) hg
+  · rw [<span data-d="291">c1</span>]
+    have : 1 &lt; 1 / (1 - <span data-d="9">p.α</span> * <span data-d="188">p.η</span>) := by
+      rw [<span data-d="326">lt_div_iff₀</span> hd]; linarith
+    linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step1_3</code><a class="loc" href="src-DemOlig.Regimes.html#L792-L815" title="The source, lines 792–815">DemOlig/Regimes.lean:792</a></div><pre class="lean"><code>theorem <span data-d="483">lem_optimal_firms_step1_3</span> :
+    (∃! τ, τ ∈ <span data-d="217">Ioo</span> 0 1 ∧ <span data-d="36">p.ετ</span> τ = 1) ∧ (∀ τ ∈ <span data-d="355">Ioc</span> (0 : <span data-d="41">ℝ</span>) 1, 0 &lt; <span data-d="36">p.ετ</span> τ) ∧
+      ∀ N P : <span data-d="41">ℝ</span>, 0 &lt; N → N &lt; P → <span data-d="223">StrictAntiOn</span> (fun t ↦ <span data-d="38">p.barrierProfit</span> t N P) (<span data-d="224">Ico</span> 0 1)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="483">lem_optimal_firms_step1_3</span> :
+    (∃! τ, τ ∈ <span data-d="217">Ioo</span> 0 1 ∧ <span data-d="36">p.ετ</span> τ = 1) ∧ (∀ τ ∈ <span data-d="355">Ioc</span> (0 : <span data-d="41">ℝ</span>) 1, 0 &lt; <span data-d="36">p.ετ</span> τ) ∧
+      ∀ N P : <span data-d="41">ℝ</span>, 0 &lt; N → N &lt; P → <span data-d="223">StrictAntiOn</span> (fun t ↦ <span data-d="38">p.barrierProfit</span> t N P) (<span data-d="224">Ico</span> 0 1) := by
+  obtain ⟨-, h0, h1, hc1⟩ := <span data-d="478">p.lem_optimal_firms_step1_2</span>
+  obtain ⟨hcont, hmono⟩ := <span data-d="379">p.ετ_strictMonoOn</span>
+  have hpos : ∀ τ ∈ <span data-d="355">Ioc</span> (0 : <span data-d="41">ℝ</span>) 1, 0 &lt; <span data-d="36">p.ετ</span> τ := fun τ hτ ↦
+    h0 ▸ hmono ⟨<span data-d="254">le_rfl</span>, <span data-d="325">zero_le_one</span>⟩ ⟨hτ.1.le, hτ.2⟩ hτ.1
+  refine ⟨?_, hpos, fun N P hN hNP ↦ ?_⟩
+  · -- the intermediate value theorem (ML-03) and strict monotonicity
+    obtain ⟨τ, hτ, hτeq⟩ := <span data-d="484">intermediate_value_Ioo</span> <span data-d="325">zero_le_one</span> hcont
+      (show (1 : <span data-d="41">ℝ</span>) ∈ <span data-d="217">Ioo</span> (<span data-d="36">p.ετ</span> 0) (<span data-d="36">p.ετ</span> 1) by rw [h0, h1]; exact ⟨<span data-d="271">one_pos</span>, hc1⟩)
+    exact ⟨τ, ⟨hτ, hτeq⟩, fun y ⟨hy, hyeq⟩ ↦
+      hmono.injOn ⟨hy.1.le, hy.2.le⟩ ⟨hτ.1.le, hτ.2.le⟩ (hyeq.trans hτeq.symm)⟩
+  · -- `ln Π` has the derivative `−ε_τ/(τ(1−τ)) &lt; 0` on `(0,1)`
+    have hL : <span data-d="223">StrictAntiOn</span> (fun t ↦ <span data-d="37">Real.log</span> (<span data-d="38">p.barrierProfit</span> t N P)) (<span data-d="224">Ico</span> 0 1) := by
+      apply <span data-d="441">strictAntiOn_of_deriv_neg</span> (<span data-d="250">convex_Ico</span> 0 1) (<span data-d="485">p.continuousOn_barrierProfit</span> hN hNP).1
+      rw [<span data-d="251">interior_Ico</span>]
+      intro t ht
+      have h1t : 0 &lt; 1 - t := by linarith [ht.2]
+      rw [(<span data-d="423">p.hasDerivAt_log_barrierProfit_tax</span> ht hN hNP).1.<span data-d="486">deriv</span>, <span data-d="487">neg_lt_zero</span>]
+      exact <span data-d="233">div_pos</span> (hpos t ⟨ht.1, ht.2.le⟩) (<span data-d="230">mul_pos</span> ht.1 h1t)
+    intro x hx y hy hxy
+    exact (<span data-d="252">Real.log_lt_log_iff</span> (<span data-d="270">p.barrierProfit_pos</span> hy hN hNP)
+      (<span data-d="270">p.barrierProfit_pos</span> hx hN hNP)).1 (hL hx hy hxy)</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step1_4</code><a class="loc" href="src-DemOlig.Regimes.html#L829-L868" title="The source, lines 829–868">DemOlig/Regimes.lean:829</a></div><pre class="lean"><code>theorem <span data-d="47">lem_optimal_firms_step1_4</span> {N P : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun t ↦ <span data-d="16">p.budget</span> t N P) (<span data-d="224">Ico</span> 0 1) ∧ <span data-d="16">p.budget</span> 0 N P = 0 ∧
+      <span data-d="248">StrictMonoOn</span> (fun t ↦ <span data-d="16">p.budget</span> t N P) (<span data-d="257">Icc</span> 0 <span data-d="191">p.τR</span>) ∧
+      <span data-d="223">StrictAntiOn</span> (fun t ↦ <span data-d="16">p.budget</span> t N P) (<span data-d="224">Ico</span> <span data-d="191">p.τR</span> 1)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="47">lem_optimal_firms_step1_4</span> {N P : <span data-d="41">ℝ</span>} (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun t ↦ <span data-d="16">p.budget</span> t N P) (<span data-d="224">Ico</span> 0 1) ∧ <span data-d="16">p.budget</span> 0 N P = 0 ∧
+      <span data-d="248">StrictMonoOn</span> (fun t ↦ <span data-d="16">p.budget</span> t N P) (<span data-d="257">Icc</span> 0 <span data-d="191">p.τR</span>) ∧
+      <span data-d="223">StrictAntiOn</span> (fun t ↦ <span data-d="16">p.budget</span> t N P) (<span data-d="224">Ico</span> <span data-d="191">p.τR</span> 1) := by
+  have hη1 : 0 &lt; 1 - <span data-d="188">p.η</span> := <span data-d="237">sub_pos</span>.2 <span data-d="296">p.η_lt_one</span>
+  obtain ⟨hR, hR1⟩ := <span data-d="417">p.τR_spec</span>
+  have hmono := <span data-d="379">p.ετ_strictMonoOn</span>.2
+  -- `B = τ/(1−τ) · N/(1−η) · Π` is continuous on `[0,1)`
+  have hcont : <span data-d="258">ContinuousOn</span> (fun t ↦ <span data-d="16">p.budget</span> t N P) (<span data-d="224">Ico</span> 0 1) := by
+    have h : <span data-d="258">ContinuousOn</span> (fun t ↦ t / (1 - t) * (N / (1 - <span data-d="188">p.η</span>)) * <span data-d="38">p.barrierProfit</span> t N P)
+        (<span data-d="224">Ico</span> 0 1) :=
+      ((continuousOn_id.div (continuousOn_const.sub <span data-d="488">continuousOn_id</span>)
+        (fun t ht ↦ (<span data-d="237">sub_pos</span>.2 ht.2).ne&#x27;)).<span data-d="259">mul</span> <span data-d="422">continuousOn_const</span>).<span data-d="259">mul</span>
+        (<span data-d="485">p.continuousOn_barrierProfit</span> hN hNP).2
+    exact h.congr fun t ht ↦ (<span data-d="56">p.budget_eq</span> ht hN hNP).1
+  -- on `(0,1)`, `B&#x27; = B · (1 − ε_τ)/(τ(1−τ))`
+  have hder : ∀ τ ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1, <span data-d="17">HasDerivAt</span> (fun t ↦ <span data-d="16">p.budget</span> t N P)
+      (<span data-d="39">Real.exp</span> (<span data-d="37">Real.log</span> (<span data-d="16">p.budget</span> τ N P)) * ((1 - <span data-d="36">p.ετ</span> τ) / (τ * (1 - τ)))) τ := by
+    intro τ hτ
+    refine ((<span data-d="423">p.hasDerivAt_log_barrierProfit_tax</span> hτ hN hNP).2.exp).congr_of_eventuallyEq ?_
+    filter_upwards [<span data-d="241">Ioo_mem_nhds</span> hτ.1 hτ.2] with t ht
+    exact (<span data-d="339">Real.exp_log</span> (<span data-d="449">p.budget_pos</span> ht hN hNP)).symm
+  refine ⟨hcont, by simp [<span data-d="16">budget</span>], ?_, ?_⟩
+  · apply <span data-d="249">strictMonoOn_of_deriv_pos</span> (<span data-d="262">convex_Icc</span> 0 <span data-d="191">p.τR</span>)
+      (hcont.mono (<span data-d="474">Icc_subset_Ico_right</span> hR.2))
+    rw [<span data-d="263">interior_Icc</span>]
+    intro t ht
+    have ht1 : t &lt; 1 := ht.2.trans hR.2
+    rw [(hder t ⟨ht.1, ht1⟩).deriv]
+    have hlt : <span data-d="36">p.ετ</span> t &lt; 1 := hR1 ▸ hmono ⟨ht.1.le, ht1.le⟩ ⟨hR.1.le, hR.2.le⟩ ht.2
+    exact <span data-d="230">mul_pos</span> (<span data-d="428">Real.exp_pos</span> _) (<span data-d="233">div_pos</span> (by linarith) (<span data-d="230">mul_pos</span> ht.1 (by linarith)))
+  · apply <span data-d="441">strictAntiOn_of_deriv_neg</span> (<span data-d="250">convex_Ico</span> <span data-d="191">p.τR</span> 1)
+      (hcont.mono (<span data-d="489">Ico_subset_Ico_left</span> hR.1.le))
+    rw [<span data-d="251">interior_Ico</span>]
+    intro t ht
+    have ht0 : 0 &lt; t := hR.1.trans ht.1
+    rw [(hder t ⟨ht0, ht.2⟩).deriv]
+    have hgt : 1 &lt; <span data-d="36">p.ετ</span> t := hR1 ▸ hmono ⟨hR.1.le, hR.2.le⟩ ⟨ht0.le, ht.2.le⟩ ht.1
+    exact <span data-d="319">mul_neg_of_pos_of_neg</span> (<span data-d="428">Real.exp_pos</span> _)
+      (<span data-d="318">div_neg_of_neg_of_pos</span> (by linarith) (<span data-d="230">mul_pos</span> ht0 (by linarith [ht.2])))</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step 1, in four theorems: the shape of <span class="math inline">\varepsilon_N\text{;}</span> the derivative of <span class="math inline">\varepsilon_\tau</span> and its lower bound <span class="math inline">1/(1-\alpha\eta)\text{,}</span> with <span class="math inline">\varepsilon_\tau(0)=0</span> and <span class="math inline">\varepsilon_\tau(1)=c_1&gt;1\text{;}</span> the single root of <span class="math inline">\varepsilon_\tau=1\text{,}</span> from which profit falls strictly in the tax; and the budget <span class="math inline">B(\cdot,N)\text{,}</span> which rises up to <span class="math inline">\tau^R</span> and falls after it. The algebra of the derivative is a separate identity over abstract reals (<code class="lean-inline"><span data-d="43">ετ_deriv_identity</span></code>). Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (2)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.ετ_deriv_identity</code><a class="loc" href="src-DemOlig.Regimes.html#L725-L731" title="The source, lines 725–731">DemOlig/Regimes.lean:725</a></div><pre class="lean"><code>theorem <span data-d="43">ετ_deriv_identity</span> (ρ : <span data-d="41">ℝ</span>) {ψ₀ d g τ S : <span data-d="41">ℝ</span>} (h0 : ψ₀ ≠ 0) (hS0 : S ≠ 0)
+    (hS : S = ψ₀ + d * τ) (hg : g = ψ₀ + d) :
+    (ρ / ψ₀ + ρ) * 1 + ρ * (((1 * (1 - τ) + τ * -1) * d * S - τ * (1 - τ) * d * d) / S ^ 2) =
+      ρ / ψ₀ + ρ * ψ₀ * g / S ^ 2</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="43">ετ_deriv_identity</span> (ρ : <span data-d="41">ℝ</span>) {ψ₀ d g τ S : <span data-d="41">ℝ</span>} (h0 : ψ₀ ≠ 0) (hS0 : S ≠ 0)
+    (hS : S = ψ₀ + d * τ) (hg : g = ψ₀ + d) :
+    (ρ / ψ₀ + ρ) * 1 + ρ * (((1 * (1 - τ) + τ * -1) * d * S - τ * (1 - τ) * d * d) / S ^ 2) =
+      ρ / ψ₀ + ρ * ψ₀ * g / S ^ 2 := by
+  field_simp
+  subst hS hg
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.ετ_strictMonoOn</code><a class="loc" href="src-DemOlig.Regimes.html#L778-L788" title="The source, lines 778–788">DemOlig/Regimes.lean:778</a></div><pre class="lean"><code>theorem <span data-d="379">ετ_strictMonoOn</span> : <span data-d="258">ContinuousOn</span> <span data-d="36">p.ετ</span> (<span data-d="257">Icc</span> 0 1) ∧ <span data-d="248">StrictMonoOn</span> <span data-d="36">p.ετ</span> (<span data-d="257">Icc</span> 0 1)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="379">ετ_strictMonoOn</span> : <span data-d="258">ContinuousOn</span> <span data-d="36">p.ετ</span> (<span data-d="257">Icc</span> 0 1) ∧ <span data-d="248">StrictMonoOn</span> <span data-d="36">p.ετ</span> (<span data-d="257">Icc</span> 0 1) := by
+  have hder := <span data-d="478">p.lem_optimal_firms_step1_2</span>.1
+  have hcont : <span data-d="258">ContinuousOn</span> <span data-d="36">p.ετ</span> (<span data-d="257">Icc</span> 0 1) :=
+    fun t ht ↦ (hder t ht).1.continuousAt.continuousWithinAt
+  refine ⟨hcont, <span data-d="249">strictMonoOn_of_deriv_pos</span> (<span data-d="262">convex_Icc</span> 0 1) hcont ?_⟩
+  rw [<span data-d="263">interior_Icc</span>]
+  intro t ht
+  have hd := <span data-d="226">p.one_sub_αη_pos</span>
+  have h := hder t ⟨ht.1.le, ht.2.le⟩
+  rw [h.1.<span data-d="486">deriv</span>]
+  exact <span data-d="490">lt_trans</span> (by positivity) h.2</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="proof-optimal_number_firms.html#eq:pf_elast" title="Formulas of the marginal costs">RES-12 <span>eps formulas</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a><a class="chip" href="dep_graph.html#ML-03" title="Intermediate value theorem">ML-03 <span>Intermediate value theorem</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:tax" title="The elite&#x27;s tax">STEP-47 <span>optimal firms, step 2</span></a><a class="chip" href="trust.html#DEF-14" title="Revenue-maximising tax">DEF-14 <span>tau^R</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible" title="Feasible budgets">STEP-02 <span>optimal firms, step 3</span></a><a class="chip" href="appendix-od_cs.html#step:lem:tax_cap:root" title="The bound at the root of the elasticity">STEP-50 <span>tax_cap, step 2</span></a><a class="chip" href="appendix-od_cs.html#step:lem:tax_cap:bounds" title="The bounds on the tax">STEP-51 <span>tax_cap, step 3</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:income" title="Income falls in N at a given budget or strength">STEP-38 <span>no_entry, first part</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:peace" title="Entry does not pay in peace">STEP-39 <span>no_entry, second part</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-01">STEP-01 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>The first claim follows from <span class="math inline">\varepsilon_N=\rho/(1-\nu)</span> with <span class="math inline">\nu=N/P\text{:}</span> an entrant bids for the workers and also leaves their pool, which weighs more the smaller the pool. By (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_elast" data-eq="eq:pf_elast">B.13</a>), <span class="math inline">\varepsilon_\tau</span> depends on the tax alone, vanishes at <span class="math inline">\tau=0</span> and equals <span class="math inline">\frac{1}{1-\alpha\eta}+\rho&gt;1</span> at <span class="math inline">\tau=1\text{.}</span> Differentiating, with <span class="math inline">\psi(\tau) = (1-\alpha)\eta+\psi&#x27;\tau</span> and <span class="math inline">(1-\alpha)\eta=\rho\,(1-\alpha\eta)\text{,}</span> <span class="math display">\begin{equation*}
+        \varepsilon_\tau&#x27;(\tau)
+        = \frac{1}{1-\alpha\eta}+\frac{\rho\,(1-\alpha)\eta\,(1-\gamma)}{\psi(\tau)^{2}} \;&gt;\; \frac{1}{1-\alpha\eta},
+\end{equation*}</span> so <span class="math inline">\varepsilon_\tau</span> rises strictly and equals one exactly once. In the tax, <span class="math inline">\ln\Pi</span> has the elasticity <span class="math inline">-\varepsilon_\tau&lt;0</span> and <span class="math inline">\ln B</span> the elasticity <span class="math inline">1-\varepsilon_\tau</span> with respect to <span class="math inline">\frac{\tau}{1-\tau}\text{,}</span> and <span class="math inline">B(0,N)=0</span> by (<a class="xref" href="proof-optimal_number_firms.html#eq:budget_identity" data-eq="eq:budget_identity">B.12</a>).</p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:optimal_firms:tax"><p><a class="head" href="#step:lem:optimal_firms:tax">Step 2</a> (the tax). <em><span class="math inline">N</span> firms can finance the budget <span class="math inline">B&gt;0</span> with a tax in <span class="math inline">[0,\delta]</span> if and only if <span class="math inline">B\leq B(\min\{\delta,\tau^R\},N)\text{;}</span> the elite’s tax <span class="math inline">\tau^O(N,B)</span> is then the unique root of <span class="math inline">B(\cdot,N)=B</span> in <span class="math inline">\big(0,\min\{\delta,\tau^R\}\big]\text{,}</span> so that <span class="math inline">\varepsilon_\tau(\tau^O)\leq1\text{,}</span> with equality only if <span class="math inline">B=B(\tau^R,N)\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-47"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_optimal_firms_step2_1</span><span class="sum-status">STEP-47 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step2_1</code><a class="loc" href="src-DemOlig.Regimes.html#L1006-L1059" title="The source, lines 1006–1059">DemOlig/Regimes.lean:1006</a></div><pre class="lean"><code>theorem <span data-d="44">lem_optimal_firms_step2_1</span> {δ N B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P)
+    (hB : 0 &lt; B) :
+    ((∃ τ ∈ <span data-d="257">Icc</span> 0 δ, <span data-d="16">p.budget</span> τ N P = B) ↔ B ≤ <span data-d="46">p.maxBudget</span> δ N P) ∧
+    (B ≤ <span data-d="46">p.maxBudget</span> δ N P →
+      <span data-d="34">IsLeast</span> {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧ <span data-d="16">p.budget</span> τ N P = B} (<span data-d="383">p.τO</span> δ N B P) ∧
+      <span data-d="383">p.τO</span> δ N B P ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ) ∧
+      (∀ τ ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ), <span data-d="16">p.budget</span> τ N P = B → τ = <span data-d="383">p.τO</span> δ N B P) ∧
+      <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P) ≤ 1 ∧
+      (<span data-d="383">p.τO</span> δ N B P = <span data-d="191">p.τR</span> → B = <span data-d="46">p.maxBudget</span> δ N P ∧ <span data-d="191">p.τR</span> ≤ δ))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="44">lem_optimal_firms_step2_1</span> {δ N B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P)
+    (hB : 0 &lt; B) :
+    ((∃ τ ∈ <span data-d="257">Icc</span> 0 δ, <span data-d="16">p.budget</span> τ N P = B) ↔ B ≤ <span data-d="46">p.maxBudget</span> δ N P) ∧
+    (B ≤ <span data-d="46">p.maxBudget</span> δ N P →
+      <span data-d="34">IsLeast</span> {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧ <span data-d="16">p.budget</span> τ N P = B} (<span data-d="383">p.τO</span> δ N B P) ∧
+      <span data-d="383">p.τO</span> δ N B P ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ) ∧
+      (∀ τ ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ), <span data-d="16">p.budget</span> τ N P = B → τ = <span data-d="383">p.τO</span> δ N B P) ∧
+      <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P) ≤ 1 ∧
+      (<span data-d="383">p.τO</span> δ N B P = <span data-d="191">p.τR</span> → B = <span data-d="46">p.maxBudget</span> δ N P ∧ <span data-d="191">p.τR</span> ≤ δ)) := by
+  obtain ⟨hh0, hhδ, hh1⟩ := <span data-d="390">p.τhat_mem</span> hδ
+  obtain ⟨hR, hR1⟩ := <span data-d="417">p.τR_spec</span>
+  obtain ⟨hcont, hB0, hmono, hanti⟩ := <span data-d="47">p.lem_optimal_firms_step1_4</span> hN hNP
+  have hsub : <span data-d="257">Icc</span> 0 (<span data-d="45">p.τhat</span> δ) ⊆ <span data-d="257">Icc</span> 0 <span data-d="191">p.τR</span> := <span data-d="409">Icc_subset_Icc_right</span> hh0.2
+  -- every tax in `[0, δ]` raises at most `B̂(N)`
+  have hle : ∀ τ ∈ <span data-d="257">Icc</span> 0 δ, <span data-d="16">p.budget</span> τ N P ≤ <span data-d="46">p.maxBudget</span> δ N P := by
+    intro τ hτ
+    rw [<span data-d="46">maxBudget</span>]
+    rcases <span data-d="316">le_or_gt</span> τ (<span data-d="45">p.τhat</span> δ) with h | h
+    · exact hmono.monotoneOn (hsub ⟨hτ.1, h⟩) (hsub ⟨hh0.1.le, <span data-d="254">le_rfl</span>⟩) h
+    · have hRτ : <span data-d="191">p.τR</span> &lt; τ := by
+        by_contra! hc
+        exact absurd h (<span data-d="353">not_lt</span>.2 (<span data-d="473">le_min</span> hτ.2 hc))
+      have he : <span data-d="45">p.τhat</span> δ = <span data-d="191">p.τR</span> := <span data-d="396">min_eq_right</span> (hRτ.le.trans hτ.2)
+      rw [he]
+      exact hanti.antitoneOn ⟨<span data-d="254">le_rfl</span>, hR.2⟩ ⟨hRτ.le, hτ.2.trans_lt hδ.2⟩ hRτ.le
+  -- a budget up to `B̂(N)` has a preimage in `(0, τ̂]` (intermediate value theorem)
+  have hex : B ≤ <span data-d="46">p.maxBudget</span> δ N P → ∃ τ ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ), <span data-d="16">p.budget</span> τ N P = B := by
+    intro hBle
+    obtain ⟨τ, hτ, hτB⟩ := <span data-d="466">intermediate_value_Icc</span> hh0.1.le
+      (hcont.mono (<span data-d="474">Icc_subset_Ico_right</span> hh1)) ⟨by simp only [hB0]; exact hB.le, hBle⟩
+    refine ⟨τ, ⟨<span data-d="375">lt_of_le_of_ne</span> hτ.1 ?_, hτ.2⟩, hτB⟩
+    rintro <span data-d="245">rfl</span>
+    exact hB.ne&#x27; (by simpa [hB0] using hτB.symm)
+  refine ⟨⟨fun ⟨τ, hτ, hτB⟩ ↦ hτB ▸ hle τ hτ, fun h ↦ ?_⟩, fun hBle ↦ ?_⟩
+  · obtain ⟨τ, hτ, hτB⟩ := hex h
+    exact ⟨τ, ⟨hτ.1.le, hτ.2.trans hhδ⟩, hτB⟩
+  · obtain ⟨τ₁, hτ₁, hτ₁B⟩ := hex hBle
+    have hleast : <span data-d="34">IsLeast</span> {τ | τ ∈ <span data-d="257">Icc</span> 0 δ ∧ <span data-d="16">p.budget</span> τ N P = B} τ₁ := by
+      refine ⟨⟨⟨hτ₁.1.le, hτ₁.2.trans hhδ⟩, hτ₁B⟩, fun τ ⟨hτ, hτB⟩ ↦ ?_⟩
+      by_contra! hlt
+      have h := hmono (hsub ⟨hτ.1, (hlt.trans_le hτ₁.2).le⟩) (hsub ⟨hτ₁.1.le, hτ₁.2⟩) hlt
+      simp only [hτB, hτ₁B, <span data-d="411">lt_irrefl</span>] at h
+    have hO : <span data-d="383">p.τO</span> δ N B P = τ₁ :=
+      <span data-d="416">theUnique_eq</span> ⟨τ₁, hleast, fun y hy ↦ hy.unique hleast⟩ hleast
+    rw [hO]
+    refine ⟨hleast, hτ₁, fun τ hτ hτB ↦ hmono.injOn (hsub ⟨hτ.1.le, hτ.2⟩)
+      (hsub ⟨hτ₁.1.le, hτ₁.2⟩) (hτB.trans hτ₁B.symm), ?_, fun he ↦ ?_⟩
+    · rw [← hR1]
+      exact <span data-d="379">p.ετ_strictMonoOn</span>.2.monotoneOn ⟨hτ₁.1.le, (hτ₁.2.trans hh0.2).trans hR.2.le⟩
+        ⟨hR.1.le, hR.2.le⟩ (hτ₁.2.trans hh0.2)
+    · have hRδ : <span data-d="191">p.τR</span> ≤ δ := he ▸ hτ₁.2.trans hhδ
+      refine ⟨?_, hRδ⟩
+      have hh : <span data-d="45">p.τhat</span> δ = <span data-d="191">p.τR</span> := <span data-d="396">min_eq_right</span> hRδ
+      rw [<span data-d="46">maxBudget</span>, hh, ← he, hτ₁B]</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step “the tax” of the proof (<code class="lean-inline"><span data-d="44">lem_optimal_firms_step2_1</span></code>): a tax in <span class="math inline">[0,\delta]</span> finances <span class="math inline">B</span> iff <span class="math inline">B\le\hat B(N)=B(\hat\tau,N)\text{,}</span> where <span class="math inline">\hat\tau=\min\{\delta,\tau^R\}</span> (<code class="lean-inline"><span data-d="45">τhat</span></code>, <code class="lean-inline"><span data-d="46">maxBudget</span></code>); <span class="math inline">\tau^O(N,B)</span> is then the least such tax and the unique root in <span class="math inline">(0,\hat\tau]\text{,}</span> <span class="math inline">\varepsilon_\tau(\tau^O)\le1\text{,}</span> and <span class="math inline">\tau^O=\tau^R</span> only if <span class="math inline">B=\hat B(N)</span> and <span class="math inline">\tau^R\le\delta\text{.}</span> As <span class="math inline">\varepsilon_\tau</span> rises strictly and equals one only at <span class="math inline">\tau^R</span> (STEP-01), the last conjunct is the paper’s “equality only if <span class="math inline">B=B(\tau^R,N)</span>”. Follows the paper directly.</p></div></div><details class="support"><summary>Supporting declarations (4)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.τhat</code><a class="loc" href="src-DemOlig.Regimes.html#L872-L872" title="The source, lines 872–872">DemOlig/Regimes.lean:872</a></div><pre class="lean"><code>noncomputable def <span data-d="45">τhat</span> (δ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := min δ <span data-d="191">p.τR</span></code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.maxBudget</code><a class="loc" href="src-DemOlig.Regimes.html#L875-L875" title="The source, lines 875–875">DemOlig/Regimes.lean:875</a></div><pre class="lean"><code>noncomputable def <span data-d="46">maxBudget</span> (δ N P : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := <span data-d="16">p.budget</span> (<span data-d="45">p.τhat</span> δ) N P</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.τhat_mem</code><a class="loc" href="src-DemOlig.Regimes.html#L916-L920" title="The source, lines 916–920">DemOlig/Regimes.lean:916</a></div><pre class="lean"><code>theorem <span data-d="390">τhat_mem</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="45">p.τhat</span> δ ∈ <span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span> ∧ <span data-d="45">p.τhat</span> δ ≤ δ ∧ <span data-d="45">p.τhat</span> δ &lt; 1</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="390">τhat_mem</span> {δ : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) :
+    <span data-d="45">p.τhat</span> δ ∈ <span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span> ∧ <span data-d="45">p.τhat</span> δ ≤ δ ∧ <span data-d="45">p.τhat</span> δ &lt; 1 := by
+  have hR := <span data-d="417">p.τR_spec</span>.1
+  refine ⟨⟨<span data-d="388">lt_min</span> hδ.1 hR.1, <span data-d="389">min_le_right</span> _ _⟩, <span data-d="394">min_le_left</span> _ _,
+    (<span data-d="394">min_le_left</span> _ _).trans_lt hδ.2⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.τO_spec</code><a class="loc" href="src-DemOlig.Regimes.html#L1063-L1067" title="The source, lines 1063–1067">DemOlig/Regimes.lean:1063</a></div><pre class="lean"><code>theorem <span data-d="391">τO_spec</span> {δ N B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) (hB : 0 &lt; B)
+    (hBle : B ≤ <span data-d="46">p.maxBudget</span> δ N P) :
+    <span data-d="383">p.τO</span> δ N B P ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ) ∧ <span data-d="16">p.budget</span> (<span data-d="383">p.τO</span> δ N B P) N P = B</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="391">τO_spec</span> {δ N B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) (hB : 0 &lt; B)
+    (hBle : B ≤ <span data-d="46">p.maxBudget</span> δ N P) :
+    <span data-d="383">p.τO</span> δ N B P ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ) ∧ <span data-d="16">p.budget</span> (<span data-d="383">p.τO</span> δ N B P) N P = B :=
+  have h := (<span data-d="44">p.lem_optimal_firms_step2_1</span> hδ hN hNP hB).2 hBle
+  ⟨h.2.1, h.1.1.2⟩</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:costs" title="Both marginal costs rise">STEP-01 <span>optimal firms, step 1</span></a><a class="chip" href="trust.html#DEF-12" title="Oligarchic policy">DEF-12 <span>tau^O, I^O</span></a><a class="chip" href="trust.html#DEF-14" title="Revenue-maximising tax">DEF-14 <span>tau^R</span></a><a class="chip" href="dep_graph.html#ML-03" title="Intermediate value theorem">ML-03 <span>Intermediate value theorem</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible" title="Feasible budgets">STEP-02 <span>optimal firms, step 3</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing" title="Single crossing of the elite&#x27;s income">STEP-03 <span>optimal firms, step 4</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:statics" title="Comparative statics of the optimal firm number">STEP-36 <span>optimal firms, step 5</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-47">STEP-47 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>By Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:costs">1</a>, <span class="math inline">B(\cdot,N)</span> rises strictly from zero up to <span class="math inline">\min\{\delta,\tau^R\}\text{,}</span> and on <span class="math inline">(\tau^R,\delta]\text{,}</span> where this interval is not empty, it stays below <span class="math inline">B(\tau^R,N)\text{.}</span> Every budget up to <span class="math inline">B(\min\{\delta,\tau^R\},N)</span> therefore has exactly one root in <span class="math inline">\big(0,\min\{\delta,\tau^R\}\big]\text{,}</span> any other root is larger, and the elite, whose income falls in the tax, takes the smallest. As <span class="math inline">\varepsilon_\tau</span> rises, <span class="math inline">\varepsilon_\tau(\tau^O)\leq1\text{,}</span> with equality only at <span class="math inline">\tau^O=\tau^R\text{.}</span></p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:optimal_firms:feasible"><p><a class="head" href="#step:lem:optimal_firms:feasible">Step 3</a> (feasible budgets). <em>The budget is feasible if some firm number finances it; the firm numbers that finance a feasible budget form a compact interval <span class="math inline">[\underline N(B),\bar N(B)]\ni(1-\rho)P\text{,}</span> whose lower end rises strictly in <span class="math inline">B</span> and tends to zero with <span class="math inline">B\text{.}</span> The tax <span class="math inline">\tau^O(N,B)</span> is continuous in <span class="math inline">N</span> on this interval and falls strictly in <span class="math inline">N</span> below <span class="math inline">(1-\rho)P\text{;}</span> it rises strictly in <span class="math inline">B</span> and tends to zero with <span class="math inline">B\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-02"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_optimal_firms_step2_2, lem_optimal_firms_step2_3, lem_optimal_firms_step2_4</span><span class="sum-status">STEP-02 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step2_2</code><a class="loc" href="src-DemOlig.Regimes.html#L1172-L1196" title="The source, lines 1172–1196">DemOlig/Regimes.lean:1172</a></div><pre class="lean"><code>theorem <span data-d="48">lem_optimal_firms_step2_2</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="217">Ioo</span> 0 P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&lt;] P) (<span data-d="19">𝓝</span> 0) ∧
+    (∀ B, 0 &lt; B → ((<span data-d="35">p.financingFirms</span> δ B P).<span data-d="442">Nonempty</span> ↔ B ≤ <span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+    ∀ B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P),
+      <span data-d="35">p.financingFirms</span> δ B P = <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) ∧
+      <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) ⊆ <span data-d="217">Ioo</span> 0 P ∧
+      (1 - <span data-d="171">p.ρ</span>) * P ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="48">lem_optimal_firms_step2_2</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="217">Ioo</span> 0 P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&lt;] P) (<span data-d="19">𝓝</span> 0) ∧
+    (∀ B, 0 &lt; B → ((<span data-d="35">p.financingFirms</span> δ B P).<span data-d="442">Nonempty</span> ↔ B ≤ <span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+    ∀ B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P),
+      <span data-d="35">p.financingFirms</span> δ B P = <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) ∧
+      <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) ⊆ <span data-d="217">Ioo</span> 0 P ∧
+      (1 - <span data-d="171">p.ρ</span>) * P ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) := by
+  obtain ⟨-, -, hcont, hmono, hanti, hlim0, hlimP⟩ := <span data-d="380">p.maxBudget_props</span> hδ hP
+  have hmP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith [<span data-d="1">p.ρ_pos</span>]
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>) hP
+  refine ⟨hcont, hmono, hanti, hlim0, hlimP, fun B hB ↦ ⟨fun ⟨N, hN⟩ ↦ ?_, fun h ↦ ?_⟩,
+    fun B hB ↦ ?_⟩
+  · -- `B̂` peaks at `(1−ρ)P`
+    obtain ⟨hN&#x27;, hBN⟩ := (<span data-d="382">p.mem_financingFirms_iff</span> hδ hB).1 hN
+    refine hBN.trans ?_
+    rcases <span data-d="316">le_or_gt</span> N ((1 - <span data-d="171">p.ρ</span>) * P) with h | h
+    · exact hmono.monotoneOn ⟨hN&#x27;.1, h⟩ ⟨hm, <span data-d="254">le_rfl</span>⟩ h
+    · exact hanti.antitoneOn ⟨<span data-d="254">le_rfl</span>, hmP⟩ ⟨h.le, hN&#x27;.2⟩ h.le
+  · exact ⟨_, (<span data-d="382">p.mem_financingFirms_iff</span> hδ hB).2 ⟨⟨hm, hmP⟩, h⟩⟩
+  · obtain ⟨hS, h1, -, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+    exact ⟨hS, <span data-d="443">Icc_subset_Ioo</span> h1.1 h2.2, h1.2, h2.1⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step2_3</code><a class="loc" href="src-DemOlig.Regimes.html#L1200-L1233" title="The source, lines 1200–1233">DemOlig/Regimes.lean:1200</a></div><pre class="lean"><code>theorem <span data-d="377">lem_optimal_firms_step2_3</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun B ↦ <span data-d="381">p.minFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+      <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="381">p.minFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+      <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="381">p.minFirms</span> δ B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="377">lem_optimal_firms_step2_3</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun B ↦ <span data-d="381">p.minFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+      <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="381">p.minFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+      <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="381">p.minFirms</span> δ B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) := by
+  obtain ⟨-, hpos, -, hmono, -⟩ := <span data-d="380">p.maxBudget_props</span> hδ hP
+  have hmP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith [<span data-d="1">p.ρ_pos</span>]
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>) hP
+  have hBmax : 0 &lt; <span data-d="53">p.maxFeasibleBudget</span> δ P := hpos _ ⟨hm, hmP⟩
+  have hspec := fun B (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ↦ <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  refine ⟨fun B hB ↦ ?_, fun x hx y hy hxy ↦ ?_, ?_⟩
+  · -- `N̲` is the inverse of the strictly increasing `B̂` on `(0, (1−ρ)P]`
+    refine <span data-d="50">tendsto_of_strictMonoOn_comp</span> <span data-d="431">ordConnected_Ioc</span> hmono (hspec B hB).2.1
+      (<span data-d="444">eventually_nhdsWithin_of_forall</span> fun B&#x27; hB&#x27; ↦ (hspec B&#x27; hB&#x27;).2.1) ?_
+    rw [(hspec B hB).2.2.1]
+    refine (tendsto_id.mono_left <span data-d="445">nhdsWithin_le_nhds</span>).congr&#x27; ?_
+    filter_upwards [<span data-d="446">self_mem_nhdsWithin</span>] with B&#x27; hB&#x27;
+    exact (hspec B&#x27; hB&#x27;).2.2.1.symm
+  · by_contra! hle
+    have h := hmono.monotoneOn (hspec y hy).2.1 (hspec x hx).2.1 hle
+    simp only [(hspec x hx).2.2.1, (hspec y hy).2.2.1] at h
+    linarith
+  · refine <span data-d="386">tendsto_order</span>.2 ⟨fun a ha ↦ ?_, fun a ha ↦ ?_⟩
+    · filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> hBmax] with B hB
+      exact ha.trans (hspec B ⟨hB.1, hB.2.le⟩).2.1.1
+    · have hc : min a ((1 - <span data-d="171">p.ρ</span>) * P) ∈ <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P) :=
+        ⟨<span data-d="388">lt_min</span> ha hm, <span data-d="389">min_le_right</span> _ _⟩
+      have hcpos := hpos _ ⟨hc.1, hc.2.trans_lt hmP⟩
+      filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> (<span data-d="388">lt_min</span> hcpos hBmax)] with B hB
+      have h := hspec B ⟨hB.1, hB.2.le.trans (<span data-d="389">min_le_right</span> _ _)⟩
+      have hlt : <span data-d="381">p.minFirms</span> δ B P &lt; min a ((1 - <span data-d="171">p.ρ</span>) * P) := by
+        refine (hmono.lt_iff_lt h.2.1 hc).1 ?_
+        simp only [h.2.2.1]
+        exact hB.2.trans_le (<span data-d="394">min_le_left</span> _ _)
+      exact hlt.trans_le (<span data-d="394">min_le_left</span> _ _)</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step2_4</code><a class="loc" href="src-DemOlig.Regimes.html#L1238-L1309" title="The source, lines 1238–1309">DemOlig/Regimes.lean:1238</a></div><pre class="lean"><code>theorem <span data-d="378">lem_optimal_firms_step2_4</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    (∀ B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P),
+      <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="383">p.τO</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) ∧
+      <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="383">p.τO</span> δ N B P)
+        (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (min (<span data-d="370">p.maxFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P)))) ∧
+    ∀ N ∈ <span data-d="217">Ioo</span> 0 P,
+      <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="383">p.τO</span> δ N B P) (<span data-d="355">Ioc</span> 0 (<span data-d="46">p.maxBudget</span> δ N P)) ∧
+      <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="383">p.τO</span> δ N B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="378">lem_optimal_firms_step2_4</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    (∀ B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P),
+      <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="383">p.τO</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) ∧
+      <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="383">p.τO</span> δ N B P)
+        (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (min (<span data-d="370">p.maxFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P)))) ∧
+    ∀ N ∈ <span data-d="217">Ioo</span> 0 P,
+      <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="383">p.τO</span> δ N B P) (<span data-d="355">Ioc</span> 0 (<span data-d="46">p.maxBudget</span> δ N P)) ∧
+      <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="383">p.τO</span> δ N B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) := by
+  obtain ⟨hh0, -, hh1⟩ := <span data-d="390">p.τhat_mem</span> hδ
+  obtain ⟨-, hpos, -⟩ := <span data-d="380">p.maxBudget_props</span> hδ hP
+  obtain ⟨hΦc, hΦm, -⟩ := <span data-d="447">p.logBudgetFirms_props</span> hP
+  have hR := <span data-d="417">p.τR_spec</span>.1
+  have hGm := <span data-d="432">p.logBudgetTax_strictMonoOn</span>
+  have hsubR : <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ) ⊆ <span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span> := <span data-d="448">Ioc_subset_Ioc_right</span> hh0.2
+  -- for a firm number that can finance `B`: `G(τ^O(N,B)) = ln B − Φ(N)`
+  have hG : ∀ B, 0 &lt; B → ∀ N ∈ <span data-d="35">p.financingFirms</span> δ B P, <span data-d="383">p.τO</span> δ N B P ∈ <span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span> ∧
+      <span data-d="418">p.logBudgetTax</span> (<span data-d="383">p.τO</span> δ N B P) = <span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P := by
+    intro B hB N hN
+    obtain ⟨hN&#x27;, hBN⟩ := (<span data-d="382">p.mem_financingFirms_iff</span> hδ hB).1 hN
+    obtain ⟨hO, hOB⟩ := <span data-d="391">p.τO_spec</span> hδ hN&#x27;.1 hN&#x27;.2 hB hBN
+    refine ⟨hsubR hO, ?_⟩
+    have h := <span data-d="49">p.log_budget_sep</span> ⟨hO.1, hO.2.trans_lt hh1⟩ hN&#x27;.1 hN&#x27;.2
+    rw [hOB] at h
+    linarith
+  refine ⟨fun B hB ↦ ⟨fun N₀ hN₀ ↦ ?_, fun x hx y hy hxy ↦ ?_⟩, fun N hN ↦ ⟨?_, ?_⟩⟩
+  · obtain ⟨hS, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+    rw [← hS] at hN₀ ⊢
+    have hN₀&#x27; := ((<span data-d="382">p.mem_financingFirms_iff</span> hδ hB.1).1 hN₀).1
+    refine <span data-d="50">tendsto_of_strictMonoOn_comp</span> <span data-d="431">ordConnected_Ioc</span> hGm (hG B hB.1 N₀ hN₀).1
+      (<span data-d="444">eventually_nhdsWithin_of_forall</span> fun N hN ↦ (hG B hB.1 N hN).1) ?_
+    rw [(hG B hB.1 N₀ hN₀).2]
+    have hc : <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="19">𝓝</span> N₀)
+        (<span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N₀ P)) :=
+      tendsto_const_nhds.sub ((hΦc.continuousAt (<span data-d="241">Ioo_mem_nhds</span> hN₀&#x27;.1 hN₀&#x27;.2)).tendsto)
+    refine (hc.mono_left <span data-d="445">nhdsWithin_le_nhds</span>).congr&#x27; ?_
+    filter_upwards [<span data-d="446">self_mem_nhdsWithin</span>] with N hN
+    exact (hG B hB.1 N hN).2.symm
+  · obtain ⟨hS, h1, -, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+    have hsub : <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (min (<span data-d="370">p.maxFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P)) ⊆
+        <span data-d="35">p.financingFirms</span> δ B P := hS ▸ <span data-d="409">Icc_subset_Icc_right</span> (<span data-d="394">min_le_left</span> _ _)
+    have hx0 : 0 &lt; x := h1.1.trans_le hx.1
+    have hΦ := hΦm ⟨hx0, hx.2.trans (<span data-d="389">min_le_right</span> _ _)⟩
+      ⟨hx0.trans hxy, hy.2.trans (<span data-d="389">min_le_right</span> _ _)⟩ hxy
+    obtain ⟨hxR, hxG⟩ := hG B hB.1 x (hsub hx)
+    obtain ⟨hyR, hyG⟩ := hG B hB.1 y (hsub hy)
+    refine (hGm.lt_iff_lt hyR hxR).1 ?_
+    simp only at hΦ
+    rw [hxG, hyG]
+    linarith
+  · obtain ⟨-, -, hmono, -⟩ := <span data-d="47">p.lem_optimal_firms_step1_4</span> hN.1 hN.2
+    intro x hx y hy hxy
+    obtain ⟨hxO, hxB⟩ := <span data-d="391">p.τO_spec</span> hδ hN.1 hN.2 hx.1 hx.2
+    obtain ⟨hyO, hyB⟩ := <span data-d="391">p.τO_spec</span> hδ hN.1 hN.2 hy.1 hy.2
+    refine (hmono.lt_iff_lt ⟨hxO.1.le, hxO.2.trans hh0.2⟩ ⟨hyO.1.le, hyO.2.trans hh0.2⟩).1 ?_
+    simp only [hxB, hyB]
+    exact hxy
+  · obtain ⟨-, -, hmono, -⟩ := <span data-d="47">p.lem_optimal_firms_step1_4</span> hN.1 hN.2
+    have hBN := hpos N hN
+    refine <span data-d="386">tendsto_order</span>.2 ⟨fun a ha ↦ ?_, fun a ha ↦ ?_⟩
+    · filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> hBN] with B hB
+      exact ha.trans (<span data-d="391">p.τO_spec</span> hδ hN.1 hN.2 hB.1 hB.2.le).1.1
+    · -- below the budget raised at `c = min{a, τ̂}`, the tax is below `c`
+      have hc : min a (<span data-d="45">p.τhat</span> δ) ∈ <span data-d="355">Ioc</span> 0 (<span data-d="45">p.τhat</span> δ) := ⟨<span data-d="388">lt_min</span> ha hh0.1, <span data-d="389">min_le_right</span> _ _⟩
+      have hcpos := <span data-d="449">p.budget_pos</span> ⟨hc.1, hc.2.trans_lt hh1⟩ hN.1 hN.2
+      filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> (<span data-d="388">lt_min</span> hcpos hBN)] with B hB
+      obtain ⟨hO, hOB⟩ := <span data-d="391">p.τO_spec</span> hδ hN.1 hN.2 hB.1 (hB.2.le.trans (<span data-d="389">min_le_right</span> _ _))
+      have hlt : <span data-d="383">p.τO</span> δ N B P &lt; min a (<span data-d="45">p.τhat</span> δ) := by
+        refine (hmono.lt_iff_lt ⟨hO.1.le, hO.2.trans hh0.2⟩
+          ⟨hc.1.le, hc.2.trans hh0.2⟩).1 ?_
+        simp only [hOB]
+        exact hB.2.trans_le (<span data-d="394">min_le_left</span> _ _)
+      exact hlt.trans_le (<span data-d="394">min_le_left</span> _ _)</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step “feasible budgets” of the proof, with the facts about <span class="math inline">\tau^O</span> that the steps “single crossing” and “comparative statics” use (<code class="lean-inline">_step2_2</code> abbreviates <code class="lean-inline"><span data-d="48">lem_optimal_firms_step2_2</span></code>, and so on): the shape of <span class="math inline">\hat B\text{,}</span> which budgets are feasible, and the interval <span class="math inline">[\underline N(B),\bar N(B)]\ni(1-\rho)P</span> of financing firm numbers (<code class="lean-inline">_step2_2</code>); <span class="math inline">\underline N(B)</span> continuous and strictly increasing, with limit zero (<code class="lean-inline">_step2_3</code>); and <span class="math inline">\tau^O</span> continuous in <span class="math inline">N\text{,}</span> falling in <span class="math inline">N</span> below <span class="math inline">(1-\rho)P\text{,}</span> rising in <span class="math inline">B</span> and tending to zero with <span class="math inline">B</span> (<code class="lean-inline">_step2_4</code>). The proof rests on the separation <span class="math inline">\ln B(\tau,N)=G(\tau)+\Phi(N)</span> (<code class="lean-inline"><span data-d="49">log_budget_sep</span></code>). The continuity of <span class="math inline">\underline N</span> and <span class="math inline">\tau^O\text{,}</span> which are inverse functions, comes from a general lemma (<code class="lean-inline"><span data-d="50">tendsto_of_strictMonoOn_comp</span></code>): if <span class="math inline">G</span> is strictly increasing on an interval and <span class="math inline">G(t_x)\to G(t_0)\text{,}</span> then <span class="math inline">t_x\to t_0\text{;}</span> no inverse function is constructed. Follows the paper directly; the continuity of <span class="math inline">\underline N</span> is proved in addition.</p></div></div><details class="support"><summary>Supporting declarations (13)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.maxFeasibleBudget</code><a class="loc" href="src-DemOlig.Regimes.html#L880-L880" title="The source, lines 880–880">DemOlig/Regimes.lean:880</a></div><pre class="lean"><code>noncomputable def <span data-d="53">maxFeasibleBudget</span> (δ P : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := <span data-d="46">p.maxBudget</span> δ ((1 - <span data-d="171">p.ρ</span>) * P) P</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.minFirms</code><a class="loc" href="src-DemOlig.Regimes.html#L883-L883" title="The source, lines 883–883">DemOlig/Regimes.lean:883</a></div><pre class="lean"><code>noncomputable def <span data-d="381">minFirms</span> (δ B P : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := <span data-d="7">theUnique</span> (<span data-d="34">IsLeast</span> (<span data-d="35">p.financingFirms</span> δ B P))</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.maxFirms</code><a class="loc" href="src-DemOlig.Regimes.html#L886-L886" title="The source, lines 886–886">DemOlig/Regimes.lean:886</a></div><pre class="lean"><code>noncomputable def <span data-d="370">maxFirms</span> (δ B P : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := <span data-d="7">theUnique</span> (<span data-d="450">IsGreatest</span> (<span data-d="35">p.financingFirms</span> δ B P))</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.logBudgetTax</code><a class="loc" href="src-DemOlig.Regimes.html#L890-L891" title="The source, lines 890–891">DemOlig/Regimes.lean:890</a></div><pre class="lean"><code>noncomputable def <span data-d="418">logBudgetTax</span> (τ : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> :=
+  <span data-d="37">Real.log</span> (τ / (1 - τ)) + <span data-d="291">p.c1</span> * <span data-d="37">Real.log</span> (1 - τ) - <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> (<span data-d="192">p.ψ</span> τ)</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.logBudgetFirms</code><a class="loc" href="src-DemOlig.Regimes.html#L895-L896" title="The source, lines 895–896">DemOlig/Regimes.lean:895</a></div><pre class="lean"><code>noncomputable def <span data-d="419">logBudgetFirms</span> (N P : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> :=
+  (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> N + <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> (P - N) + (<span data-d="171">p.ρ</span> - 1) * <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>)</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.log_budget_sep</code><a class="loc" href="src-DemOlig.Regimes.html#L900-L908" title="The source, lines 900–908">DemOlig/Regimes.lean:900</a></div><pre class="lean"><code>theorem <span data-d="49">log_budget_sep</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="37">Real.log</span> (<span data-d="16">p.budget</span> τ N P) = <span data-d="418">p.logBudgetTax</span> τ + <span data-d="419">p.logBudgetFirms</span> N P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="49">log_budget_sep</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="37">Real.log</span> (<span data-d="16">p.budget</span> τ N P) = <span data-d="418">p.logBudgetTax</span> τ + <span data-d="419">p.logBudgetFirms</span> N P := by
+  have hη1 : 0 &lt; 1 - <span data-d="188">p.η</span> := <span data-d="237">sub_pos</span>.2 <span data-d="296">p.η_lt_one</span>
+  have hP : 0 &lt; P := hN.trans hNP
+  have hPN : 0 &lt; P - N := <span data-d="237">sub_pos</span>.2 hNP
+  have e : (N / P) / (1 - N / P) = N / (P - N) := by field_simp
+  rw [<span data-d="420">p.log_budget_eq</span> hτ hN hNP, <span data-d="451">p.log_barrierProfit_eq</span> ⟨hτ.1.le, hτ.2⟩ hN hNP, e,
+    <span data-d="336">Real.log_div</span> hN.ne&#x27; hPN.ne&#x27;, <span data-d="336">Real.log_div</span> hN.ne&#x27; hη1.ne&#x27;, <span data-d="418">logBudgetTax</span>, <span data-d="419">logBudgetFirms</span>]
+  ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.budget_eq_exp</code><a class="loc" href="src-DemOlig.Regimes.html#L911-L913" title="The source, lines 911–913">DemOlig/Regimes.lean:911</a></div><pre class="lean"><code>theorem <span data-d="452">budget_eq_exp</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="16">p.budget</span> τ N P = <span data-d="39">Real.exp</span> (<span data-d="418">p.logBudgetTax</span> τ + <span data-d="419">p.logBudgetFirms</span> N P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="452">budget_eq_exp</span> {τ N P : <span data-d="41">ℝ</span>} (hτ : τ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) :
+    <span data-d="16">p.budget</span> τ N P = <span data-d="39">Real.exp</span> (<span data-d="418">p.logBudgetTax</span> τ + <span data-d="419">p.logBudgetFirms</span> N P) := by
+  rw [← <span data-d="49">p.log_budget_sep</span> hτ hN hNP, <span data-d="339">Real.exp_log</span> (<span data-d="449">p.budget_pos</span> hτ hN hNP)]</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.logBudgetTax_strictMonoOn</code><a class="loc" href="src-DemOlig.Regimes.html#L924-L934" title="The source, lines 924–934">DemOlig/Regimes.lean:924</a></div><pre class="lean"><code>theorem <span data-d="432">logBudgetTax_strictMonoOn</span> : <span data-d="248">StrictMonoOn</span> <span data-d="418">p.logBudgetTax</span> (<span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span>)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="432">logBudgetTax_strictMonoOn</span> : <span data-d="248">StrictMonoOn</span> <span data-d="418">p.logBudgetTax</span> (<span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span>) := by
+  have hR := <span data-d="417">p.τR_spec</span>.1
+  have hmono := (<span data-d="47">p.lem_optimal_firms_step1_4</span> (N := 1) (P := 2) <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>).2.2.1
+  intro x hx y hy hxy
+  have hx1 : x &lt; 1 := hx.2.trans_lt hR.2
+  have hy1 : y &lt; 1 := hy.2.trans_lt hR.2
+  have h := hmono ⟨hx.1.le, hx.2⟩ ⟨hy.1.le, hy.2⟩ hxy
+  have h&#x27; := <span data-d="435">Real.log_lt_log</span> (<span data-d="449">p.budget_pos</span> ⟨hx.1, hx1⟩ <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>) h
+  rw [<span data-d="49">p.log_budget_sep</span> ⟨hx.1, hx1⟩ <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>,
+    <span data-d="49">p.log_budget_sep</span> ⟨hy.1, hy1⟩ <span data-d="271">one_pos</span> <span data-d="453">one_lt_two</span>] at h&#x27;
+  linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.logBudgetFirms_props</code><a class="loc" href="src-DemOlig.Regimes.html#L940-L1000" title="The source, lines 940–1000">DemOlig/Regimes.lean:940</a></div><pre class="lean"><code>theorem <span data-d="447">logBudgetFirms_props</span> {P : <span data-d="41">ℝ</span>} (hP : 0 &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="217">Ioo</span> 0 P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="19">𝓝</span>[&gt;] 0) <span data-d="454">atBot</span> ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="19">𝓝</span>[&lt;] P) <span data-d="454">atBot</span></code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="447">logBudgetFirms_props</span> {P : <span data-d="41">ℝ</span>} (hP : 0 &lt; P) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="217">Ioo</span> 0 P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="19">𝓝</span>[&gt;] 0) <span data-d="454">atBot</span> ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="19">𝓝</span>[&lt;] P) <span data-d="454">atBot</span> := by
+  have hρ := <span data-d="1">p.ρ_pos</span>
+  have hρ1 := <span data-d="2">p.ρ_lt_one</span>
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 hρ1) hP
+  have hmP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith
+  have hder : ∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="17">HasDerivAt</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P)
+      (((1 - <span data-d="171">p.ρ</span>) * P - N) / (N * (P - N))) N := by
+    intro N hN
+    have hPN : 0 &lt; P - N := <span data-d="237">sub_pos</span>.2 hN.2
+    have h := ((((<span data-d="238">hasDerivAt_id</span> N).log hN.1.ne&#x27;).const_mul (1 - <span data-d="171">p.ρ</span>)).<span data-d="239">add</span>
+      ((((<span data-d="238">hasDerivAt_id</span> N).const_sub P).log hPN.ne&#x27;).const_mul <span data-d="171">p.ρ</span>)).add_const
+      ((<span data-d="171">p.ρ</span> - 1) * <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>))
+    refine h.congr_deriv ?_
+    have := hN.1.ne&#x27;
+    simp only [<span data-d="403">id</span>]
+    field_simp
+    ring
+  have hcont : <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="419">p.logBudgetFirms</span> N P) (<span data-d="217">Ioo</span> 0 P) :=
+    fun N hN ↦ (hder N hN).continuousAt.continuousWithinAt
+  refine ⟨hcont, ?_, ?_, ?_, ?_⟩
+  · apply <span data-d="249">strictMonoOn_of_deriv_pos</span> (<span data-d="455">convex_Ioc</span> 0 _) (hcont.mono (<span data-d="456">Ioc_subset_Ioo_right</span> hmP))
+    rw [<span data-d="457">interior_Ioc</span>]
+    intro N hN
+    have hNP : N &lt; P := hN.2.trans hmP
+    rw [(hder N ⟨hN.1, hNP⟩).deriv]
+    exact <span data-d="233">div_pos</span> (<span data-d="237">sub_pos</span>.2 hN.2) (<span data-d="230">mul_pos</span> hN.1 (<span data-d="237">sub_pos</span>.2 hNP))
+  · apply <span data-d="441">strictAntiOn_of_deriv_neg</span> (<span data-d="250">convex_Ico</span> _ P) (hcont.mono (<span data-d="458">Ico_subset_Ioo_left</span> hm))
+    rw [<span data-d="251">interior_Ico</span>]
+    intro N hN
+    have hN0 : 0 &lt; N := hm.trans hN.1
+    rw [(hder N ⟨hN0, hN.2⟩).deriv]
+    exact <span data-d="318">div_neg_of_neg_of_pos</span> (<span data-d="459">sub_neg</span>.2 hN.1) (<span data-d="230">mul_pos</span> hN0 (<span data-d="237">sub_pos</span>.2 hN.2))
+  · -- `(1−ρ) ln N → −∞` and `ρ ln(P−N) → ρ ln P`
+    have h1 := Real.tendsto_log_nhdsGT_zero.const_mul_atBot (<span data-d="237">sub_pos</span>.2 hρ1)
+    have h2 : <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> (P - N) + (<span data-d="171">p.ρ</span> - 1) * <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>))
+        (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> (<span data-d="171">p.ρ</span> * <span data-d="37">Real.log</span> (P - 0) + (<span data-d="171">p.ρ</span> - 1) * <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>))) := by
+      refine (<span data-d="460">ContinuousAt.tendsto</span> ?_).mono_left <span data-d="445">nhdsWithin_le_nhds</span>
+      exact (((continuousAt_const.sub <span data-d="260">continuousAt_id</span>).log (by simpa using hP.ne&#x27;)).const_mul
+        _).<span data-d="239">add</span> <span data-d="461">continuousAt_const</span>
+    refine (h1.atBot_add h2).congr fun N ↦ ?_
+    simp only [<span data-d="419">logBudgetFirms</span>]
+    ring
+  · have hsub : <span data-d="18">Tendsto</span> (fun N ↦ P - N) (<span data-d="19">𝓝</span>[&lt;] P) (<span data-d="19">𝓝</span>[&gt;] 0) := by
+      refine <span data-d="392">tendsto_nhdsWithin_iff</span>.2 ⟨?_, ?_⟩
+      · exact ((continuous_const.sub <span data-d="462">continuous_id</span>).tendsto&#x27; P 0 (by simp)).mono_left
+          <span data-d="445">nhdsWithin_le_nhds</span>
+      · filter_upwards [<span data-d="446">self_mem_nhdsWithin</span>] with N hN
+        exact <span data-d="237">sub_pos</span>.2 (show N &lt; P from hN)
+    have h1 := (Real.tendsto_log_nhdsGT_zero.comp hsub).const_mul_atBot hρ
+    have h2 : <span data-d="18">Tendsto</span> (fun N ↦ (1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> N + (<span data-d="171">p.ρ</span> - 1) * <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>))
+        (<span data-d="19">𝓝</span>[&lt;] P) (<span data-d="19">𝓝</span> ((1 - <span data-d="171">p.ρ</span>) * <span data-d="37">Real.log</span> P + (<span data-d="171">p.ρ</span> - 1) * <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>))) := by
+      refine (<span data-d="460">ContinuousAt.tendsto</span> ?_).mono_left <span data-d="445">nhdsWithin_le_nhds</span>
+      exact ((continuousAt_id.log hP.ne&#x27;).const_mul _).<span data-d="239">add</span> <span data-d="461">continuousAt_const</span>
+    refine (h1.atBot_add h2).congr fun N ↦ ?_
+    simp only [<span data-d="419">logBudgetFirms</span>, <span data-d="463">Function.comp</span>]
+    ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.mem_financingFirms_iff</code><a class="loc" href="src-DemOlig.Regimes.html#L1071-L1074" title="The source, lines 1071–1074">DemOlig/Regimes.lean:1071</a></div><pre class="lean"><code>theorem <span data-d="382">mem_financingFirms_iff</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hB : 0 &lt; B) :
+    N ∈ <span data-d="35">p.financingFirms</span> δ B P ↔ N ∈ <span data-d="217">Ioo</span> 0 P ∧ B ≤ <span data-d="46">p.maxBudget</span> δ N P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="382">mem_financingFirms_iff</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hB : 0 &lt; B) :
+    N ∈ <span data-d="35">p.financingFirms</span> δ B P ↔ N ∈ <span data-d="217">Ioo</span> 0 P ∧ B ≤ <span data-d="46">p.maxBudget</span> δ N P :=
+  ⟨fun ⟨hN, hNP, h⟩ ↦ ⟨⟨hN, hNP⟩, (<span data-d="44">p.lem_optimal_firms_step2_1</span> hδ hN hNP hB).1.1 h⟩,
+    fun ⟨⟨hN, hNP⟩, h⟩ ↦ ⟨hN, hNP, (<span data-d="44">p.lem_optimal_firms_step2_1</span> hδ hN hNP hB).1.2 h⟩⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.maxBudget_props</code><a class="loc" href="src-DemOlig.Regimes.html#L1079-L1111" title="The source, lines 1079–1111">DemOlig/Regimes.lean:1079</a></div><pre class="lean"><code>theorem <span data-d="380">maxBudget_props</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    (∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="46">p.maxBudget</span> δ N P =
+      <span data-d="39">Real.exp</span> (<span data-d="418">p.logBudgetTax</span> (<span data-d="45">p.τhat</span> δ) + <span data-d="419">p.logBudgetFirms</span> N P)) ∧
+    (∀ N ∈ <span data-d="217">Ioo</span> 0 P, 0 &lt; <span data-d="46">p.maxBudget</span> δ N P) ∧
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="217">Ioo</span> 0 P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&lt;] P) (<span data-d="19">𝓝</span> 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="380">maxBudget_props</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    (∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="46">p.maxBudget</span> δ N P =
+      <span data-d="39">Real.exp</span> (<span data-d="418">p.logBudgetTax</span> (<span data-d="45">p.τhat</span> δ) + <span data-d="419">p.logBudgetFirms</span> N P)) ∧
+    (∀ N ∈ <span data-d="217">Ioo</span> 0 P, 0 &lt; <span data-d="46">p.maxBudget</span> δ N P) ∧
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="217">Ioo</span> 0 P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) ∧
+    <span data-d="18">Tendsto</span> (fun N ↦ <span data-d="46">p.maxBudget</span> δ N P) (<span data-d="19">𝓝</span>[&lt;] P) (<span data-d="19">𝓝</span> 0) := by
+  obtain ⟨hh0, -, hh1⟩ := <span data-d="390">p.τhat_mem</span> hδ
+  obtain ⟨hΦc, hΦm, hΦa, hΦ0, hΦP⟩ := <span data-d="447">p.logBudgetFirms_props</span> hP
+  have hmP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith [<span data-d="1">p.ρ_pos</span>]
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>) hP
+  have hexp : ∀ N ∈ <span data-d="217">Ioo</span> 0 P, <span data-d="46">p.maxBudget</span> δ N P =
+      <span data-d="39">Real.exp</span> (<span data-d="418">p.logBudgetTax</span> (<span data-d="45">p.τhat</span> δ) + <span data-d="419">p.logBudgetFirms</span> N P) :=
+    fun N hN ↦ <span data-d="452">p.budget_eq_exp</span> ⟨hh0.1, hh1⟩ hN.1 hN.2
+  refine ⟨hexp, fun N hN ↦ <span data-d="449">p.budget_pos</span> ⟨hh0.1, hh1⟩ hN.1 hN.2,
+    (Real.continuous_exp.comp_continuousOn (continuousOn_const.add hΦc)).congr hexp,
+    fun x hx y hy hxy ↦ ?_, fun x hx y hy hxy ↦ ?_, ?_, ?_⟩
+  · simp only
+    rw [hexp x ⟨hx.1, hx.2.trans_lt hmP⟩, hexp y ⟨hy.1, hy.2.trans_lt hmP⟩]
+    exact <span data-d="436">Real.exp_lt_exp</span>.2 (by linarith [hΦm hx hy hxy])
+  · simp only
+    rw [hexp x ⟨hm.trans_le hx.1, hx.2⟩, hexp y ⟨hm.trans_le hy.1, hy.2⟩]
+    exact <span data-d="436">Real.exp_lt_exp</span>.2 (by linarith [hΦa hx hy hxy])
+  · refine (Real.tendsto_exp_atBot.comp
+      (<span data-d="464">tendsto_atBot_add_const_left</span> _ (<span data-d="418">p.logBudgetTax</span> (<span data-d="45">p.τhat</span> δ)) hΦ0)).congr&#x27; ?_
+    filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> hP] with N hN
+    exact (hexp N hN).symm
+  · refine (Real.tendsto_exp_atBot.comp
+      (<span data-d="464">tendsto_atBot_add_const_left</span> _ (<span data-d="418">p.logBudgetTax</span> (<span data-d="45">p.τhat</span> δ)) hΦP)).congr&#x27; ?_
+    filter_upwards [<span data-d="465">Ioo_mem_nhdsLT</span> hP] with N hN
+    exact (hexp N hN).symm</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.financingFirms_spec</code><a class="loc" href="src-DemOlig.Regimes.html#L1116-L1166" title="The source, lines 1116–1166">DemOlig/Regimes.lean:1116</a></div><pre class="lean"><code>theorem <span data-d="367">financingFirms_spec</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="35">p.financingFirms</span> δ B P = <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) ∧
+    <span data-d="381">p.minFirms</span> δ B P ∈ <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P) ∧ <span data-d="46">p.maxBudget</span> δ (<span data-d="381">p.minFirms</span> δ B P) P = B ∧
+    <span data-d="370">p.maxFirms</span> δ B P ∈ <span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P ∧ <span data-d="46">p.maxBudget</span> δ (<span data-d="370">p.maxFirms</span> δ B P) P = B</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="367">financingFirms_spec</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="35">p.financingFirms</span> δ B P = <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) ∧
+    <span data-d="381">p.minFirms</span> δ B P ∈ <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P) ∧ <span data-d="46">p.maxBudget</span> δ (<span data-d="381">p.minFirms</span> δ B P) P = B ∧
+    <span data-d="370">p.maxFirms</span> δ B P ∈ <span data-d="224">Ico</span> ((1 - <span data-d="171">p.ρ</span>) * P) P ∧ <span data-d="46">p.maxBudget</span> δ (<span data-d="370">p.maxFirms</span> δ B P) P = B := by
+  obtain ⟨-, hpos, hcont, hmono, hanti, hlim0, hlimP⟩ := <span data-d="380">p.maxBudget_props</span> hδ hP
+  have hmP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith [<span data-d="1">p.ρ_pos</span>]
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>) hP
+  have hBm : B ≤ <span data-d="46">p.maxBudget</span> δ ((1 - <span data-d="171">p.ρ</span>) * P) P := hB.2
+  -- `N₁ ∈ (0, (1−ρ)P]` with `B̂(N₁) = B`
+  obtain ⟨a, haB, ha⟩ := ((<span data-d="386">tendsto_order</span>.1 hlim0).2 B hB.1).and (<span data-d="387">Ioo_mem_nhdsGT</span> hm) |&gt;.exists
+  obtain ⟨N₁, hN₁, hN₁B⟩ := <span data-d="466">intermediate_value_Icc</span> ha.2.le
+    (hcont.mono (<span data-d="443">Icc_subset_Ioo</span> ha.1 hmP)) ⟨haB.le, hBm⟩
+  -- `N₂ ∈ [(1−ρ)P, P)` with `B̂(N₂) = B`
+  obtain ⟨b, hbB, hb⟩ := ((<span data-d="386">tendsto_order</span>.1 hlimP).2 B hB.1).and (<span data-d="465">Ioo_mem_nhdsLT</span> hmP) |&gt;.exists
+  obtain ⟨N₂, hN₂, hN₂B⟩ := <span data-d="467">intermediate_value_Icc&#x27;</span> hb.1.le
+    (hcont.mono (<span data-d="443">Icc_subset_Ioo</span> hm hb.2)) ⟨hbB.le, hBm⟩
+  simp only at hN₁B hN₂B
+  have hN₁0 : 0 &lt; N₁ := ha.1.trans_le hN₁.1
+  have hN₂P : N₂ &lt; P := hN₂.2.trans_lt hb.2
+  have hS : <span data-d="35">p.financingFirms</span> δ B P = <span data-d="257">Icc</span> N₁ N₂ := by
+    ext N
+    rw [<span data-d="382">p.mem_financingFirms_iff</span> hδ hB.1]
+    constructor
+    · rintro ⟨hN, hBN⟩
+      constructor
+      · by_contra! hlt
+        have h := hmono ⟨hN.1, hlt.le.trans hN₁.2⟩ ⟨hN₁0, hN₁.2⟩ hlt
+        simp only [hN₁B] at h
+        linarith
+      · by_contra! hlt
+        have h := hanti ⟨hN₂.1, hN₂P⟩ ⟨hN₂.1.trans hlt.le, hN.2⟩ hlt
+        simp only [hN₂B] at h
+        linarith
+    · rintro ⟨h1, h2⟩
+      have hN : N ∈ <span data-d="217">Ioo</span> 0 P := ⟨hN₁0.trans_le h1, h2.trans_lt hN₂P⟩
+      refine ⟨hN, ?_⟩
+      rcases <span data-d="316">le_or_gt</span> N ((1 - <span data-d="171">p.ρ</span>) * P) with h | h
+      · rw [← hN₁B]
+        exact hmono.monotoneOn ⟨hN₁0, hN₁.2⟩ ⟨hN.1, h⟩ h1
+      · rw [← hN₂B]
+        exact hanti.antitoneOn ⟨h.le, hN.2⟩ ⟨hN₂.1, hN₂P⟩ h2
+  have hN₁₂ : N₁ ≤ N₂ := hN₁.2.trans hN₂.1
+  have hmin : <span data-d="381">p.minFirms</span> δ B P = N₁ := by
+    have h : <span data-d="34">IsLeast</span> (<span data-d="35">p.financingFirms</span> δ B P) N₁ := hS ▸ <span data-d="468">isLeast_Icc</span> hN₁₂
+    exact <span data-d="416">theUnique_eq</span> ⟨N₁, h, fun y hy ↦ hy.unique h⟩ h
+  have hmax : <span data-d="370">p.maxFirms</span> δ B P = N₂ := by
+    have h : <span data-d="450">IsGreatest</span> (<span data-d="35">p.financingFirms</span> δ B P) N₂ := hS ▸ <span data-d="469">isGreatest_Icc</span> hN₁₂
+    exact <span data-d="416">theUnique_eq</span> ⟨N₂, h, fun y hy ↦ hy.unique h⟩ h
+  rw [hmin, hmax]
+  exact ⟨hS, ⟨hN₁0, hN₁.2⟩, hN₁B, ⟨hN₂.1, hN₂P⟩, hN₂B⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.tendsto_of_strictMonoOn_comp</code><a class="loc" href="src-DemOlig.RealLemmas.html#L126-L150" title="The source, lines 126–150">DemOlig/RealLemmas.lean:126</a></div><pre class="lean"><code>theorem <span data-d="50">tendsto_of_strictMonoOn_comp</span> {α : Type*} {G : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>} {I : <span data-d="470">Set</span> <span data-d="41">ℝ</span>} (hI : <span data-d="471">I.OrdConnected</span>)
+    (hG : <span data-d="248">StrictMonoOn</span> G I) {F : <span data-d="472">Filter</span> α} {t : α → <span data-d="41">ℝ</span>} {t₀ : <span data-d="41">ℝ</span>} (ht₀ : t₀ ∈ I)
+    (ht : ∀ᶠ x in F, t x ∈ I) (hlim : <span data-d="18">Tendsto</span> (fun x ↦ G (t x)) F (<span data-d="19">𝓝</span> (G t₀))) :
+    <span data-d="18">Tendsto</span> t F (<span data-d="19">𝓝</span> t₀)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="50">tendsto_of_strictMonoOn_comp</span> {α : Type*} {G : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>} {I : <span data-d="470">Set</span> <span data-d="41">ℝ</span>} (hI : <span data-d="471">I.OrdConnected</span>)
+    (hG : <span data-d="248">StrictMonoOn</span> G I) {F : <span data-d="472">Filter</span> α} {t : α → <span data-d="41">ℝ</span>} {t₀ : <span data-d="41">ℝ</span>} (ht₀ : t₀ ∈ I)
+    (ht : ∀ᶠ x in F, t x ∈ I) (hlim : <span data-d="18">Tendsto</span> (fun x ↦ G (t x)) F (<span data-d="19">𝓝</span> (G t₀))) :
+    <span data-d="18">Tendsto</span> t F (<span data-d="19">𝓝</span> t₀) := by
+  refine <span data-d="386">tendsto_order</span>.2 ⟨fun a ha ↦ ?_, fun a ha ↦ ?_⟩
+  · -- below `t₀`: through a point `c ∈ I` between `a` and `t₀`, if there is one
+    by_cases hc : ∃ c ∈ I, a &lt; c ∧ c &lt; t₀
+    · obtain ⟨c, hcI, hac, hct⟩ := hc
+      filter_upwards [ht, (<span data-d="386">tendsto_order</span>.1 hlim).1 _ (hG hcI ht₀ hct)] with x hx hGx
+      by_contra! hle
+      exact absurd hGx (<span data-d="353">not_lt</span>.2 (hG.monotoneOn hx hcI (hle.trans hac.le)))
+    · filter_upwards [ht] with x hx
+      by_contra! hle
+      exact hc ⟨(a + t₀) / 2, hI.out hx ht₀ ⟨by linarith, by linarith⟩, by linarith,
+        by linarith⟩
+  · -- above `t₀`: symmetrically
+    by_cases hc : ∃ c ∈ I, t₀ &lt; c ∧ c &lt; a
+    · obtain ⟨c, hcI, htc, hca⟩ := hc
+      filter_upwards [ht, (<span data-d="386">tendsto_order</span>.1 hlim).2 _ (hG ht₀ hcI htc)] with x hx hGx
+      by_contra! hle
+      exact absurd hGx (<span data-d="353">not_lt</span>.2 (hG.monotoneOn hcI hx (hca.le.trans hle)))
+    · filter_upwards [ht] with x hx
+      by_contra! hle
+      exact hc ⟨(a + t₀) / 2, hI.out ht₀ hx ⟨by linarith, by linarith⟩, by linarith,
+        by linarith⟩</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:costs" title="Both marginal costs rise">STEP-01 <span>optimal firms, step 1</span></a><a class="chip" href="trust.html#DEF-12" title="Oligarchic policy">DEF-12 <span>tau^O, I^O</span></a><a class="chip" href="trust.html#DEF-14" title="Revenue-maximising tax">DEF-14 <span>tau^R</span></a><a class="chip" href="dep_graph.html#ML-03" title="Intermediate value theorem">ML-03 <span>Intermediate value theorem</span></a><a class="chip" href="dep_graph.html#ML-09" title="Inverse function theorem in one variable">ML-09 <span>Inverse function theorem in one variable</span></a><a class="chip" href="dep_graph.html#ML-08" title="Limits and continuity of powers and logarithms">ML-08 <span>Limits and continuity of powers and logarithms</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:tax" title="The elite&#x27;s tax">STEP-47 <span>optimal firms, step 2</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing" title="Single crossing of the elite&#x27;s income">STEP-03 <span>optimal firms, step 4</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:statics" title="Comparative statics of the optimal firm number">STEP-36 <span>optimal firms, step 5</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:income" title="Income falls in N at a given budget or strength">STEP-38 <span>no_entry, first part</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-02">STEP-02 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>By (<a class="xref" href="proof-optimal_number_firms.html#eq:budget_identity" data-eq="eq:budget_identity">B.12</a>) and the expression for <span class="math inline">\ln\Pi\text{,}</span> the budget splits into a part in the tax and a part in <span class="math inline">N\text{:}</span> <span class="math display">\begin{equation*}
+        \ln B(\tau,N) = \Big[\ln\frac{\tau}{1-\tau}+\Big(\frac{1}{1-\alpha\eta}+\rho\Big)\ln(1-\tau)-\rho\ln\psi(\tau)\Big]
+        + \Big[\ln N-\rho\ln\frac{\nu}{1-\nu}\Big] - (1-\rho)\ln(1-\eta).
+\end{equation*}</span> The first bracket rises strictly on <span class="math inline">\big(0,\min\{\delta,\tau^R\}\big]</span> and tends to <span class="math inline">-\infty</span> as <span class="math inline">\tau\to0\text{.}</span> The second has the elasticity <span class="math inline">1-\varepsilon_N</span> in <span class="math inline">N\text{,}</span> positive below <span class="math inline">(1-\rho)P</span> and negative above it, and is the logarithm of a multiple of <span class="math inline">\nu^{1-\rho}(1-\nu)^{\rho}\text{,}</span> which vanishes as <span class="math inline">N</span> tends to <span class="math inline">0</span> or <span class="math inline">P\text{.}</span> So <span class="math inline">B(\min\{\delta,\tau^R\},\cdot)</span> is continuous, single-peaked at <span class="math inline">(1-\rho)P</span> and vanishes at both ends: the firm numbers that finance <span class="math inline">B</span> form a closed interval around the peak whenever <span class="math inline">B</span> is at most the peak value, and its lower end is the inverse of the rising branch, continuous, strictly rising in <span class="math inline">B</span> and tending to zero with <span class="math inline">B\text{.}</span></p>
+<p>Solving the display at <span class="math inline">B(\tau,N)=B</span> for the tax shows that <span class="math inline">\tau^O</span> is continuous in <span class="math inline">N\text{,}</span> rises strictly in <span class="math inline">B\text{,}</span> falls strictly in <span class="math inline">N</span> where the second bracket rises, and tends to zero as <span class="math inline">B</span> does.</p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:optimal_firms:crossing"><p><a class="head" href="#step:lem:optimal_firms:crossing">Step 4</a> (single crossing). <em>Let <span class="math inline">B</span> be feasible. Inside <span class="math inline">[\underline N(B),\bar N(B)]</span> the elite’s income has the derivative (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_foc" data-eq="eq:pf_foc">B.14</a>), whose denominator is positive; its numerator falls strictly up to <span class="math inline">(1-\rho)P</span> and is negative above it. Hence <span class="math inline">I^O(\cdot,B)</span> rises strictly up to a firm number <span class="math inline">N^O(B)\leq(1-\rho)P</span> and falls strictly after it: <span class="math inline">N^O(B)</span> is the zero of the numerator where it has one in the interval, and <span class="math inline">\underline N(B)</span> otherwise.</em></p>
+</div><details class="lean" id="lean-STEP-03"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_optimal_firms_step3_1, lem_optimal_firms_step3_2, lem_optimal_firms_step3_3</span><span class="sum-status">STEP-03 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step3_1</code><a class="loc" href="src-DemOlig.Regimes.html#L1488-L1529" title="The source, lines 1488–1529">DemOlig/Regimes.lean:1488</a></div><pre class="lean"><code>theorem <span data-d="398">lem_optimal_firms_step3_1</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    ∀ N ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), <span data-d="383">p.τO</span> δ N B P &lt; <span data-d="191">p.τR</span> ∧
+      <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ (<span data-d="39">Real.exp</span> u) B P))
+        (<span data-d="385">p.costGap</span> δ N B P / (1 - <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P))) (<span data-d="37">Real.log</span> N)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="398">lem_optimal_firms_step3_1</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    ∀ N ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), <span data-d="383">p.τO</span> δ N B P &lt; <span data-d="191">p.τR</span> ∧
+      <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ (<span data-d="39">Real.exp</span> u) B P))
+        (<span data-d="385">p.costGap</span> δ N B P / (1 - <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P))) (<span data-d="37">Real.log</span> N) := by
+  intro N hN
+  obtain ⟨hS, h1, -, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  have hmem : ∀ M ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), M ∈ <span data-d="35">p.financingFirms</span> δ B P :=
+    fun M hM ↦ by rw [hS]; exact hM
+  have hN0 : 0 &lt; N := h1.1.trans hN.1
+  have hNP : N &lt; P := hN.2.trans h2.2
+  obtain ⟨hR, hε⟩ := <span data-d="399">p.τO_lt_τR</span> hδ hN0 hNP hB.1 (<span data-d="400">p.lt_maxBudget_of_mem_Ioo</span> hδ hP hB hN)
+  have hT := <span data-d="51">p.hasDerivAt_τO_firms</span> hδ hP hB hN
+  obtain ⟨hO, hO1, -⟩ := <span data-d="384">p.τO_financing</span> hδ hB.1 (hmem N ⟨hN.1.le, hN.2.le⟩)
+  refine ⟨hR, ?_⟩
+  have hevN : ∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N),
+      <span data-d="39">Real.exp</span> u ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) := by
+    have h := Real.continuous_exp.continuousAt.tendsto (x := <span data-d="37">Real.log</span> N)
+    rw [<span data-d="339">Real.exp_log</span> hN0] at h
+    exact h.eventually (<span data-d="241">Ioo_mem_nhds</span> hN.1 hN.2)
+  rw [<span data-d="385">costGap</span>]
+  obtain ⟨t₀, ht₀⟩ : ∃ t, t = <span data-d="383">p.τO</span> δ N B P := ⟨_, <span data-d="245">rfl</span>⟩
+  rw [← ht₀] at hε hO hO1 hT ⊢
+  -- `L(t) = ln(t/(1−t))` has the derivative `1/(t(1−t))`
+  have h0 := hO.1.ne&#x27;
+  have h10 := (<span data-d="237">sub_pos</span>.2 hO1).ne&#x27;
+  have hL : <span data-d="17">HasDerivAt</span> (fun t ↦ <span data-d="37">Real.log</span> (t / (1 - t))) (1 / (t₀ * (1 - t₀))) t₀ := by
+    refine (((<span data-d="238">hasDerivAt_id</span> t₀).<span data-d="401">div</span> ((<span data-d="238">hasDerivAt_id</span> t₀).const_sub 1) h10).log
+      (<span data-d="233">div_pos</span> hO.1 (<span data-d="237">sub_pos</span>.2 hO1)).ne&#x27;).congr_deriv ?_
+    simp only [<span data-d="402">Pi.div_apply</span>, <span data-d="403">id</span>]
+    field_simp
+    ring
+  -- `ln I^O(e^u, B) = ln B − L(τ^O(e^u, B)) − u + ln(1−η)` near `ln N`
+  have hF := (((hL.comp_of_eq (<span data-d="37">Real.log</span> N) hT (by simp only [<span data-d="339">Real.exp_log</span> hN0, ht₀])).const_sub
+    (<span data-d="37">Real.log</span> B)).<span data-d="404">sub</span> (<span data-d="238">hasDerivAt_id</span> (<span data-d="37">Real.log</span> N))).add_const (<span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>))
+  refine (hF.congr_of_eventuallyEq ?_).congr_deriv ?_
+  · filter_upwards [hevN] with u hu
+    rw [(<span data-d="405">p.log_oligIncome_eq</span> hδ hB.1 (hmem _ ⟨hu.1.le, hu.2.le⟩)).2, <span data-d="406">Real.log_exp</span>]
+    <span data-d="245">rfl</span>
+  · have := (<span data-d="237">sub_pos</span>.2 hε).ne&#x27;
+    field_simp
+    ring</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step3_2</code><a class="loc" href="src-DemOlig.Regimes.html#L1534-L1588" title="The source, lines 1534–1588">DemOlig/Regimes.lean:1534</a></div><pre class="lean"><code>theorem <span data-d="395">lem_optimal_firms_step3_2</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="385">p.costGap</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="385">p.costGap</span> δ N B P)
+      (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (min (<span data-d="370">p.maxFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P))) ∧
+    (∀ N ∈ <span data-d="355">Ioc</span> ((1 - <span data-d="171">p.ρ</span>) * P) (<span data-d="370">p.maxFirms</span> δ B P), <span data-d="385">p.costGap</span> δ N B P &lt; 0) ∧
+    ((1 - <span data-d="171">p.ρ</span>) * P ≠ <span data-d="381">p.minFirms</span> δ B P → <span data-d="385">p.costGap</span> δ ((1 - <span data-d="171">p.ρ</span>) * P) B P &lt; 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="395">lem_optimal_firms_step3_2</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="385">p.costGap</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="385">p.costGap</span> δ N B P)
+      (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (min (<span data-d="370">p.maxFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P))) ∧
+    (∀ N ∈ <span data-d="355">Ioc</span> ((1 - <span data-d="171">p.ρ</span>) * P) (<span data-d="370">p.maxFirms</span> δ B P), <span data-d="385">p.costGap</span> δ N B P &lt; 0) ∧
+    ((1 - <span data-d="171">p.ρ</span>) * P ≠ <span data-d="381">p.minFirms</span> δ B P → <span data-d="385">p.costGap</span> δ ((1 - <span data-d="171">p.ρ</span>) * P) B P &lt; 0) := by
+  obtain ⟨hS, h1, h1B, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  obtain ⟨hτc, hτa⟩ := (<span data-d="378">p.lem_optimal_firms_step2_4</span> hδ hP).1 B hB
+  obtain ⟨hεN, -, -, hεN1⟩ := <span data-d="407">p.lem_optimal_firms_step1_1</span>
+  obtain ⟨hετc, hετm⟩ := <span data-d="379">p.ετ_strictMonoOn</span>
+  have hmem : ∀ M ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), M ∈ <span data-d="35">p.financingFirms</span> δ B P :=
+    fun M hM ↦ by rw [hS]; exact hM
+  have hOI : ∀ M ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), <span data-d="383">p.τO</span> δ M B P ∈ <span data-d="257">Icc</span> 0 1 :=
+    fun M hM ↦ have h := <span data-d="384">p.τO_financing</span> hδ hB.1 (hmem M hM); ⟨h.1.1.le, h.2.1.le⟩
+  have hν : ∀ M ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), M / P ∈ <span data-d="217">Ioo</span> 0 1 :=
+    fun M hM ↦ ⟨<span data-d="233">div_pos</span> (hmem M hM).1 hP, (<span data-d="247">div_lt_one</span> hP).2 (hmem M hM).2.1⟩
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>) hP
+  have hmP : (1 - <span data-d="171">p.ρ</span>) * P / P = 1 - <span data-d="171">p.ρ</span> := <span data-d="408">mul_div_cancel_right₀</span> _ hP.ne&#x27;
+  have hρI : 1 - <span data-d="171">p.ρ</span> ∈ <span data-d="217">Ioo</span> (0 : <span data-d="41">ℝ</span>) 1 := ⟨<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>, by linarith [<span data-d="1">p.ρ_pos</span>]⟩
+  -- `ε_τ(τ^O) ≤ 1` on the feasible interval (STEP-47)
+  have hεle : ∀ M ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ M B P) ≤ 1 := by
+    intro M hM
+    obtain ⟨hM&#x27;, hBM⟩ := (<span data-d="382">p.mem_financingFirms_iff</span> hδ hB.1).1 (hmem M hM)
+    exact ((<span data-d="44">p.lem_optimal_firms_step2_1</span> hδ hM&#x27;.1 hM&#x27;.2 hB.1).2 hBM).2.2.2.1
+  refine ⟨?_, fun x hx y hy hxy ↦ ?_, fun N hN ↦ ?_, fun hne ↦ ?_⟩
+  · have hc1 : <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P))
+        (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) := hετc.comp hτc fun M hM ↦ hOI M hM
+    have hc2 : <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="200">p.εN</span> (N / P))
+        (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) := by
+      simp only [<span data-d="200">εN</span>]
+      exact continuousOn_const.div (continuousOn_const.sub (continuousOn_id.div_const P))
+        fun M hM ↦ (<span data-d="237">sub_pos</span>.2 (hν M hM).2).ne&#x27;
+    exact <span data-d="404">hc1.sub</span> hc2
+  · -- `ε_τ(τ^O)` falls (STEP-02, part 4; STEP-01) and `ε_N` rises (STEP-01, part 1)
+    have hsub : <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (min (<span data-d="370">p.maxFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P)) ⊆
+        <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) := <span data-d="409">Icc_subset_Icc_right</span> (<span data-d="394">min_le_left</span> _ _)
+    have h3 := hετm (hOI y (hsub hy)) (hOI x (hsub hx)) (hτa hx hy hxy)
+    have h4 := hεN (hν x (hsub hx)) (hν y (hsub hy)) ((<span data-d="410">div_lt_div_iff_of_pos_right</span> hP).2 hxy)
+    simp only [<span data-d="385">costGap</span>]
+    linarith
+  · -- beyond `(1−ρ)P`, `ε_N &gt; 1 ≥ ε_τ(τ^O)`
+    have hN&#x27; : N ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) := ⟨h1.2.trans hN.1.le, hN.2⟩
+    have h := hεN hρI (hν N hN&#x27;) (by rw [<span data-d="326">lt_div_iff₀</span> hP]; exact hN.1)
+    rw [hεN1] at h
+    rw [<span data-d="385">costGap</span>]
+    linarith [hεle N hN&#x27;]
+  · -- at `(1−ρ)P &gt; N̲(B)`, `B &lt; B̂((1−ρ)P)`, so `ε_τ(τ^O) &lt; 1 = ε_N`
+    have hlt : <span data-d="381">p.minFirms</span> δ B P &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="375">lt_of_le_of_ne</span> h1.2 (<span data-d="376">Ne.symm</span> hne)
+    obtain ⟨-, -, -, hmono, -⟩ := <span data-d="380">p.maxBudget_props</span> hδ hP
+    have hBlt : B &lt; <span data-d="46">p.maxBudget</span> δ ((1 - <span data-d="171">p.ρ</span>) * P) P := by
+      simpa only [h1B] using hmono ⟨h1.1, h1.2⟩ ⟨hm, <span data-d="254">le_rfl</span>⟩ hlt
+    obtain ⟨-, hε⟩ := <span data-d="399">p.τO_lt_τR</span> hδ hm (by nlinarith [<span data-d="1">p.ρ_pos</span>]) hB.1 hBlt
+    rw [<span data-d="385">costGap</span>, hmP, hεN1]
+    linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step3_3</code><a class="loc" href="src-DemOlig.Regimes.html#L1660-L1740" title="The source, lines 1660–1740">DemOlig/Regimes.lean:1660</a></div><pre class="lean"><code>theorem <span data-d="54">lem_optimal_firms_step3_3</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    (∃! N, <span data-d="356">p.IsEliteOptimal</span> δ B P N) ∧
+    (<span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P ≤ 0 → <span data-d="199">p.optimalFirms</span> δ B P = <span data-d="381">p.minFirms</span> δ B P) ∧
+    (0 &lt; <span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P →
+      <span data-d="199">p.optimalFirms</span> δ B P ∈ <span data-d="355">Ioc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P) ∧
+      <span data-d="385">p.costGap</span> δ (<span data-d="199">p.optimalFirms</span> δ B P) B P = 0 ∧
+      ∀ N ∈ <span data-d="355">Ioc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P),
+        <span data-d="385">p.costGap</span> δ N B P = 0 → N = <span data-d="199">p.optimalFirms</span> δ B P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="199">p.optimalFirms</span> δ B P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) ∧
+    <span data-d="199">p.optimalFirms</span> δ B P ≤ (1 - <span data-d="171">p.ρ</span>) * P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="54">lem_optimal_firms_step3_3</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    (∃! N, <span data-d="356">p.IsEliteOptimal</span> δ B P N) ∧
+    (<span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P ≤ 0 → <span data-d="199">p.optimalFirms</span> δ B P = <span data-d="381">p.minFirms</span> δ B P) ∧
+    (0 &lt; <span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P →
+      <span data-d="199">p.optimalFirms</span> δ B P ∈ <span data-d="355">Ioc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P) ∧
+      <span data-d="385">p.costGap</span> δ (<span data-d="199">p.optimalFirms</span> δ B P) B P = 0 ∧
+      ∀ N ∈ <span data-d="355">Ioc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P),
+        <span data-d="385">p.costGap</span> δ N B P = 0 → N = <span data-d="199">p.optimalFirms</span> δ B P) ∧
+    <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="199">p.optimalFirms</span> δ B P)) ∧
+    <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) ∧
+    <span data-d="199">p.optimalFirms</span> δ B P ≤ (1 - <span data-d="171">p.ρ</span>) * P := by
+  obtain ⟨hS, h1, -, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  obtain ⟨hgc, hga, hgneg, hgm⟩ := <span data-d="395">p.lem_optimal_firms_step3_2</span> hδ hP hB
+  rw [<span data-d="396">min_eq_right</span> h2.1] at hga
+  have hab : <span data-d="381">p.minFirms</span> δ B P ≤ <span data-d="370">p.maxFirms</span> δ B P := h1.2.trans h2.1
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>) hP
+  -- `g &lt; 0` beyond any point of `[N̲(B), (1−ρ)P]` where `g ≤ 0` (part 2)
+  have hneg : ∀ c ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P), <span data-d="385">p.costGap</span> δ c B P ≤ 0 →
+      ∀ N ∈ <span data-d="217">Ioo</span> c (<span data-d="370">p.maxFirms</span> δ B P), <span data-d="385">p.costGap</span> δ N B P &lt; 0 := by
+    intro c hc hgc0 N hN
+    rcases <span data-d="316">le_or_gt</span> N ((1 - <span data-d="171">p.ρ</span>) * P) with h | h
+    · exact (hga hc ⟨hc.1.trans hN.1.le, h⟩ hN.1).trans_le hgc0
+    · exact hgneg N ⟨h, hN.2.le⟩
+  -- `g((1−ρ)P) = ε_τ(τ^O) − 1 ≤ 0`
+  have hgm_le : <span data-d="385">p.costGap</span> δ ((1 - <span data-d="171">p.ρ</span>) * P) B P ≤ 0 := by
+    have h := ((<span data-d="44">p.lem_optimal_firms_step2_1</span> hδ hm (by nlinarith [<span data-d="1">p.ρ_pos</span>]) hB.1).2
+      hB.2).2.2.2.1
+    rw [<span data-d="385">costGap</span>, <span data-d="408">mul_div_cancel_right₀</span> _ hP.ne&#x27;, <span data-d="407">p.lem_optimal_firms_step1_1</span>.2.2.2]
+    linarith
+  -- the maximiser `N₀` and the two monotone pieces
+  obtain ⟨N₀, hN₀, hinc, hdec, hA, hBc⟩ : ∃ N₀ ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P),
+      <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) N₀) ∧
+      <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> N₀ (<span data-d="370">p.maxFirms</span> δ B P)) ∧
+      (<span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P ≤ 0 → N₀ = <span data-d="381">p.minFirms</span> δ B P) ∧
+      (0 &lt; <span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P →
+        N₀ ∈ <span data-d="355">Ioc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P) ∧ <span data-d="385">p.costGap</span> δ N₀ B P = 0) := by
+    rcases <span data-d="316">le_or_gt</span> (<span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P) 0 with hg | hg
+    · -- a corner: `I^O` falls on the whole feasible interval
+      refine ⟨_, ⟨<span data-d="254">le_rfl</span>, h1.2⟩, fun x hx y hy hxy ↦
+        absurd ((hx.1.trans_lt hxy).trans_le hy.2) (<span data-d="411">lt_irrefl</span> _),
+        (<span data-d="412">p.oligIncome_monotone_of_costGap</span> hδ hP hB <span data-d="254">le_rfl</span> hab <span data-d="254">le_rfl</span>).2
+          (hneg _ ⟨<span data-d="254">le_rfl</span>, h1.2⟩ hg), fun _ ↦ <span data-d="245">rfl</span>, fun h ↦ absurd h (<span data-d="353">not_lt</span>.2 hg)⟩
+    · -- an interior zero of `g` in `(N̲(B), (1−ρ)P)` (ML-03)
+      have hne : (1 - <span data-d="171">p.ρ</span>) * P ≠ <span data-d="381">p.minFirms</span> δ B P := by
+        intro h
+        rw [← h] at hg
+        linarith
+      have hlt : <span data-d="381">p.minFirms</span> δ B P &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="375">lt_of_le_of_ne</span> h1.2 (<span data-d="376">Ne.symm</span> hne)
+      obtain ⟨c, hc, hc0⟩ := <span data-d="413">intermediate_value_Ioo&#x27;</span> hlt.le
+        (hgc.mono (<span data-d="409">Icc_subset_Icc_right</span> h2.1)) ⟨hgm hne, hg⟩
+      simp only at hc0
+      have hcI : c ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P) := ⟨hc.1.le, hc.2.le⟩
+      have hcb : c ≤ <span data-d="370">p.maxFirms</span> δ B P := hc.2.le.trans h2.1
+      refine ⟨c, hcI, (<span data-d="412">p.oligIncome_monotone_of_costGap</span> hδ hP hB <span data-d="254">le_rfl</span> hc.1.le hcb).1
+        fun N hN ↦ ?_, (<span data-d="412">p.oligIncome_monotone_of_costGap</span> hδ hP hB hc.1.le hcb <span data-d="254">le_rfl</span>).2
+          (hneg c hcI hc0.le), fun h ↦ absurd h (<span data-d="414">not_le</span>.2 hg), fun _ ↦ ⟨⟨hc.1, hc.2.le⟩, hc0⟩⟩
+      have := hga ⟨hN.1.le, hN.2.le.trans hc.2.le⟩ hcI hN.2
+      linarith
+  have hN₀b : N₀ ≤ <span data-d="370">p.maxFirms</span> δ B P := hN₀.2.trans h2.1
+  have hopt : <span data-d="356">p.IsEliteOptimal</span> δ B P N₀ := by
+    refine ⟨by rw [hS]; exact ⟨hN₀.1, hN₀b⟩, <span data-d="373">isMaxOn_iff</span>.2 fun N hN ↦ ?_⟩
+    rw [hS] at hN
+    rcases <span data-d="371">le_total</span> N N₀ with h | h
+    · exact hinc.monotoneOn ⟨hN.1, h⟩ ⟨hN₀.1, <span data-d="254">le_rfl</span>⟩ h
+    · exact hdec.antitoneOn ⟨<span data-d="254">le_rfl</span>, hN₀b⟩ ⟨h, hN.2⟩ h
+  have huniq : ∀ N, <span data-d="356">p.IsEliteOptimal</span> δ B P N → N = N₀ := by
+    rintro N ⟨hN, hmax⟩
+    have hle := <span data-d="373">isMaxOn_iff</span>.1 hmax N₀ hopt.1
+    rw [hS] at hN
+    rcases <span data-d="415">lt_trichotomy</span> N N₀ with h | h | h
+    · exact absurd (hinc ⟨hN.1, h.le⟩ ⟨hN₀.1, <span data-d="254">le_rfl</span>⟩ h) (<span data-d="353">not_lt</span>.2 hle)
+    · exact h
+    · exact absurd (hdec ⟨<span data-d="254">le_rfl</span>, hN₀b⟩ ⟨h.le, hN.2⟩ h) (<span data-d="353">not_lt</span>.2 hle)
+  have hE : ∃! N, <span data-d="356">p.IsEliteOptimal</span> δ B P N := ⟨N₀, hopt, huniq⟩
+  have hNO : <span data-d="199">p.optimalFirms</span> δ B P = N₀ := <span data-d="416">theUnique_eq</span> hE hopt
+  rw [hNO]
+  refine ⟨hE, hA, fun hpos ↦ ⟨(hBc hpos).1, (hBc hpos).2, fun N hN hgN ↦ ?_⟩, hinc, hdec,
+    hN₀.2⟩
+  exact hga.injOn ⟨hN.1.le, hN.2⟩ ⟨(hBc hpos).1.1.le, (hBc hpos).1.2⟩
+    (hgN.trans (hBc hpos).2.symm)</code></pre></details></div><div class="remark"><div class="remark-text"><p>The derivative (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_foc" data-eq="eq:pf_foc">B.14</a>) (<code class="lean-inline">_step3_1</code>), the sign pattern of its numerator <span class="math inline">g</span> (<code class="lean-inline">_step3_2</code>) and the conclusion (<code class="lean-inline">_step3_3</code>): exactly one maximiser, given by <span class="math inline">\underline N(B)</span> if <span class="math inline">g(\underline N(B))\le0</span> and otherwise by the unique zero of <span class="math inline">g</span> in <span class="math inline">(\underline N(B),(1-\rho)P]\text{,}</span> with <span class="math inline">I^O</span> strictly increasing before it and strictly decreasing after it. As in the paper, the derivative is used only strictly inside the interval (at an end where <span class="math inline">\tau^O=\tau^R</span> its denominator vanishes), and continuity carries the monotonicity to the ends. The derivative of <span class="math inline">\tau^O</span> in <span class="math inline">N</span> (<code class="lean-inline"><span data-d="51">hasDerivAt_τO_firms</span></code>) uses Mathlib’s derivative of a local inverse (ML-09). Follows the paper directly.</p></div><div class="aud" id="AUD-03"><div class="aud-head"><b>AUD-03</b> <span class="aud-class">as in the paper</span></div><dl><dt>The paper</dt><dd>the derivative (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_foc" data-eq="eq:pf_foc">equation (B.14)</a>) is taken inside the interval of feasible firm numbers; continuity extends the claim to its ends, where the denominator may vanish</dd><dt>The formalisation</dt><dd>the derivative is used only in the open interior, and continuity carries the monotonicity to the ends</dd></dl></div></div><details class="support"><summary>Supporting declarations (8)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.costGap</code><a class="loc" href="src-DemOlig.Regimes.html#L1313-L1313" title="The source, lines 1313–1313">DemOlig/Regimes.lean:1313</a></div><pre class="lean"><code>noncomputable def <span data-d="385">costGap</span> (δ N B P : <span data-d="41">ℝ</span>) : <span data-d="41">ℝ</span> := <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P) - <span data-d="200">p.εN</span> (N / P)</code></pre></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.lt_maxBudget_of_mem_Ioo</code><a class="loc" href="src-DemOlig.Regimes.html#L1327-L1334" title="The source, lines 1327–1334">DemOlig/Regimes.lean:1327</a></div><pre class="lean"><code>theorem <span data-d="400">lt_maxBudget_of_mem_Ioo</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P))
+    (hN : N ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) : B &lt; <span data-d="46">p.maxBudget</span> δ N P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="400">lt_maxBudget_of_mem_Ioo</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P))
+    (hN : N ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) : B &lt; <span data-d="46">p.maxBudget</span> δ N P := by
+  obtain ⟨-, -, -, hmono, hanti, -⟩ := <span data-d="380">p.maxBudget_props</span> hδ hP
+  obtain ⟨-, h1, h1B, h2, h2B⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  rcases <span data-d="316">le_or_gt</span> N ((1 - <span data-d="171">p.ρ</span>) * P) with h | h
+  · simpa only [h1B] using hmono ⟨h1.1, h1.2⟩ ⟨h1.1.trans hN.1, h⟩ hN.1
+  · simpa only [h2B] using hanti ⟨h.le, hN.2.trans h2.2⟩ ⟨h2.1, h2.2⟩ hN.2</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.τO_lt_τR</code><a class="loc" href="src-DemOlig.Regimes.html#L1339-L1347" title="The source, lines 1339–1347">DemOlig/Regimes.lean:1339</a></div><pre class="lean"><code>theorem <span data-d="399">τO_lt_τR</span> {δ N B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) (hB : 0 &lt; B)
+    (hBlt : B &lt; <span data-d="46">p.maxBudget</span> δ N P) : <span data-d="383">p.τO</span> δ N B P &lt; <span data-d="191">p.τR</span> ∧ <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P) &lt; 1</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="399">τO_lt_τR</span> {δ N B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hN : 0 &lt; N) (hNP : N &lt; P) (hB : 0 &lt; B)
+    (hBlt : B &lt; <span data-d="46">p.maxBudget</span> δ N P) : <span data-d="383">p.τO</span> δ N B P &lt; <span data-d="191">p.τR</span> ∧ <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P) &lt; 1 := by
+  obtain ⟨-, hO, -, -, hR⟩ := (<span data-d="44">p.lem_optimal_firms_step2_1</span> hδ hN hNP hB).2 hBlt.le
+  obtain ⟨hR0, hR1⟩ := <span data-d="417">p.τR_spec</span>
+  have hlt : <span data-d="383">p.τO</span> δ N B P &lt; <span data-d="191">p.τR</span> :=
+    <span data-d="375">lt_of_le_of_ne</span> (hO.2.trans (<span data-d="390">p.τhat_mem</span> hδ).1.2) fun h ↦ hBlt.ne (hR h).1
+  refine ⟨hlt, ?_⟩
+  rw [← hR1]
+  exact <span data-d="379">p.ετ_strictMonoOn</span>.2 ⟨hO.1.le, (hlt.trans hR0.2).le⟩ ⟨hR0.1.le, hR0.2.le⟩ hlt</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.τO_financing</code><a class="loc" href="src-DemOlig.Regimes.html#L1352-L1361" title="The source, lines 1352–1361">DemOlig/Regimes.lean:1352</a></div><pre class="lean"><code>theorem <span data-d="384">τO_financing</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hB : 0 &lt; B)
+    (hN : N ∈ <span data-d="35">p.financingFirms</span> δ B P) :
+    <span data-d="383">p.τO</span> δ N B P ∈ <span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span> ∧ <span data-d="383">p.τO</span> δ N B P &lt; 1 ∧ <span data-d="16">p.budget</span> (<span data-d="383">p.τO</span> δ N B P) N P = B ∧
+      <span data-d="418">p.logBudgetTax</span> (<span data-d="383">p.τO</span> δ N B P) = <span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="384">τO_financing</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hB : 0 &lt; B)
+    (hN : N ∈ <span data-d="35">p.financingFirms</span> δ B P) :
+    <span data-d="383">p.τO</span> δ N B P ∈ <span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span> ∧ <span data-d="383">p.τO</span> δ N B P &lt; 1 ∧ <span data-d="16">p.budget</span> (<span data-d="383">p.τO</span> δ N B P) N P = B ∧
+      <span data-d="418">p.logBudgetTax</span> (<span data-d="383">p.τO</span> δ N B P) = <span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P := by
+  obtain ⟨hh0, -, hh1⟩ := <span data-d="390">p.τhat_mem</span> hδ
+  obtain ⟨hN&#x27;, hBN⟩ := (<span data-d="382">p.mem_financingFirms_iff</span> hδ hB).1 hN
+  obtain ⟨hO, hOB⟩ := <span data-d="391">p.τO_spec</span> hδ hN&#x27;.1 hN&#x27;.2 hB hBN
+  have h := <span data-d="49">p.log_budget_sep</span> ⟨hO.1, hO.2.trans_lt hh1⟩ hN&#x27;.1 hN&#x27;.2
+  rw [hOB] at h
+  exact ⟨⟨hO.1, hO.2.trans hh0.2⟩, hO.2.trans_lt hh1, hOB, by linarith⟩</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.log_oligIncome_eq</code><a class="loc" href="src-DemOlig.Regimes.html#L1366-L1376" title="The source, lines 1366–1376">DemOlig/Regimes.lean:1366</a></div><pre class="lean"><code>theorem <span data-d="405">log_oligIncome_eq</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hB : 0 &lt; B)
+    (hN : N ∈ <span data-d="35">p.financingFirms</span> δ B P) :
+    0 &lt; <span data-d="366">p.oligIncome</span> δ N B P ∧ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ N B P) = <span data-d="37">Real.log</span> B -
+      <span data-d="37">Real.log</span> (<span data-d="383">p.τO</span> δ N B P / (1 - <span data-d="383">p.τO</span> δ N B P)) - <span data-d="37">Real.log</span> N + <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="405">log_oligIncome_eq</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hB : 0 &lt; B)
+    (hN : N ∈ <span data-d="35">p.financingFirms</span> δ B P) :
+    0 &lt; <span data-d="366">p.oligIncome</span> δ N B P ∧ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ N B P) = <span data-d="37">Real.log</span> B -
+      <span data-d="37">Real.log</span> (<span data-d="383">p.τO</span> δ N B P / (1 - <span data-d="383">p.τO</span> δ N B P)) - <span data-d="37">Real.log</span> N + <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>) := by
+  obtain ⟨hO, hO1, hOB, -⟩ := <span data-d="384">p.τO_financing</span> hδ hB hN
+  have hη1 : 0 &lt; 1 - <span data-d="188">p.η</span> := <span data-d="237">sub_pos</span>.2 <span data-d="296">p.η_lt_one</span>
+  have h := <span data-d="420">p.log_budget_eq</span> ⟨hO.1, hO1⟩ hN.1 hN.2.1
+  rw [hOB, <span data-d="336">Real.log_div</span> hN.1.ne&#x27; hη1.ne&#x27;] at h
+  refine ⟨<span data-d="270">p.barrierProfit_pos</span> ⟨hO.1.le, hO1⟩ hN.1 hN.2.1, ?_⟩
+  rw [<span data-d="366">oligIncome</span>]
+  linarith</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.continuousOn_log_oligIncome</code><a class="loc" href="src-DemOlig.Regimes.html#L1380-L1396" title="The source, lines 1380–1396">DemOlig/Regimes.lean:1380</a></div><pre class="lean"><code>theorem <span data-d="421">continuousOn_log_oligIncome</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ N B P))
+      (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="421">continuousOn_log_oligIncome</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ N B P))
+      (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) := by
+  obtain ⟨hS, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  have hmem : ∀ M ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), M ∈ <span data-d="35">p.financingFirms</span> δ B P :=
+    fun M hM ↦ by rw [hS]; exact hM
+  have hτc := ((<span data-d="378">p.lem_optimal_firms_step2_4</span> hδ hP).1 B hB).1
+  have hO := fun M hM ↦ <span data-d="384">p.τO_financing</span> hδ hB.1 (hmem M hM)
+  have h : <span data-d="258">ContinuousOn</span> (fun N ↦ <span data-d="37">Real.log</span> B - <span data-d="37">Real.log</span> (<span data-d="383">p.τO</span> δ N B P / (1 - <span data-d="383">p.τO</span> δ N B P)) -
+      <span data-d="37">Real.log</span> N + <span data-d="37">Real.log</span> (1 - <span data-d="188">p.η</span>)) (<span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) := by
+    refine ((continuousOn_const.sub ((<span data-d="401">hτc.div</span> (continuousOn_const.sub hτc) fun M hM ↦ ?_).log
+      fun M hM ↦ ?_)).<span data-d="404">sub</span> (continuousOn_id.log fun M hM ↦ ?_)).<span data-d="239">add</span> <span data-d="422">continuousOn_const</span>
+    · exact (<span data-d="237">sub_pos</span>.2 (hO M hM).2.1).ne&#x27;
+    · exact (<span data-d="233">div_pos</span> (hO M hM).1.1 (<span data-d="237">sub_pos</span>.2 (hO M hM).2.1)).ne&#x27;
+    · exact (hmem M hM).1.ne&#x27;
+  exact h.congr fun M hM ↦ (<span data-d="405">p.log_oligIncome_eq</span> hδ hB.1 (hmem M hM)).2</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.hasDerivAt_τO_firms</code><a class="loc" href="src-DemOlig.Regimes.html#L1403-L1483" title="The source, lines 1403–1483">DemOlig/Regimes.lean:1403</a></div><pre class="lean"><code>theorem <span data-d="51">hasDerivAt_τO_firms</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P))
+    (hN : N ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="383">p.τO</span> δ (<span data-d="39">Real.exp</span> u) B P)
+      (((1 - <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P)) / (<span data-d="383">p.τO</span> δ N B P * (1 - <span data-d="383">p.τO</span> δ N B P)))⁻¹ *
+        -(1 - <span data-d="200">p.εN</span> (N / P))) (<span data-d="37">Real.log</span> N)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="51">hasDerivAt_τO_firms</span> {δ B P N : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P))
+    (hN : N ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P)) :
+    <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="383">p.τO</span> δ (<span data-d="39">Real.exp</span> u) B P)
+      (((1 - <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N B P)) / (<span data-d="383">p.τO</span> δ N B P * (1 - <span data-d="383">p.τO</span> δ N B P)))⁻¹ *
+        -(1 - <span data-d="200">p.εN</span> (N / P))) (<span data-d="37">Real.log</span> N) := by
+  obtain ⟨hS, h1, -, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  have hmem : ∀ M ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P), M ∈ <span data-d="35">p.financingFirms</span> δ B P :=
+    fun M hM ↦ by rw [hS]; exact hM
+  have hN0 : 0 &lt; N := h1.1.trans hN.1
+  have hNP : N &lt; P := hN.2.trans h2.2
+  have hBlt := <span data-d="400">p.lt_maxBudget_of_mem_Ioo</span> hδ hP hB hN
+  obtain ⟨-, hε⟩ := <span data-d="399">p.τO_lt_τR</span> hδ hN0 hNP hB.1 hBlt
+  obtain ⟨hO, hO1, -⟩ := <span data-d="384">p.τO_financing</span> hδ hB.1 (hmem N ⟨hN.1.le, hN.2.le⟩)
+  obtain ⟨t₀, ht₀⟩ : ∃ t, t = <span data-d="383">p.τO</span> δ N B P := ⟨_, <span data-d="245">rfl</span>⟩
+  rw [← ht₀] at hε hO hO1 ⊢
+  -- `G&#x27;(t₀) = (1 − ε_τ(t₀))/(t₀(1−t₀)) ≠ 0`, from `G(t) = ln B(t,N) − Φ(N)`
+  have hG : <span data-d="17">HasDerivAt</span> <span data-d="418">p.logBudgetTax</span> ((1 - <span data-d="36">p.ετ</span> t₀) / (t₀ * (1 - t₀))) t₀ := by
+    refine ((<span data-d="423">p.hasDerivAt_log_barrierProfit_tax</span> ⟨hO.1, hO1⟩ hN0 hNP).2.sub_const
+      (<span data-d="419">p.logBudgetFirms</span> N P)).congr_of_eventuallyEq ?_
+    filter_upwards [<span data-d="241">Ioo_mem_nhds</span> hO.1 hO1] with t ht
+    rw [<span data-d="49">p.log_budget_sep</span> ht hN0 hNP]
+    ring
+  have hG0 : (1 - <span data-d="36">p.ετ</span> t₀) / (t₀ * (1 - t₀)) ≠ 0 :=
+    (<span data-d="233">div_pos</span> (<span data-d="237">sub_pos</span>.2 hε) (<span data-d="230">mul_pos</span> hO.1 (<span data-d="237">sub_pos</span>.2 hO1))).ne&#x27;
+  -- the local inverse `G⁻¹(y) = τ^O(N, e^(y + Φ(N)))` near `y₀ = ln B − Φ(N)`
+  obtain ⟨Ginv, hGinv⟩ : ∃ f : <span data-d="41">ℝ</span> → <span data-d="41">ℝ</span>,
+      f = fun y ↦ <span data-d="383">p.τO</span> δ N (<span data-d="39">Real.exp</span> (y + <span data-d="419">p.logBudgetFirms</span> N P)) P := ⟨_, <span data-d="245">rfl</span>⟩
+  have hy₀ : Ginv (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P) = t₀ := by
+    simp only [hGinv, ht₀, <span data-d="424">sub_add_cancel</span>, <span data-d="339">Real.exp_log</span> hB.1]
+  have hev : ∀ᶠ y in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P),
+      Ginv y ∈ <span data-d="355">Ioc</span> 0 <span data-d="191">p.τR</span> ∧ <span data-d="418">p.logBudgetTax</span> (Ginv y) = y := by
+    have hc : <span data-d="18">Tendsto</span> (fun y ↦ <span data-d="39">Real.exp</span> (y + <span data-d="419">p.logBudgetFirms</span> N P))
+        (<span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P)) (<span data-d="19">𝓝</span> B) := by
+      have h : <span data-d="425">Continuous</span> fun y ↦ <span data-d="39">Real.exp</span> (y + <span data-d="419">p.logBudgetFirms</span> N P) :=
+        Real.continuous_exp.comp (continuous_id.add <span data-d="426">continuous_const</span>)
+      simpa only [<span data-d="424">sub_add_cancel</span>, <span data-d="339">Real.exp_log</span> hB.1] using
+        h.tendsto (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P)
+    filter_upwards [hc.eventually (<span data-d="427">Iio_mem_nhds</span> hBlt)] with y hy
+    have hb := <span data-d="428">Real.exp_pos</span> (y + <span data-d="419">p.logBudgetFirms</span> N P)
+    obtain ⟨hOy, -, -, hGy⟩ := <span data-d="384">p.τO_financing</span> hδ hb
+      ((<span data-d="382">p.mem_financingFirms_iff</span> hδ hb).2 ⟨⟨hN0, hNP⟩, <span data-d="429">le_of_lt</span> hy⟩)
+    rw [<span data-d="406">Real.log_exp</span>] at hGy
+    simp only [hGinv]
+    exact ⟨hOy, by linarith⟩
+  have hcont : <span data-d="430">ContinuousAt</span> Ginv (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P) := by
+    have hlim : <span data-d="18">Tendsto</span> (fun y ↦ <span data-d="418">p.logBudgetTax</span> (Ginv y))
+        (<span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P))
+        (<span data-d="19">𝓝</span> (<span data-d="418">p.logBudgetTax</span> (Ginv (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P)))) := by
+      rw [hev.self_of_nhds.2]
+      exact tendsto_id.congr&#x27; (hev.mono fun y hy ↦ hy.2.symm)
+    exact <span data-d="50">tendsto_of_strictMonoOn_comp</span> <span data-d="431">ordConnected_Ioc</span> <span data-d="432">p.logBudgetTax_strictMonoOn</span>
+      hev.self_of_nhds.1 (hev.mono fun y hy ↦ hy.1) hlim
+  have hinv : <span data-d="17">HasDerivAt</span> Ginv ((1 - <span data-d="36">p.ετ</span> t₀) / (t₀ * (1 - t₀)))⁻¹
+      (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P) :=
+    <span data-d="433">HasDerivAt.of_local_left_inverse</span> hcont (by rw [hy₀]; exact hG) hG0 (hev.mono fun y hy ↦ hy.2)
+  -- `H(u) = ln B − Φ(e^u)` has the derivative `−(1 − ε_N)` at `ln N`
+  have hH : <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> (<span data-d="39">Real.exp</span> u) P)
+      (-(1 - <span data-d="200">p.εN</span> (N / P))) (<span data-d="37">Real.log</span> N) := by
+    refine ((((<span data-d="434">p.hasDerivAt_log_barrierProfit_firms</span> ⟨hO.1.le, hO1⟩ hN0 hNP).2 hO.1).sub_const
+      (<span data-d="418">p.logBudgetTax</span> t₀)).const_sub (<span data-d="37">Real.log</span> B)).congr_of_eventuallyEq ?_
+    filter_upwards [<span data-d="427">Iio_mem_nhds</span> (<span data-d="435">Real.log_lt_log</span> hN0 hNP)] with u hu
+    have hu&#x27; : <span data-d="39">Real.exp</span> u &lt; P := by rw [← <span data-d="339">Real.exp_log</span> hP]; exact <span data-d="436">Real.exp_lt_exp</span>.2 hu
+    rw [<span data-d="49">p.log_budget_sep</span> ⟨hO.1, hO1⟩ (<span data-d="428">Real.exp_pos</span> u) hu&#x27;]
+    ring
+  have hHt : <span data-d="18">Tendsto</span> (fun u ↦ <span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> (<span data-d="39">Real.exp</span> u) P) (<span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N))
+      (<span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> N P)) := by
+    simpa only [<span data-d="339">Real.exp_log</span> hN0] using hH.continuousAt.tendsto
+  -- `τ^O(e^u, B) = G⁻¹(H(u))` near `ln N`: both solve `G(τ) = H(u)` in `(0, τ^R]`
+  have hevN : ∀ᶠ u in <span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N),
+      <span data-d="39">Real.exp</span> u ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) := by
+    have h := Real.continuous_exp.continuousAt.tendsto (x := <span data-d="37">Real.log</span> N)
+    rw [<span data-d="339">Real.exp_log</span> hN0] at h
+    exact h.eventually (<span data-d="241">Ioo_mem_nhds</span> hN.1 hN.2)
+  have heq : (fun u ↦ <span data-d="383">p.τO</span> δ (<span data-d="39">Real.exp</span> u) B P) =ᶠ[<span data-d="19">𝓝</span> (<span data-d="37">Real.log</span> N)]
+      Ginv ∘ fun u ↦ <span data-d="37">Real.log</span> B - <span data-d="419">p.logBudgetFirms</span> (<span data-d="39">Real.exp</span> u) P := by
+    filter_upwards [hevN, hHt.eventually hev] with u hu hGu
+    obtain ⟨hOu, -, -, hGOu⟩ := <span data-d="384">p.τO_financing</span> hδ hB.1 (hmem _ ⟨hu.1.le, hu.2.le⟩)
+    exact p.logBudgetTax_strictMonoOn.injOn hOu hGu.1 (hGOu.trans hGu.2.symm)
+  exact (hinv.comp_of_eq (<span data-d="37">Real.log</span> N) hH (by simp only [<span data-d="339">Real.exp_log</span> hN0])).congr_of_eventuallyEq
+    heq</code></pre></details></div><div class="decl"><div class="decl-name"><code>DemOlig.Params.oligIncome_monotone_of_costGap</code><a class="loc" href="src-DemOlig.Regimes.html#L1595-L1654" title="The source, lines 1595–1654">DemOlig/Regimes.lean:1595</a></div><pre class="lean"><code>theorem <span data-d="412">oligIncome_monotone_of_costGap</span> {δ B P x y : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) (hx : <span data-d="381">p.minFirms</span> δ B P ≤ x) (hxy : x ≤ y)
+    (hy : y ≤ <span data-d="370">p.maxFirms</span> δ B P) :
+    ((∀ N ∈ <span data-d="217">Ioo</span> x y, 0 &lt; <span data-d="385">p.costGap</span> δ N B P) →
+      <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> x y)) ∧
+    ((∀ N ∈ <span data-d="217">Ioo</span> x y, <span data-d="385">p.costGap</span> δ N B P &lt; 0) →
+      <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> x y))</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="412">oligIncome_monotone_of_costGap</span> {δ B P x y : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) (hx : <span data-d="381">p.minFirms</span> δ B P ≤ x) (hxy : x ≤ y)
+    (hy : y ≤ <span data-d="370">p.maxFirms</span> δ B P) :
+    ((∀ N ∈ <span data-d="217">Ioo</span> x y, 0 &lt; <span data-d="385">p.costGap</span> δ N B P) →
+      <span data-d="248">StrictMonoOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> x y)) ∧
+    ((∀ N ∈ <span data-d="217">Ioo</span> x y, <span data-d="385">p.costGap</span> δ N B P &lt; 0) →
+      <span data-d="223">StrictAntiOn</span> (fun N ↦ <span data-d="366">p.oligIncome</span> δ N B P) (<span data-d="257">Icc</span> x y)) := by
+  obtain ⟨hS, h1, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  have hx0 : 0 &lt; x := h1.1.trans_le hx
+  have hy0 : 0 &lt; y := hx0.trans_le hxy
+  have hsub : <span data-d="257">Icc</span> x y ⊆ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) := <span data-d="437">Icc_subset_Icc</span> hx hy
+  have hmem : ∀ M ∈ <span data-d="257">Icc</span> x y, M ∈ <span data-d="35">p.financingFirms</span> δ B P :=
+    fun M hM ↦ by rw [hS]; exact hsub hM
+  have hpos : ∀ M ∈ <span data-d="257">Icc</span> x y, 0 &lt; <span data-d="366">p.oligIncome</span> δ M B P :=
+    fun M hM ↦ (<span data-d="405">p.log_oligIncome_eq</span> hδ hB.1 (hmem M hM)).1
+  -- `F(u) = ln I^O(e^u, B)` on `[ln x, ln y]`
+  have hexp : ∀ u ∈ <span data-d="257">Icc</span> (<span data-d="37">Real.log</span> x) (<span data-d="37">Real.log</span> y), <span data-d="39">Real.exp</span> u ∈ <span data-d="257">Icc</span> x y := fun u hu ↦
+    ⟨(<span data-d="339">Real.exp_log</span> hx0).symm.le.trans (<span data-d="438">Real.exp_le_exp</span>.2 hu.1),
+      (<span data-d="438">Real.exp_le_exp</span>.2 hu.2).trans (<span data-d="339">Real.exp_log</span> hy0).le⟩
+  have hFc : <span data-d="258">ContinuousOn</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ (<span data-d="39">Real.exp</span> u) B P))
+      (<span data-d="257">Icc</span> (<span data-d="37">Real.log</span> x) (<span data-d="37">Real.log</span> y)) :=
+    (<span data-d="421">p.continuousOn_log_oligIncome</span> hδ hP hB).comp Real.continuous_exp.continuousOn
+      fun u hu ↦ hsub (hexp u hu)
+  have hder : ∀ u ∈ <span data-d="439">interior</span> (<span data-d="257">Icc</span> (<span data-d="37">Real.log</span> x) (<span data-d="37">Real.log</span> y)),
+      <span data-d="17">HasDerivAt</span> (fun u ↦ <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ (<span data-d="39">Real.exp</span> u) B P))
+        (<span data-d="385">p.costGap</span> δ (<span data-d="39">Real.exp</span> u) B P / (1 - <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ (<span data-d="39">Real.exp</span> u) B P))) u ∧
+      0 &lt; 1 - <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ (<span data-d="39">Real.exp</span> u) B P) ∧ <span data-d="39">Real.exp</span> u ∈ <span data-d="217">Ioo</span> x y := by
+    intro u hu
+    rw [<span data-d="263">interior_Icc</span>] at hu
+    have hu&#x27; : <span data-d="39">Real.exp</span> u ∈ <span data-d="217">Ioo</span> x y :=
+      ⟨(<span data-d="339">Real.exp_log</span> hx0).symm.trans_lt (<span data-d="436">Real.exp_lt_exp</span>.2 hu.1),
+        (<span data-d="436">Real.exp_lt_exp</span>.2 hu.2).trans_eq (<span data-d="339">Real.exp_log</span> hy0)⟩
+    have hN : <span data-d="39">Real.exp</span> u ∈ <span data-d="217">Ioo</span> (<span data-d="381">p.minFirms</span> δ B P) (<span data-d="370">p.maxFirms</span> δ B P) :=
+      ⟨hx.trans_lt hu&#x27;.1, hu&#x27;.2.trans_le hy⟩
+    obtain ⟨-, hε⟩ := <span data-d="399">p.τO_lt_τR</span> hδ (<span data-d="428">Real.exp_pos</span> u) (hmem _ (<span data-d="440">Ioo_subset_Icc_self</span> hu&#x27;)).2.1
+      hB.1 (<span data-d="400">p.lt_maxBudget_of_mem_Ioo</span> hδ hP hB hN)
+    have h := (<span data-d="398">p.lem_optimal_firms_step3_1</span> hδ hP hB _ hN).2
+    rw [<span data-d="406">Real.log_exp</span>] at h
+    exact ⟨h, <span data-d="237">sub_pos</span>.2 hε, hu&#x27;⟩
+  have hlog : ∀ M ∈ <span data-d="257">Icc</span> x y, <span data-d="37">Real.log</span> M ∈ <span data-d="257">Icc</span> (<span data-d="37">Real.log</span> x) (<span data-d="37">Real.log</span> y) := fun M hM ↦
+    ⟨<span data-d="328">Real.log_le_log</span> hx0 hM.1, <span data-d="328">Real.log_le_log</span> (hx0.trans_le hM.1) hM.2⟩
+  have hFlog : ∀ M ∈ <span data-d="257">Icc</span> x y, <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ (<span data-d="39">Real.exp</span> (<span data-d="37">Real.log</span> M)) B P) =
+      <span data-d="37">Real.log</span> (<span data-d="366">p.oligIncome</span> δ M B P) := fun M hM ↦ by rw [<span data-d="339">Real.exp_log</span> (hx0.trans_le hM.1)]
+  refine ⟨fun hg ↦ ?_, fun hg ↦ ?_⟩
+  · have hF := <span data-d="249">strictMonoOn_of_deriv_pos</span> (<span data-d="262">convex_Icc</span> _ _) hFc fun u hu ↦ by
+      obtain ⟨hd, hε, hu&#x27;⟩ := hder u hu
+      rw [hd.deriv]
+      exact <span data-d="233">div_pos</span> (hg _ hu&#x27;) hε
+    intro M₁ h₁ M₂ h₂ h12
+    have h := hF (hlog M₁ h₁) (hlog M₂ h₂) (<span data-d="435">Real.log_lt_log</span> (hx0.trans_le h₁.1) h12)
+    simp only [hFlog M₁ h₁, hFlog M₂ h₂] at h
+    exact (<span data-d="252">Real.log_lt_log_iff</span> (hpos M₁ h₁) (hpos M₂ h₂)).1 h
+  · have hF := <span data-d="441">strictAntiOn_of_deriv_neg</span> (<span data-d="262">convex_Icc</span> _ _) hFc fun u hu ↦ by
+      obtain ⟨hd, hε, hu&#x27;⟩ := hder u hu
+      rw [hd.deriv]
+      exact <span data-d="318">div_neg_of_neg_of_pos</span> (hg _ hu&#x27;) hε
+    intro M₁ h₁ M₂ h₂ h12
+    have h := hF (hlog M₁ h₁) (hlog M₂ h₂) (<span data-d="435">Real.log_lt_log</span> (hx0.trans_le h₁.1) h12)
+    simp only [hFlog M₁ h₁, hFlog M₂ h₂] at h
+    exact (<span data-d="252">Real.log_lt_log_iff</span> (hpos M₂ h₂) (hpos M₁ h₁)).1 h</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible" title="Feasible budgets">STEP-02 <span>optimal firms, step 3</span></a><a class="chip" href="proof-optimal_number_firms.html#eq:pf_elast" title="Formulas of the marginal costs">RES-12 <span>eps formulas</span></a><a class="chip" href="dep_graph.html#ML-09" title="Inverse function theorem in one variable">ML-09 <span>Inverse function theorem in one variable</span></a><a class="chip" href="dep_graph.html#ML-02" title="Monotonicity from the sign of the derivative">ML-02 <span>Monotonicity from the sign of the derivative</span></a><a class="chip" href="dep_graph.html#ML-03" title="Intermediate value theorem">ML-03 <span>Intermediate value theorem</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:tax" title="The elite&#x27;s tax">STEP-47 <span>optimal firms, step 2</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:statics" title="Comparative statics of the optimal firm number">STEP-36 <span>optimal firms, step 5</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:inherited" title="The inherited elite">STEP-37 <span>optimal firms, step 6</span></a><a class="chip" href="proof-optimal_number_firms.html#lem:optimal_firms" title="Optimal number of firms">RES-13 <span>lem:optimal_firms</span></a><a class="chip" href="appendix-no_entry.html#step:lem:no_entry:income" title="Income falls in N at a given budget or strength">STEP-38 <span>no_entry, first part</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-03">STEP-03 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>Inside the interval <span class="math inline">B&lt;B(\min\{\delta,\tau^R\},N)\text{,}</span> so <span class="math inline">\tau^O&lt;\tau^R</span> by Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:tax">2</a> and <span class="math inline">\varepsilon_\tau(\tau^O)&lt;1\text{.}</span> Differentiating (<a class="xref" href="proof-optimal_number_firms.html#eq:budget_identity" data-eq="eq:budget_identity">B.12</a>) at fixed <span class="math inline">B</span> gives <span class="math inline">(1-\varepsilon_\tau)\,d\ln\frac{\tau}{1-\tau}=-(1-\varepsilon_N)\,d\ln N</span> and hence <span class="target" id="eq:pf_foc"></span><span class="math display">\begin{equation*}
+        \frac{d}{d\ln N}\ln I^O(N,B) \;=\; \frac{\varepsilon_\tau(\tau^O)-\varepsilon_N(N)}{1-\varepsilon_\tau(\tau^O)} :
+        \tag{B.14}
+\end{equation*}</span> firms are admitted exactly while the tax margin is the dearer one.</p>
+<p>The numerator falls strictly up to <span class="math inline">(1-\rho)P\text{:}</span> there a larger <span class="math inline">N</span> lowers <span class="math inline">\tau^O</span> and <span class="math inline">\varepsilon_\tau(\tau^O)</span> (Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible">3</a>), while <span class="math inline">\varepsilon_N</span> rises. Above <span class="math inline">(1-\rho)P</span> it is negative, since <span class="math inline">\varepsilon_\tau(\tau^O)\leq1&lt;\varepsilon_N\text{.}</span> Being continuous (Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible">3</a>), it changes sign at most once, from <span class="math inline">+</span> to <span class="math inline">-\text{,}</span> so <span class="math inline">I^O(\cdot,B)</span> rises strictly inside the interval before <span class="math inline">N^O(B)</span> and falls strictly after it. This extends to the ends of the interval, where the derivative may fail to exist (at an end where <span class="math inline">\tau^O=\tau^R</span> the denominator of (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_foc" data-eq="eq:pf_foc">B.14</a>) vanishes), because <span class="math inline">I^O(\cdot,B)</span> is continuous on the closed interval. Hence <span class="math inline">N^O(B)</span> is the unique maximiser.</p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:optimal_firms:statics"><p><a class="head" href="#step:lem:optimal_firms:statics">Step 5</a> (comparative statics). <em><span class="math inline">N^O(B)</span> rises strictly in <span class="math inline">B</span> and tends to zero as <span class="math inline">B</span> does.</em></p>
+</div><details class="lean" id="lean-STEP-36"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_optimal_firms_step4</span><span class="sum-status">STEP-36 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step4</code><a class="loc" href="src-DemOlig.Regimes.html#L1778-L1852" title="The source, lines 1778–1852">DemOlig/Regimes.lean:1778</a></div><pre class="lean"><code>theorem <span data-d="358">lem_optimal_firms_step4</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+      <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="358">lem_optimal_firms_step4</span> {δ P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P) :
+    <span data-d="248">StrictMonoOn</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) ∧
+      <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="199">p.optimalFirms</span> δ B P) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) := by
+  obtain ⟨-, hminm, hmin0⟩ := <span data-d="377">p.lem_optimal_firms_step2_3</span> hδ hP
+  obtain ⟨-, hτB⟩ := <span data-d="378">p.lem_optimal_firms_step2_4</span> hδ hP
+  obtain ⟨hετc, hετm⟩ := <span data-d="379">p.ετ_strictMonoOn</span>
+  obtain ⟨-, hpos, -⟩ := <span data-d="380">p.maxBudget_props</span> hδ hP
+  have hmP : (1 - <span data-d="171">p.ρ</span>) * P &lt; P := by nlinarith [<span data-d="1">p.ρ_pos</span>]
+  have hm : 0 &lt; (1 - <span data-d="171">p.ρ</span>) * P := <span data-d="230">mul_pos</span> (<span data-d="237">sub_pos</span>.2 <span data-d="2">p.ρ_lt_one</span>) hP
+  have hBmax : 0 &lt; <span data-d="53">p.maxFeasibleBudget</span> δ P := hpos _ ⟨hm, hmP⟩
+  refine ⟨fun B₁ hB₁ B₂ hB₂ h12 ↦ ?_, ?_⟩
+  · -- if `N^O(B₂) ≤ N^O(B₁) =: N₁`, then `g₁(N₁) ≥ 0 ≥ g₂(N₁)`, but `g₂ &gt; g₁`
+    simp only
+    by_contra! hle
+    obtain ⟨-, hm₁, -, hpos₁⟩ := <span data-d="360">p.optimalFirms_props</span> hδ hP hB₁
+    obtain ⟨hopt₂, hm₂, hneg₂, -⟩ := <span data-d="360">p.optimalFirms_props</span> hδ hP hB₂
+    obtain ⟨hS₂, -, -, h₂, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB₂
+    obtain ⟨hS₁, -, -, h₁, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB₁
+    obtain ⟨N₁, hN₁⟩ : ∃ N, N = <span data-d="199">p.optimalFirms</span> δ B₁ P := ⟨_, <span data-d="245">rfl</span>⟩
+    rw [← hN₁] at hle hm₁ hpos₁
+    have hlo : <span data-d="381">p.minFirms</span> δ B₁ P &lt; N₁ :=
+      (hminm hB₁ hB₂ h12).trans_le (hm₂.1.trans hle)
+    have hg₁ := hpos₁ N₁ ⟨hlo, hm₁.2⟩ <span data-d="254">le_rfl</span>
+    have hg₂ := hneg₂ N₁ ⟨hle, hm₁.2⟩
+    have hf₁ : N₁ ∈ <span data-d="35">p.financingFirms</span> δ B₁ P := by rw [hS₁]; exact ⟨hm₁.1, hm₁.2.trans h₁.1⟩
+    have hf₂ : N₁ ∈ <span data-d="35">p.financingFirms</span> δ B₂ P := by
+      rw [hS₂]; exact ⟨hm₂.1.trans hle, hm₁.2.trans h₂.1⟩
+    obtain ⟨hN₁P, hB₂N⟩ := (<span data-d="382">p.mem_financingFirms_iff</span> hδ hB₂.1).1 hf₂
+    have hτ : <span data-d="383">p.τO</span> δ N₁ B₁ P &lt; <span data-d="383">p.τO</span> δ N₁ B₂ P :=
+      (hτB N₁ hN₁P).1 ⟨hB₁.1, h12.le.trans hB₂N⟩ ⟨hB₂.1, hB₂N⟩ h12
+    obtain ⟨hO₁, hO₁1, -⟩ := <span data-d="384">p.τO_financing</span> hδ hB₁.1 hf₁
+    obtain ⟨hO₂, hO₂1, -⟩ := <span data-d="384">p.τO_financing</span> hδ hB₂.1 hf₂
+    have hε := hετm ⟨hO₁.1.le, hO₁1.le⟩ ⟨hO₂.1.le, hO₂1.le⟩ hτ
+    simp only [<span data-d="385">costGap</span>] at hg₁ hg₂
+    linarith
+  · refine <span data-d="386">tendsto_order</span>.2 ⟨fun a ha ↦ ?_, fun a ha ↦ ?_⟩
+    · -- `N^O(B) ≥ N̲(B) &gt; 0`
+      filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> hBmax] with B hB
+      have hB&#x27; : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P) := ⟨hB.1, hB.2.le⟩
+      obtain ⟨-, hmem, -⟩ := <span data-d="360">p.optimalFirms_props</span> hδ hP hB&#x27;
+      exact ha.trans ((<span data-d="367">p.financingFirms_spec</span> hδ hP hB&#x27;).2.1.1.trans_le hmem.1)
+    · -- at `N&#x27; = min{a, (1−ρ)P/2}`, eventually `N̲(B) &lt; N&#x27;` and `ε_τ(τ^O(N&#x27;,B)) &lt; ρ &lt; ε_N(N&#x27;)`
+      obtain ⟨N&#x27;, hN&#x27;⟩ : ∃ N, N = min a ((1 - <span data-d="171">p.ρ</span>) * P / 2) := ⟨_, <span data-d="245">rfl</span>⟩
+      have hN&#x27;0 : 0 &lt; N&#x27; := by rw [hN&#x27;]; exact <span data-d="388">lt_min</span> ha (by linarith)
+      have hN&#x27;m : N&#x27; &lt; (1 - <span data-d="171">p.ρ</span>) * P := by
+        rw [hN&#x27;]; exact (<span data-d="389">min_le_right</span> _ _).trans_lt (by linarith)
+      have hN&#x27;P : N&#x27; ∈ <span data-d="217">Ioo</span> 0 P := ⟨hN&#x27;0, hN&#x27;m.trans hmP⟩
+      have hBN&#x27; : 0 &lt; <span data-d="46">p.maxBudget</span> δ N&#x27; P := hpos N&#x27; hN&#x27;P
+      obtain ⟨hh0, -, hh1⟩ := <span data-d="390">p.τhat_mem</span> hδ
+      have hτI : ∀ᶠ B in <span data-d="19">𝓝</span>[&gt;] 0, <span data-d="383">p.τO</span> δ N&#x27; B P ∈ <span data-d="257">Icc</span> 0 1 := by
+        filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> hBN&#x27;] with B hB
+        have h := (<span data-d="391">p.τO_spec</span> hδ hN&#x27;P.1 hN&#x27;P.2 hB.1 hB.2.le).1
+        exact ⟨h.1.le, (h.2.trans_lt hh1).le⟩
+      have hεlim : <span data-d="18">Tendsto</span> (fun B ↦ <span data-d="36">p.ετ</span> (<span data-d="383">p.τO</span> δ N&#x27; B P)) (<span data-d="19">𝓝</span>[&gt;] 0) (<span data-d="19">𝓝</span> 0) := by
+        have h0 : <span data-d="36">p.ετ</span> 0 = 0 := by simp [<span data-d="36">ετ</span>]
+        have h := (hετc 0 ⟨<span data-d="254">le_rfl</span>, <span data-d="325">zero_le_one</span>⟩).tendsto.comp
+          (<span data-d="392">tendsto_nhdsWithin_iff</span>.2 ⟨(hτB N&#x27; hN&#x27;P).2, hτI⟩)
+        rw [h0] at h
+        exact h
+      have hεN : <span data-d="171">p.ρ</span> &lt; <span data-d="200">p.εN</span> (N&#x27; / P) := by
+        have hν : N&#x27; / P &lt; 1 := (<span data-d="247">div_lt_one</span> hP).2 hN&#x27;P.2
+        have hν0 : 0 &lt; N&#x27; / P := <span data-d="233">div_pos</span> hN&#x27;0 hP
+        rw [<span data-d="200">εN</span>, <span data-d="326">lt_div_iff₀</span> (<span data-d="237">sub_pos</span>.2 hν)]
+        nlinarith [<span data-d="1">p.ρ_pos</span>]
+      filter_upwards [<span data-d="387">Ioo_mem_nhdsGT</span> (<span data-d="388">lt_min</span> hBmax hBN&#x27;),
+        (<span data-d="386">tendsto_order</span>.1 hmin0).2 N&#x27; hN&#x27;0, hεlim.eventually (<span data-d="393">gt_mem_nhds</span> <span data-d="1">p.ρ_pos</span>)]
+        with B hB hmin hε
+      have hB&#x27; : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P) := ⟨hB.1, hB.2.le.trans (<span data-d="394">min_le_left</span> _ _)⟩
+      obtain ⟨-, -, -, hpos&#x27;⟩ := <span data-d="360">p.optimalFirms_props</span> hδ hP hB&#x27;
+      have hlt : <span data-d="199">p.optimalFirms</span> δ B P &lt; N&#x27; := by
+        by_contra! hle
+        have h := hpos&#x27; N&#x27; ⟨hmin, hN&#x27;m.le⟩ hle
+        simp only [<span data-d="385">costGap</span>] at h
+        linarith
+      exact hlt.trans_le (by rw [hN&#x27;]; exact <span data-d="394">min_le_left</span> _ _)</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step 5. The paper argues that the zero of <span class="math inline">g</span> moves right as <span class="math inline">B</span> rises; Lean argues by contradiction with the same two facts, that <span class="math inline">g</span> falls in <span class="math inline">N</span> and that at a fixed <span class="math inline">N</span> a larger budget needs a larger tax, hence a larger <span class="math inline">\varepsilon_\tau(\tau^O)\text{.}</span> Follows the paper.</p></div></div><details class="support"><summary>Supporting declarations (1)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.optimalFirms_props</code><a class="loc" href="src-DemOlig.Regimes.html#L1745-L1774" title="The source, lines 1745–1774">DemOlig/Regimes.lean:1745</a></div><pre class="lean"><code>theorem <span data-d="360">optimalFirms_props</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="356">p.IsEliteOptimal</span> δ B P (<span data-d="199">p.optimalFirms</span> δ B P) ∧
+    <span data-d="199">p.optimalFirms</span> δ B P ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P) ∧
+    (∀ N ∈ <span data-d="257">Icc</span> (<span data-d="199">p.optimalFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P), <span data-d="385">p.costGap</span> δ N B P ≤ 0) ∧
+    ∀ N ∈ <span data-d="355">Ioc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P), N ≤ <span data-d="199">p.optimalFirms</span> δ B P →
+      0 ≤ <span data-d="385">p.costGap</span> δ N B P</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="360">optimalFirms_props</span> {δ B P : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) :
+    <span data-d="356">p.IsEliteOptimal</span> δ B P (<span data-d="199">p.optimalFirms</span> δ B P) ∧
+    <span data-d="199">p.optimalFirms</span> δ B P ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P) ∧
+    (∀ N ∈ <span data-d="257">Icc</span> (<span data-d="199">p.optimalFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P), <span data-d="385">p.costGap</span> δ N B P ≤ 0) ∧
+    ∀ N ∈ <span data-d="355">Ioc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P), N ≤ <span data-d="199">p.optimalFirms</span> δ B P →
+      0 ≤ <span data-d="385">p.costGap</span> δ N B P := by
+  obtain ⟨hS, h1, -, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  obtain ⟨hE, hcorner, hint, -, -, hle⟩ := <span data-d="54">p.lem_optimal_firms_step3_3</span> hδ hP hB
+  obtain ⟨-, hga, -, -⟩ := <span data-d="395">p.lem_optimal_firms_step3_2</span> hδ hP hB
+  rw [<span data-d="396">min_eq_right</span> h2.1] at hga
+  have hopt := <span data-d="397">theUnique_spec</span> hE
+  have hmem : <span data-d="199">p.optimalFirms</span> δ B P ∈ <span data-d="257">Icc</span> (<span data-d="381">p.minFirms</span> δ B P) ((1 - <span data-d="171">p.ρ</span>) * P) := by
+    have h := hopt.1
+    rw [hS] at h
+    exact ⟨h.1, hle⟩
+  refine ⟨hopt, hmem, fun N hN ↦ ?_, fun N hN hNle ↦ ?_⟩
+  · -- `g(N) ≤ g(N^O) ≤ 0`
+    have hg0 : <span data-d="385">p.costGap</span> δ (<span data-d="199">p.optimalFirms</span> δ B P) B P ≤ 0 := by
+      rcases <span data-d="316">le_or_gt</span> (<span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P) 0 with hg | hg
+      · rw [hcorner hg]
+        exact hg
+      · exact (hint hg).2.1.le
+    exact (hga.antitoneOn hmem ⟨hmem.1.trans hN.1, hN.2⟩ hN.1).trans hg0
+  · -- `N &gt; N̲` and `N ≤ N^O` exclude the corner, so `g(N) ≥ g(N^O) = 0`
+    rcases <span data-d="316">le_or_gt</span> (<span data-d="385">p.costGap</span> δ (<span data-d="381">p.minFirms</span> δ B P) B P) 0 with hg | hg
+    · rw [hcorner hg] at hNle
+      exact absurd hN.1 (<span data-d="353">not_lt</span>.2 hNle)
+    · rw [← (hint hg).2.1]
+      exact hga.antitoneOn ⟨hN.1.le, hN.2⟩ hmem hNle</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing" title="Single crossing of the elite&#x27;s income">STEP-03 <span>optimal firms, step 4</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible" title="Feasible budgets">STEP-02 <span>optimal firms, step 3</span></a><a class="chip" href="dep_graph.html#ML-08" title="Limits and continuity of powers and logarithms">ML-08 <span>Limits and continuity of powers and logarithms</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:tax" title="The elite&#x27;s tax">STEP-47 <span>optimal firms, step 2</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:inherited" title="The inherited elite">STEP-37 <span>optimal firms, step 6</span></a><a class="chip" href="proof-optimal_number_firms.html#lem:optimal_firms" title="Optimal number of firms">RES-13 <span>lem:optimal_firms</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-36">STEP-36 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>At fixed <span class="math inline">N&lt;(1-\rho)P</span> a larger <span class="math inline">B</span> raises <span class="math inline">\tau^O</span> and hence <span class="math inline">\varepsilon_\tau(\tau^O)</span> and leaves <span class="math inline">\varepsilon_N</span> unchanged, so the zero of the numerator of (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_foc" data-eq="eq:pf_foc">B.14</a>) moves strictly to the right, and <span class="math inline">\underline N(B)</span> rises strictly by Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible">3</a>. Hence <span class="math inline">N^O(B)</span> rises strictly. As <span class="math inline">B\to0\text{,}</span> at every <span class="math inline">N&#x27;\in\big(0,(1-\rho)P\big)</span> the tax <span class="math inline">\tau^O(N&#x27;,B)</span> and with it <span class="math inline">\varepsilon_\tau(\tau^O)</span> tend to zero, below <span class="math inline">\varepsilon_N(N&#x27;)&gt;\rho\text{,}</span> while <span class="math inline">\underline N(B)</span> falls below <span class="math inline">N&#x27;</span> (Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:feasible">3</a>). So the numerator of (<a class="xref" href="proof-optimal_number_firms.html#eq:pf_foc" data-eq="eq:pf_foc">B.14</a>) is negative at the inner point <span class="math inline">N&#x27;</span> for small <span class="math inline">B\text{,}</span> and <span class="math inline">N^O(B)&lt;N&#x27;</span> by Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing">4</a>: <span class="math inline">N^O(B)\to0\text{.}</span></p>
+</div>
+</div>
+<div class="step">
+<div class="claim" id="step:lem:optimal_firms:inherited"><p><a class="head" href="#step:lem:optimal_firms:inherited">Step 6</a> (the inherited elite). <em>If <span class="math inline">0&lt;N_{-1}\leq(1-\rho)P</span> and every budget <span class="math inline">B_t</span> is feasible, the elite’s choice is unique in every period, <span class="math inline">N_t=\max\{N_{t-1},N^O(B_t)\}\text{,}</span> and it never exceeds <span class="math inline">(1-\rho)P\text{.}</span></em></p>
+</div><details class="lean" id="lean-STEP-37"><summary><span class="tag ok">Lean</span><span class="sum-names">lem_optimal_firms_step5</span><span class="sum-status">STEP-37 · proved, checked against the paper</span></summary><div class="panel"><div class="decl"><div class="decl-name"><code>DemOlig.Params.lem_optimal_firms_step5</code><a class="loc" href="src-DemOlig.Regimes.html#L1921-L1971" title="The source, lines 1921–1971">DemOlig/Regimes.lean:1921</a></div><pre class="lean"><code>theorem <span data-d="359">lem_optimal_firms_step5</span> {δ P Ninit : <span data-d="41">ℝ</span>} {B : <span data-d="40">ℕ</span> → <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : ∀ t, B t ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) (hN : Ninit ∈ <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) :
+    (∃! N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N) ∧
+    ∀ N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N →
+      ∀ t, N t = max (<span data-d="42">inherited</span> Ninit N t) (<span data-d="199">p.optimalFirms</span> δ (B t) P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="359">lem_optimal_firms_step5</span> {δ P Ninit : <span data-d="41">ℝ</span>} {B : <span data-d="40">ℕ</span> → <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : ∀ t, B t ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) (hN : Ninit ∈ <span data-d="355">Ioc</span> 0 ((1 - <span data-d="171">p.ρ</span>) * P)) :
+    (∃! N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N) ∧
+    ∀ N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N →
+      ∀ t, N t = max (<span data-d="42">inherited</span> Ninit N t) (<span data-d="199">p.optimalFirms</span> δ (B t) P) := by
+  have hle : ∀ B&#x27; ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P), <span data-d="199">p.optimalFirms</span> δ B&#x27; P ≤ (1 - <span data-d="171">p.ρ</span>) * P :=
+    fun B&#x27; hB&#x27; ↦ (<span data-d="360">p.optimalFirms_props</span> hδ hP hB&#x27;).2.1.2
+  -- every choice follows `N_t = max{N_{t−1}, N^O(B_t)}`, and stays below `(1−ρ)P`
+  have hrec : ∀ N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N → ∀ t,
+      N t = max (<span data-d="42">inherited</span> Ninit N t) (<span data-d="199">p.optimalFirms</span> δ (B t) P) ∧ N t ≤ (1 - <span data-d="171">p.ρ</span>) * P := by
+    intro N hN&#x27;
+    have key : ∀ t, <span data-d="42">inherited</span> Ninit N t ≤ (1 - <span data-d="171">p.ρ</span>) * P →
+        N t = max (<span data-d="42">inherited</span> Ninit N t) (<span data-d="199">p.optimalFirms</span> δ (B t) P) ∧ N t ≤ (1 - <span data-d="171">p.ρ</span>) * P := by
+      intro t hL
+      have h := (<span data-d="52">p.isEliteChoice_step_iff</span> hδ hP (hB t) hL (N t)).1 (hN&#x27; t)
+      exact ⟨h, h ▸ <span data-d="361">max_le</span> hL (hle _ (hB t))⟩
+    intro t
+    induction t with
+    | <span data-d="362">zero</span> =&gt; exact key 0 hN.2
+    | succ t ih =&gt; exact key (t + 1) ih.2
+  -- the path `W_0 = max{N₋₁, N^O(B_0)}`, `W_{t+1} = max{W_t, N^O(B_{t+1})}`
+  obtain ⟨W, hW0, hWs⟩ : ∃ W : <span data-d="40">ℕ</span> → <span data-d="41">ℝ</span>, W 0 = max Ninit (<span data-d="199">p.optimalFirms</span> δ (B 0) P) ∧
+      ∀ t, W (t + 1) = max (W t) (<span data-d="199">p.optimalFirms</span> δ (B (t + 1)) P) :=
+    ⟨fun t ↦ <span data-d="363">Nat.rec</span> (max Ninit (<span data-d="199">p.optimalFirms</span> δ (B 0) P))
+      (fun s w ↦ max w (<span data-d="199">p.optimalFirms</span> δ (B (s + 1)) P)) t, <span data-d="245">rfl</span>, fun _ ↦ <span data-d="245">rfl</span>⟩
+  have hWrec : ∀ t, W t = max (<span data-d="42">inherited</span> Ninit W t) (<span data-d="199">p.optimalFirms</span> δ (B t) P) := by
+    intro t
+    cases t with
+    | <span data-d="362">zero</span> =&gt; exact hW0
+    | succ t =&gt; exact hWs t
+  have hWle : ∀ t, W t ≤ (1 - <span data-d="171">p.ρ</span>) * P := by
+    intro t
+    induction t with
+    | <span data-d="362">zero</span> =&gt; rw [hW0]; exact <span data-d="361">max_le</span> hN.2 (hle _ (hB 0))
+    | succ t ih =&gt; rw [hWs]; exact <span data-d="361">max_le</span> ih (hle _ (hB (t + 1)))
+  have hall : ∀ N, <span data-d="357">p.IsEliteChoice</span> δ P B Ninit N → ∀ t, N t = W t := by
+    intro N hN&#x27; t
+    induction t with
+    | <span data-d="362">zero</span> =&gt; rw [(hrec N hN&#x27; 0).1, hWrec 0]; <span data-d="245">rfl</span>
+    | succ t ih =&gt;
+      rw [(hrec N hN&#x27; (t + 1)).1, hWrec (t + 1)]
+      change max (N t) _ = max (W t) _
+      rw [ih]
+  have hWc : <span data-d="357">p.IsEliteChoice</span> δ P B Ninit W := by
+    intro t
+    have hL : <span data-d="42">inherited</span> Ninit W t ≤ (1 - <span data-d="171">p.ρ</span>) * P := by
+      cases t with
+      | <span data-d="362">zero</span> =&gt; exact hN.2
+      | succ t =&gt; exact hWle t
+    exact (<span data-d="52">p.isEliteChoice_step_iff</span> hδ hP (hB t) hL (W t)).2 (hWrec t)
+  exact ⟨⟨W, hWc, fun N hN&#x27; ↦ <span data-d="364">funext</span> (hall N hN&#x27;)⟩, fun N hN&#x27; t ↦ (hrec N hN&#x27; t).1⟩</code></pre></details></div><div class="remark"><div class="remark-text"><p>Step 6, the inherited elite: for feasible budgets in every period and <span class="math inline">0&lt;N_{-1}\le(1-\rho)P</span> the elite’s path exists, is unique and follows the max rule. By induction every path keeps <span class="math inline">N_{t-1}\le(1-\rho)P\text{,}</span> since <span class="math inline">N^O\le(1-\rho)P\text{;}</span> one period of the choice is <code class="lean-inline"><span data-d="52">isEliteChoice_step_iff</span></code>. The hypothesis <span class="math inline">N_{-1}&gt;0</span> is not used. Follows the paper directly.</p></div><div class="aud" id="AUD-19"><div class="aud-head"><b>AUD-19</b> <span class="aud-class">as in the paper</span></div><dl><dt>The paper</dt><dd>if 0 &lt; N₋₁ ≤ (1−ρ)P and every budget is feasible, N_t = max{N_{t−1}, N^O(B_t)}</dd><dt>The formalisation</dt><dd>stated for 0 &lt; N₋₁ ≤ (1−ρ)P, the invariant of the proof&#x27;s induction</dd></dl></div></div><details class="support"><summary>Supporting declarations (1)</summary><div class="decl"><div class="decl-name"><code>DemOlig.Params.isEliteChoice_step_iff</code><a class="loc" href="src-DemOlig.Regimes.html#L1878-L1916" title="The source, lines 1878–1916">DemOlig/Regimes.lean:1878</a></div><pre class="lean"><code>theorem <span data-d="52">isEliteChoice_step_iff</span> {δ B P L : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) (hL : L ≤ (1 - <span data-d="171">p.ρ</span>) * P) (M : <span data-d="41">ℝ</span>) :
+    (M ∈ {M | L ≤ M} ∩ <span data-d="35">p.financingFirms</span> δ B P ∧
+      <span data-d="365">IsMaxOn</span> (fun M ↦ <span data-d="366">p.oligIncome</span> δ M B P) ({M | L ≤ M} ∩ <span data-d="35">p.financingFirms</span> δ B P) M) ↔
+      M = max L (<span data-d="199">p.optimalFirms</span> δ B P)</code></pre><details class="proof"><summary>Lean proof</summary><pre class="lean"><code>theorem <span data-d="52">isEliteChoice_step_iff</span> {δ B P L : <span data-d="41">ℝ</span>} (hδ : δ ∈ <span data-d="217">Ioo</span> 0 1) (hP : 0 &lt; P)
+    (hB : B ∈ <span data-d="355">Ioc</span> 0 (<span data-d="53">p.maxFeasibleBudget</span> δ P)) (hL : L ≤ (1 - <span data-d="171">p.ρ</span>) * P) (M : <span data-d="41">ℝ</span>) :
+    (M ∈ {M | L ≤ M} ∩ <span data-d="35">p.financingFirms</span> δ B P ∧
+      <span data-d="365">IsMaxOn</span> (fun M ↦ <span data-d="366">p.oligIncome</span> δ M B P) ({M | L ≤ M} ∩ <span data-d="35">p.financingFirms</span> δ B P) M) ↔
+      M = max L (<span data-d="199">p.optimalFirms</span> δ B P) := by
+  obtain ⟨hS, -, -, h2, -⟩ := <span data-d="367">p.financingFirms_spec</span> hδ hP hB
+  obtain ⟨hE, -, -, -, hdec, -⟩ := <span data-d="54">p.lem_optimal_firms_step3_3</span> hδ hP hB
+  obtain ⟨hopt, hmem, -⟩ := <span data-d="360">p.optimalFirms_props</span> hδ hP hB
+  obtain ⟨N₀, hN₀⟩ : ∃ N, N = <span data-d="199">p.optimalFirms</span> δ B P := ⟨_, <span data-d="245">rfl</span>⟩
+  rw [← hN₀] at hopt hmem hdec ⊢
+  have hM₀ : max L N₀ ∈ {M | L ≤ M} ∩ <span data-d="35">p.financingFirms</span> δ B P := by
+    refine ⟨(<span data-d="368">le_max_left</span> _ _ : L ≤ max L N₀), ?_⟩
+    rw [hS]
+    exact ⟨hmem.1.trans (<span data-d="369">le_max_right</span> _ _), (<span data-d="361">max_le</span> hL hmem.2).trans h2.1⟩
+  have hLb : L ≤ <span data-d="370">p.maxFirms</span> δ B P := hL.trans h2.1
+  -- `max{L, N₀}` is a maximiser over the choice set
+  have hmax : ∀ M ∈ {M | L ≤ M} ∩ <span data-d="35">p.financingFirms</span> δ B P,
+      <span data-d="366">p.oligIncome</span> δ M B P ≤ <span data-d="366">p.oligIncome</span> δ (max L N₀) B P := by
+    rintro M ⟨hLM, hM⟩
+    rcases <span data-d="371">le_total</span> L N₀ with h | h
+    · rw [<span data-d="372">max_eq_right</span> h]
+      exact <span data-d="373">isMaxOn_iff</span>.1 hopt.2 M hM
+    · rw [<span data-d="374">max_eq_left</span> h]
+      rw [hS] at hM
+      exact hdec.antitoneOn ⟨h, hLb⟩ ⟨h.trans hLM, hM.2⟩ hLM
+  refine ⟨fun ⟨hM, hMmax⟩ ↦ ?_, fun h ↦ h ▸ ⟨hM₀, <span data-d="373">isMaxOn_iff</span>.2 hmax⟩⟩
+  have hge := <span data-d="373">isMaxOn_iff</span>.1 hMmax _ hM₀
+  rcases <span data-d="371">le_total</span> L N₀ with h | h
+  · -- `M` is then a maximiser over all feasible firm numbers, hence `N₀`
+    rw [<span data-d="372">max_eq_right</span> h] at hge ⊢
+    refine hE.unique ⟨hM.2, <span data-d="373">isMaxOn_iff</span>.2 fun K hK ↦ ?_⟩ hopt
+    exact (<span data-d="373">isMaxOn_iff</span>.1 hopt.2 K hK).trans hge
+  · -- `I^O` falls strictly beyond `N₀`, so `M = L`
+    rw [<span data-d="374">max_eq_left</span> h] at hge ⊢
+    have hM&#x27; := hM.2
+    rw [hS] at hM&#x27;
+    by_contra hne
+    exact absurd (hdec ⟨h, hLb⟩ ⟨h.trans hM.1, hM&#x27;.2⟩ (<span data-d="375">lt_of_le_of_ne</span> hM.1 (<span data-d="376">Ne.symm</span> hne)))
+      (<span data-d="353">not_lt</span>.2 hge)</code></pre></details></div></details><div class="deps"><div><span class="deps-head">Uses</span><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing" title="Single crossing of the elite&#x27;s income">STEP-03 <span>optimal firms, step 4</span></a><a class="chip" href="proof-optimal_number_firms.html#step:lem:optimal_firms:statics" title="Comparative statics of the optimal firm number">STEP-36 <span>optimal firms, step 5</span></a><a class="chip" href="trust.html#DEF-29" title="The elite&#x27;s firm choice over time">DEF-29 <span>N_t</span></a></div><div><span class="deps-head">Used by</span><a class="chip" href="proof-optimal_number_firms.html#lem:optimal_firms" title="Optimal number of firms">RES-13 <span>lem:optimal_firms</span></a></div><div><span class="deps-head">Assumptions</span><a class="chip assumption" href="trust.html#A1">A1 <span>Parameters</span></a></div><div><span class="deps-head">Graph</span><a class="graph-link" href="dep_graph.html#STEP-37">STEP-37 in the dependency graph</a></div></div></div></details>
+<div class="argument">
+<p>Incumbents do not exit and the elite cannot remove them, so <span class="math inline">N_t\geq N_{t-1}\text{.}</span> Treating <span class="math inline">B_t</span> as permanent, the elite maximises <span class="math inline">I^O(\cdot,B_t)</span> over the firm numbers <span class="math inline">N\geq N_{t-1}</span> that finance <span class="math inline">B_t\text{.}</span> Let <span class="math inline">N_{t-1}\leq(1-\rho)P\text{,}</span> as at <span class="math inline">t=0\text{.}</span> These firm numbers then form the interval <span class="math inline">\big[\max\{N_{t-1},\underline N(B_t)\},\bar N(B_t)\big]\text{,}</span> which is not empty since <span class="math inline">\bar N(B_t)\geq(1-\rho)P\text{.}</span> By Step <a class="xref" href="proof-optimal_number_firms.html#step:lem:optimal_firms:crossing">4</a> the unique maximiser over it is <span class="math inline">N^O(B_t)</span> if <span class="math inline">N_{t-1}&lt;N^O(B_t)</span> and <span class="math inline">N_{t-1}</span> otherwise, so that <span class="math inline">N_t=\max\{N_{t-1},N^O(B_t)\}\leq(1-\rho)P\text{,}</span> and the rule holds in every period by induction.</p>
+</div>
+</div>
+<p> ◻</p>
+</div>
+</div>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>

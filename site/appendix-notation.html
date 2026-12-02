@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Notation</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="lean-docs.js"></script>
+<script defer src="eq-previews.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">Oligarchic versus Democratic Societies under International Anarchy</a>
+<nav><a href="trust.html">What you need to trust</a><a href="reading.html">Reading Lean</a>
+<a href="dep_graph.html">Dependency graph</a><a href="source.html">Lean sources</a></nav></header>
+<main>
+<h1 id="appendix:notation"><span class="secnum">A</span> Notation</h1>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Defined in</th><th style="text-align: left;">Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Parameters</em></td>
+</tr>
+<tr id="notation-0">
+<td style="text-align: left;"><span class="math inline">P\text{,}</span> <span class="math inline">N\text{,}</span> <span class="math inline">\nu=N/P</span></td>
+<td style="text-align: left;">population, number of firms (in an oligarchy the elite), share of entrepreneurs (elite share)</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 2.3 of the paper">2.3</span></td>
+<td class="lean-names"><code class="lean-inline">P</code>, <code class="lean-inline">N</code>, <code class="lean-inline">N / P</code></td></tr>
+<tr id="notation-1">
+<td style="text-align: left;"><span class="math inline">\alpha\text{,}</span> <span class="math inline">\eta</span></td>
+<td style="text-align: left;">capital share, returns to scale of firms</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 2.1 of the paper">2.1</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="9">p.α</span></code>, <code class="lean-inline"><span data-d="188">p.η</span></code></td></tr>
+<tr id="notation-2">
+<td style="text-align: left;"><span class="math inline">\rho\text{,}</span> <span class="math inline">1-\rho</span></td>
+<td style="text-align: left;">wage share <span class="math inline">(1-\alpha)\eta/(1-\alpha\eta)</span> and profit share</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 2.1 of the paper">2.1</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="171">p.ρ</span></code></td></tr>
+<tr id="notation-3">
+<td style="text-align: left;"><span class="math inline">\gamma</span></td>
+<td style="text-align: left;">capital intensity of war</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 2.2 of the paper">2.2</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="189">p.γ</span></code></td></tr>
+<tr id="notation-4">
+<td style="text-align: left;"><span class="math inline">\delta</span></td>
+<td style="text-align: left;">state capacity (maximal tax)</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 2.4 of the paper">2.4</span></td>
+<td class="lean-names"><code class="lean-inline">δ</code>, <code class="lean-inline"><span data-d="190">Nation.δ</span></code></td></tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Economy</em></td>
+</tr>
+<tr id="notation-5">
+<td style="text-align: left;"><span class="math inline">\tau\text{,}</span> <span class="math inline">\tau^R\text{,}</span> <span class="math inline">\tau^s</span></td>
+<td style="text-align: left;">tax, revenue-maximising and strength-maximising tax</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 2.3 of the paper">2.3</span></td>
+<td class="lean-names"><code class="lean-inline">τ</code>, <code class="lean-inline"><span data-d="191">p.τR</span></code>, <code class="lean-inline"><span data-d="23">p.τs</span></code></td></tr>
+<tr id="notation-6">
+<td style="text-align: left;"><span class="math inline">\psi(\tau)</span></td>
+<td style="text-align: left;">total labour share of output, <span class="math inline">(1-\alpha)\eta(1-\tau)+(1-\gamma)\tau</span></td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 2.3 of the paper">2.3</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="192">p.ψ</span></code></td></tr>
+<tr id="notation-7">
+<td style="text-align: left;"><span class="math inline">w(\tau,N;P)\text{,}</span> <span class="math inline">\Pi(\tau,N;P)</span></td>
+<td style="text-align: left;">wage and profit when all revenue goes to the military</td>
+<td style="text-align: left;">(<span class="xref ext" data-eq="eq:olig_wage">3</span>)</td>
+<td class="lean-names"><code class="lean-inline"><span data-d="193">p.wage</span></code>, <code class="lean-inline"><span data-d="38">p.barrierProfit</span></code></td></tr>
+<tr id="notation-8">
+<td style="text-align: left;"><span class="math inline">s(\tau,N)\text{,}</span> <span class="math inline">\nu^s</span></td>
+<td style="text-align: left;">military strength; strength-maximising share <span class="math inline">\gamma(1-\rho)</span></td>
+<td style="text-align: left;">(<span class="xref ext" data-eq="eq:strength-scale">4</span>)</td>
+<td class="lean-names"><code class="lean-inline"><span data-d="194">p.barrierStrength</span></code>, <code class="lean-inline"><span data-d="195">p.νbar</span></code></td></tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Regimes</em></td>
+</tr>
+<tr id="notation-9">
+<td style="text-align: left;"><span class="math inline">w^D</span></td>
+<td style="text-align: left;">democratic wage</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 3.1 of the paper">3.1</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="25">p.demWage</span></code></td></tr>
+<tr id="notation-10">
+<td style="text-align: left;"><span class="math inline">I^D(B)\text{,}</span> <span class="math inline">\bar B^D\text{,}</span> <span class="math inline">\nu^D\text{,}</span> <span class="math inline">\bar s^D</span></td>
+<td style="text-align: left;">democratic income; maximal budget, and share of entrepreneurs and full strength there</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 3.1.2 of the paper">3.1.2</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="196">p.demIncome</span></code>, <code class="lean-inline"><span data-d="197">p.demFullBudget</span></code>, <code class="lean-inline"><span data-d="60">p.νD</span></code>, <code class="lean-inline"><span data-d="198">p.demFullStrength</span></code></td></tr>
+<tr id="notation-11">
+<td style="text-align: left;"><span class="math inline">N^O(B)\text{,}</span> <span class="math inline">\varepsilon_\tau\text{,}</span> <span class="math inline">\varepsilon_N</span></td>
+<td style="text-align: left;">elite-optimal firm number; marginal cost of the tax and of the entry margin</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 3.2 of the paper">3.2</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="199">p.optimalFirms</span></code>, <code class="lean-inline"><span data-d="36">p.ετ</span></code>, <code class="lean-inline"><span data-d="200">p.εN</span></code></td></tr>
+<tr id="notation-12">
+<td style="text-align: left;"><span class="math inline">\bar s^O(N)</span></td>
+<td style="text-align: left;">full strength of an oligarchy, at the tax <span class="math inline">\delta</span></td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 3.2.2 of the paper">3.2.2</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="201">p.oligFullStrength</span></code></td></tr>
+<tr id="notation-13">
+<td style="text-align: left;"><span class="math inline">\Lambda^D\text{,}</span> <span class="math inline">\Lambda^O\text{,}</span> <span class="math inline">\delta^*</span></td>
+<td style="text-align: left;">strength losses of democracy and oligarchy; capacity at which <span class="math inline">\nu^D=\nu^s</span></td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 3.3 of the paper">3.3</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="59">p.Λ</span></code>, <code class="lean-inline"><span data-d="202">p.δstar</span></code></td></tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Contest and pairings</em></td>
+</tr>
+<tr id="notation-14">
+<td style="text-align: left;"><span class="math inline">p</span></td>
+<td style="text-align: left;">probability that the attacker wins</td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 4.1 of the paper">4.1</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="75">C.winProb</span></code></td></tr>
+<tr id="notation-15">
+<td style="text-align: left;"><span class="math inline">\pi(\tau)</span></td>
+<td style="text-align: left;">elite’s peace income <span class="math inline">\Pi(\tau,N;P)/\Pi(0,N;P)</span></td>
+<td style="text-align: left;">(<a class="xref" href="appendix-preliminaries.html#eq:normalised-income" data-eq="eq:normalised-income">B.1</a>)</td>
+<td class="lean-names"><code class="lean-inline"><span data-d="203">p.π</span></code></td></tr>
+<tr id="notation-16">
+<td style="text-align: left;"><span class="math inline">\omega\text{,}</span> <span class="math inline">\lambda</span></td>
+<td style="text-align: left;">prize <span class="math inline">\Pi(0,N;2P)/\Pi(0,N;P)</span> and payoff from defeat <span class="math inline">w(0,N;2P)/\Pi(0,N;P)</span></td>
+<td style="text-align: left;">(<span class="xref ext" data-eq="eq:omega-lambda">8</span>)</td>
+<td class="lean-names"><code class="lean-inline"><span data-d="89">p.ω</span></code>, <code class="lean-inline"><span data-d="90">p.lam</span></code></td></tr>
+<tr id="notation-17">
+<td style="text-align: left;"><span class="math inline">\sigma(\tau)</span></td>
+<td style="text-align: left;">peacetime share of full strength, <span class="math inline">s(\tau,N)/\bar s^O(N)</span></td>
+<td style="text-align: left;">(<a class="xref" href="appendix-preliminaries.html#eq:strength-ratio" data-eq="eq:strength-ratio">B.2</a>)</td>
+<td class="lean-names"><code class="lean-inline"><span data-d="91">p.σ</span></code></td></tr>
+<tr id="notation-18">
+<td style="text-align: left;"><span class="math inline">\sigma^*(\tau)</span></td>
+<td style="text-align: left;">critical mobilisation share, <span class="math inline">(\omega-\pi(\tau))/(\pi(\tau)-\lambda)</span></td>
+<td style="text-align: left;">(<span class="xref ext" data-eq="eq:deterrence_ratio">9</span>)</td>
+<td class="lean-names"><code class="lean-inline"><span data-d="94">p.σstar</span></code></td></tr>
+<tr id="notation-19">
+<td style="text-align: left;"><span class="math inline">\underline\tau</span></td>
+<td style="text-align: left;">equilibrium peacetime tax of an oligarchy next to an oligarchy</td>
+<td style="text-align: left;">Prop. <a class="xref" href="appendix-symmetric_peace.html#prop:symmetric_peace">3</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="100">p.τlow</span></code></td></tr>
+<tr id="notation-20">
+<td style="text-align: left;"><span class="math inline">R</span></td>
+<td style="text-align: left;">relative strength <span class="math inline">\bar s^O(N)/\bar s^D</span></td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 4.4 of the paper">4.4</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="204">p.relStrengthOD</span></code></td></tr>
+<tr id="notation-21">
+<td style="text-align: left;"><span class="math inline">\omega_O\text{,}</span> <span class="math inline">\lambda_O</span></td>
+<td style="text-align: left;">next to a democracy: elite’s prize (<span class="math inline">=\omega\text{)}</span> and payoff from defeat <span class="math inline">I^D(0)/\Pi(0,N;P)</span></td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 4.4 of the paper">4.4</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="205">p.ωO</span></code>, <code class="lean-inline"><span data-d="206">p.lamO</span></code></td></tr>
+<tr id="notation-22">
+<td style="text-align: left;"><span class="math inline">\varphi</span></td>
+<td style="text-align: left;">democracy’s willingness to arm, <span class="math inline">\big(I^D(0)-w(0,N;2P)\big)/\big(I^D(0)-w^D\big)</span></td>
+<td style="text-align: left;">Sec. <span class="xref ext" title="Section 4.4 of the paper">4.4</span></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="207">p.θ</span></code></td></tr>
+<tr id="notation-23">
+<td style="text-align: left;"><span class="math inline">\underline\tau^{D}</span></td>
+<td style="text-align: left;">equilibrium peacetime tax of an oligarchy next to a democracy</td>
+<td style="text-align: left;">Lemma <a class="xref" href="appendix-od_tax.html#lem:od_floor">B.13</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="130">p.τlowD</span></code></td></tr>
+<tr id="notation-24">
+<td style="text-align: left;"><span class="math inline">\delta^S</span></td>
+<td style="text-align: left;">capacity at which the two neighbours swap</td>
+<td style="text-align: left;">Prop. <a class="xref" href="appendix-dyads_compared.html#prop:od_vs_oo">5</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="168">p.δS</span></code></td></tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>In the proofs only</em></td>
+</tr>
+<tr id="notation-25">
+<td style="text-align: left;"><span class="math inline">\mathcal T(\tau)</span></td>
+<td style="text-align: left;">tax parameter <span class="math inline">\tau/\big((1-\alpha\eta)(1-\tau)\big)\text{;}</span> <span class="math inline">\mathcal T(\delta)</span> is an unarmed democracy’s transfer relative to its wage</td>
+<td style="text-align: left;">App. <a class="xref" href="appendix-preliminaries.html#appendix:preliminaries">B.1</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="101">p.taxRatio</span></code></td></tr>
+<tr id="notation-26">
+<td style="text-align: left;"><span class="math inline">\varepsilon_\pi\text{,}</span> <span class="math inline">\varepsilon_\sigma</span></td>
+<td style="text-align: left;">elasticities of <span class="math inline">\pi</span> and <span class="math inline">\sigma</span> in the tax; <span class="math inline">\varepsilon_\tau=(1-\tau)\,\varepsilon_\pi</span></td>
+<td style="text-align: left;">App. <a class="xref" href="appendix-preliminaries.html#appendix:preliminaries">B.1</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="208">p.επ</span></code>, <code class="lean-inline"><span data-d="209">p.εσ</span></code></td></tr>
+<tr id="notation-27">
+<td style="text-align: left;"><span class="math inline">\bar\tau</span></td>
+<td style="text-align: left;">largest tax with <span class="math inline">\sigma^*\leq1\text{,}</span> where <span class="math inline">\pi(\bar\tau)=(\omega+\lambda)/2</span></td>
+<td style="text-align: left;">App. <a class="xref" href="appendix-symmetric_peace.html#appendix:symmetric_peace">B.6</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="96">p.tbar</span></code></td></tr>
+<tr id="notation-28">
+<td style="text-align: left;"><span class="math inline">M_O\text{,}</span> <span class="math inline">M_D</span></td>
+<td style="text-align: left;">slack in the oligarchy’s and the democracy’s deterrence condition</td>
+<td style="text-align: left;">App. <a class="xref" href="appendix-od_cs.html#appendix:od_cs">B.8</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="210">p.oligSlack</span></code>, <code class="lean-inline"><span data-d="211">p.demSlack</span></code></td></tr>
+<tr id="notation-29">
+<td style="text-align: left;"><span class="math inline">\mathcal T^{+}\text{,}</span> <span class="math inline">\varphi^{-}\text{,}</span> <span class="math inline">R^{-}\text{,}</span> <span class="math inline">\sigma^{+}\text{,}</span> <span class="math inline">\varepsilon_\sigma^{-}</span></td>
+<td style="text-align: left;">bounds on <span class="math inline">\mathcal T\text{,}</span> <span class="math inline">\varphi\text{,}</span> <span class="math inline">R\text{,}</span> <span class="math inline">\sigma</span> and <span class="math inline">\varepsilon_\sigma</span> along the boundary of peace between oligarchies, functions of <span class="math inline">\rho</span> and <span class="math inline">\nu</span> only</td>
+<td style="text-align: left;">App. <a class="xref" href="appendix-dyads_compared.html#appendix:dyads_compared">B.11</a></td>
+<td class="lean-names"><code class="lean-inline"><span data-d="212">p.TBar</span></code>, <code class="lean-inline"><span data-d="213">p.θLow</span></code>, <code class="lean-inline"><span data-d="214">p.RLow</span></code>, <code class="lean-inline"><span data-d="215">p.σBar</span></code>, <code class="lean-inline"><span data-d="216">p.εσLow</span></code></td></tr>
+</tbody>
+</table>
+</div>
+
+</main>
+<footer>Generated from the paper's TeX source and the Lean formalisation, version 1.0.</footer>
+</body>
+</html>
